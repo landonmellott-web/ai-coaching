@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pinpoint Local — Google Profile Care</title>
+<meta name="description" content="We keep your Google Business Profile complete, active and answered every month. $250/month. Free audit.">
+<style>
+  :root {
+    --bg: #fbfaf7; --surface: #ffffff; --ink: #14181f; --muted: #5b6472;
+    --line: #e6e2d9; --accent: #1a7f5a; --accent-ink: #ffffff; --accent-soft: #e4f3ec;
+    --star: #e2a400;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1216; --surface: #171b21; --ink: #eef1f4; --muted: #9aa4b2;
+      --line: #262c35; --accent: #3ccf91; --accent-ink: #06130d; --accent-soft: #15291f;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f1216; --surface: #171b21; --ink: #eef1f4; --muted: #9aa4b2;
+    --line: #262c35; --accent: #3ccf91; --accent-ink: #06130d; --accent-soft: #15291f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--ink); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+  a { color: var(--accent); }
+  header { padding: 20px 0; }
+  header .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .logo { font-weight: 800; letter-spacing: -.02em; font-size: 20px; }
+  .logo span { color: var(--accent); }
+  .btn { display: inline-block; background: var(--accent); color: var(--accent-ink); text-decoration: none; font-weight: 700;
+         padding: 13px 22px; border-radius: 10px; border: 0; cursor: pointer; font-size: 16px; }
+  .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+  .hero { padding: 56px 16px 64px; }
+  .hero h1 { font-size: clamp(34px, 6vw, 58px); line-height: 1.05; letter-spacing: -.03em; max-width: 780px; }
+  .hero p { color: var(--muted); font-size: clamp(18px, 2.4vw, 21px); max-width: 640px; margin: 20px 0 30px; }
+  .hero .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: clamp(26px, 4vw, 36px); letter-spacing: -.02em; line-height: 1.15; margin-bottom: 12px; }
+  .lede { color: var(--muted); max-width: 640px; margin-bottom: 32px; }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+  .stat { font-size: 40px; font-weight: 800; letter-spacing: -.03em; color: var(--accent); line-height: 1.1; }
+  .card p { color: var(--muted); margin-top: 6px; font-size: 15.5px; }
+  .src { font-size: 13px; color: var(--muted); margin-top: 10px; display: block; }
+  .list { list-style: none; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .list li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px 14px 44px; position: relative; }
+  .list li::before { content: "✓"; position: absolute; left: 16px; top: 13px; color: var(--accent); font-weight: 800; }
+  .list b { display: block; }
+  .list small { color: var(--muted); font-size: 14px; }
+  .steps { counter-reset: s; }
+  .steps .card { position: relative; padding-top: 52px; }
+  .steps .card::before { counter-increment: s; content: counter(s); position: absolute; top: 18px; left: 22px; width: 26px; height: 26px;
+         border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 800; display: grid; place-items: center; font-size: 14px; }
+  .price { display: grid; gap: 24px; grid-template-columns: 1.1fr 1fr; align-items: center; }
+  .price .amount { font-size: 64px; font-weight: 800; letter-spacing: -.04em; }
+  .price .amount small { font-size: 20px; color: var(--muted); font-weight: 600; letter-spacing: 0; }
+  .guarantee { background: var(--accent-soft); border-radius: 14px; padding: 22px; }
+  details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin-bottom: 10px; }
+  summary { font-weight: 700; cursor: pointer; }
+  details p { color: var(--muted); margin-top: 10px; }
+  form { display: grid; gap: 12px; max-width: 520px; }
+  input { font: inherit; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); width: 100%; }
+  footer { padding: 32px 0 48px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+  @media (max-width: 720px) { .price { grid-template-columns: 1fr; } header .btn { padding: 10px 14px; font-size: 14px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="logo">Pinpoint<span>Local</span></div>
+    <a class="btn" href="#audit">Free audit</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <h1>Your Google listing is your new front door. We keep it open.</h1>
+    <p>Most local businesses set up their Google Business Profile once and never touch it again. We keep yours complete, active, and answered — every single month — and show you the calls and clicks it brings in.</p>
+    <div class="ctas">
+      <a class="btn" href="#audit">Get my free profile audit</a>
+      <a class="btn ghost" href="#included">What's included</a>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <h2>Why it matters</h2>
+      <p class="lede">Before customers visit your website, they see your Maps listing: your photos, hours, rating, and whether you reply to reviews.</p>
+      <div class="grid">
+        <div class="card"><div class="stat">70%</div><p>more likely to visit a business with a complete Business Profile.</p><a class="src" href="https://support.google.com/business/answer/10515606">Source: Google</a></div>
+        <div class="card"><div class="stat">2.7×</div><p>more likely to consider a business reputable when its profile is complete.</p><a class="src" href="https://support.google.com/business/answer/10515606">Source: Google</a></div>
+        <div class="card"><div class="stat">83%</div><p>of consumers use Google to read reviews of local businesses.</p><a class="src" href="https://www.brightlocal.com/research/local-consumer-review-survey-2025/">Source: BrightLocal, 2025</a></div>
+        <div class="card"><div class="stat">4%</div><p>of consumers say they <em>never</em> read reviews. Everyone else is reading yours.</p><a class="src" href="https://www.brightlocal.com/research/local-consumer-review-survey-2025/">Source: BrightLocal, 2025</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="included">
+    <div class="wrap">
+      <h2>What you get every month</h2>
+      <p class="lede">Month one, we fix everything. After that, we keep it fresh.</p>
+      <ul class="list">
+        <li><b>4 Google Posts a month</b><small>Updates, offers and events, with your real photos</small></li>
+        <li><b>Every review answered</b><small>Personal replies within 48 hours, good or bad</small></li>
+        <li><b>Up to 10 new photos</b><small>Uploaded and captioned from what you send us</small></li>
+        <li><b>Hours always right</b><small>Including holidays, so nobody shows up to a locked door</small></li>
+        <li><b>Services &amp; products kept current</b><small>Your full menu, described properly</small></li>
+        <li><b>Edit monitoring</b><small>We catch unwanted changes Google or users suggest</small></li>
+        <li><b>Review-request kit</b><small>Direct link, QR code and a script for all your customers</small></li>
+        <li><b>Monthly one-page report</b><small>Calls, website clicks, directions, new reviews</small></li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>How it works</h2>
+      <div class="grid steps" style="margin-top:24px">
+        <div class="card"><b>Free audit</b><p>We score your profile out of 100 against your top 3 local competitors.</p></div>
+        <div class="card"><b>Add us as a Manager</b><p>Two minutes in Google. You stay the owner, and you can remove us any time.</p></div>
+        <div class="card"><b>Foundation fix</b><p>Within a week we fix categories, description, services, hours, photos and old reviews.</p></div>
+        <div class="card"><b>Every month after</b><p>Posts, replies, photos and updates, plus a report on the 5th.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap price">
+      <div>
+        <h2>One simple plan</h2>
+        <div class="amount">$250<small> / month</small></div>
+        <p class="lede" style="margin:8px 0 0">3-month minimum, then month to month. No setup fee for most profiles. Multi-location pricing available.</p>
+      </div>
+      <div class="guarantee">
+        <b>Our guarantee</b>
+        <p style="color:var(--muted);margin-top:6px">If we miss a monthly deliverable, that month is free. We won't promise you "#1 on Google" (nobody honest can), but we guarantee the work and show you the numbers.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Questions</h2>
+      <details><summary>Do I lose control of my profile?</summary><p>No. You stay the Primary Owner. We're added as a Manager, and you can remove us with one click.</p></details>
+      <details><summary>Why not just do it myself?</summary><p>You can. The hard part is doing it every week for years. That's what you're paying for.</p></details>
+      <details><summary>Do you work outside my city?</summary><p>Yes. Everything is done remotely, so we work with businesses anywhere.</p></details>
+      <details><summary>Will you post fake reviews or stuff keywords in my name?</summary><p>Never. Those tactics get profiles suspended. We follow Google's guidelines to the letter.</p></details>
+      <details><summary>When will I see results?</summary><p>Fixes go live within days. Changes in calls and clicks usually show up over 60–90 days, which is why the minimum is 3 months.</p></details>
+    </div>
+  </section>
+
+  <section id="audit">
+    <div class="wrap">
+      <h2>Get your free profile audit</h2>
+      <p class="lede">Tell us your business and we'll send a one-page scorecard within 2 business days. No obligation.</p>
+      <!-- Replace action with your form endpoint (Formspree, Netlify Forms, etc.) or keep mailto. -->
+      <form action="mailto:hello@example.com" method="post" enctype="text/plain">
+        <input name="business" placeholder="Business name" required>
+        <input name="city" placeholder="City" required>
+        <input name="email" type="email" placeholder="Your email" required>
+        <button class="btn" type="submit">Send me my audit</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="y"></span> Pinpoint Local · [Business mailing address] · Not affiliated with Google. Google Business Profile is a trademark of Google LLC.</div>
+</footer>
+<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>
