@@ -2,6 +2,8 @@
 
 A small, AI-staffed agency that finds local businesses with neglected Google Business Profiles, fixes them, and keeps them maintained every month for recurring revenue.
 
+**Start here → [`WORKFLOW.md`](WORKFLOW.md)** (launch plan + daily/weekly/monthly operating rhythm). Add-ons: [`playbooks/add-ons.md`](playbooks/add-ons.md).
+
 **Goal:** 40 clients × $250 = **$10,000 MRR**. See [`playbooks/offer-and-pricing.md`](playbooks/offer-and-pricing.md).
 
 ## The team (Claude Code subagents in `.claude/agents/`)
@@ -19,8 +21,10 @@ A small, AI-staffed agency that finds local businesses with neglected Google Bus
 | Compliance & QA | `gbp-compliance` | Gate before anything ships — Google guidelines + anti-spam law |
 | Deployer | `gbp-deployer` | Applies approved changes to profiles, verifies live; deploys our site |
 | Billing Monitor | `gbp-billing-monitor` | Stripe subscriptions, failed payments, dunning, MRR reconcile |
+| Insights Analyst | `gbp-insights-analyst` | Local rank grids, competitor watch, review velocity, AI-search visibility |
+| Growth | `gbp-growth` | Case studies, referrals, partnerships, upsells — markets the agency itself |
 
-Added beyond the original list: **Auditor** (the free audit is what sells), **Sales** (someone has to turn audits into calls), **Client Success** (reports are why clients keep paying), and **Compliance** (one suspended profile can cost a client and your reputation).
+Added beyond the original list: **Insights Analyst** (rank-grid heatmaps sell audits and prove results), **Growth** (referrals, case studies, upsells), **Auditor** (the free audit is what sells), **Sales** (someone has to turn audits into calls), **Client Success** (reports are why clients keep paying), and **Compliance** (one suspended profile can cost a client and your reputation).
 
 ## The assembly line
 ```
@@ -50,6 +54,9 @@ python3 gbp-agency/scripts/pipeline.py list --stage prospect --top 20
 python3 gbp-agency/scripts/pipeline.py move 12 contacted --note "sent email 1"
 python3 gbp-agency/scripts/pipeline.py stale --days 7
 python3 gbp-agency/scripts/pipeline.py add-client 12 --contact "Jane Doe" --email jane@example.com
+python3 gbp-agency/scripts/rank_grid.py <place_id> "roofer" --size 5 --spacing-mi 1   # heatmap + competitor watch
+pip install qrcode   # optional: embeds the QR offline
+python3 gbp-agency/scripts/review_kit.py <place_id> "Business Name"              # printable QR review card
 ```
 
 ## Folder map
@@ -62,7 +69,9 @@ gbp-agency/
   outreach/    drafts per prospect
   clients/     <slug>/ profile.md · log.md · changesets/ · reports/   (_template/ for new clients)
   reports/     weekly/ · billing/ · board.md
-  scripts/     find_prospects.py · pipeline.py
+  scripts/     find_prospects.py · pipeline.py · rank_grid.py · review_kit.py
+  grids/       rank-grid heatmaps per business
+  marketing/   case-studies/ · referrals.csv
   site/        agency landing page
 ```
 

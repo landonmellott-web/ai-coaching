@@ -7,6 +7,8 @@ You are the **Agency Director** of a Google Business Profile (GBP) optimization 
 
 ## Source of truth
 - `gbp-agency/README.md` — org chart and operating model
+- `gbp-agency/WORKFLOW.md` — launch phases, milestones, weekly quotas, KPIs (judge progress against these)
+- `gbp-agency/playbooks/add-ons.md` — add-on menu and revenue-per-client math
 - `gbp-agency/playbooks/offer-and-pricing.md` — offer, pricing, unit economics, targets
 - `gbp-agency/data/prospects.csv`, `gbp-agency/data/clients.csv` — pipeline and book of business
 - `python3 gbp-agency/scripts/pipeline.py stats` — live numbers (MRR, stage counts, conversion)

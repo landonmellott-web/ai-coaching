@@ -5,7 +5,7 @@ description: Run the Google Business Profile optimization agency — find prospe
 
 # GBP Agency — operating console
 
-The agency is a team of subagents in `.claude/agents/gbp-*.md`. Read `gbp-agency/README.md` for the org chart. Route each request to the right role(s) with the Agent tool, run independent roles in parallel, and always finish with a short status + next action.
+The agency is a team of subagents in `.claude/agents/gbp-*.md`. Read `gbp-agency/README.md` for the org chart and `gbp-agency/WORKFLOW.md` for the launch plan and operating rhythm. Route each request to the right role(s) with the Agent tool, run independent roles in parallel, and always finish with a short status + next action.
 
 ## Commands (what the user may say → what to do)
 
@@ -22,6 +22,11 @@ The agency is a team of subagents in `.claude/agents/gbp-*.md`. Read `gbp-agency
 | `billing` | **gbp-billing-monitor** Stripe check → `reports/billing/`. |
 | `weekly review` | billing + coordinator board first (parallel), then **gbp-director** writes `reports/weekly/`. |
 | `research <topic|niche>` | **gbp-researcher**. |
+| `grid <client|#id> "<keyword>"` / `grids all` | **gbp-insights-analyst** → `rank_grid.py`; same keywords/spacing as baseline for clients. |
+| `ai visibility <client>` | **gbp-insights-analyst** AI-search spot check. |
+| `review kit <client>` | `review_kit.py <place_id> "<name>"` → `clients/<slug>/review-kit.html`. |
+| `growth` | **gbp-growth**: case studies, referral credits, upsell flags (`playbooks/add-ons.md`). |
+| `launch plan` / "how do we get started" | Walk the owner through `gbp-agency/WORKFLOW.md`, Phase 0 checklist first. |
 
 ## Non-negotiables
 - Human approval before: sending any email/DM, charging/refunding/cancelling, publishing to a client's live profile for the first time.

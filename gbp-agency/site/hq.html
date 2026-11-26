@@ -1,0 +1,687 @@
+<title>Pinpoint Local HQ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: sticky goal bar, hash-routed views (city, plan, rhythm, addons, team); city = isometric night map, one building per agent. */
+/* Single dark "night city" look by choice (matches Tour Studio HQ): every color is set here. */
+:root{
+  color-scheme:dark;
+  --bg:#0B0E14; --surface:#121722; --sunk:#1A2030; --ink:#E8ECF4; --muted:#8E98AC; --line:#252D3D;
+  --accent:#4FD69C; --accent-soft:#12301F; --on-accent:#0B0E14;
+  --ok:#4FD69C; --ok-soft:#12301F; --warn:#FFB547; --warn-soft:#3A2A10; --bad:#FF6B5E; --bad-soft:#3E1714; --idle:#8E98AC; --idle-soft:#1F2533;
+  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif; --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --r:10px;
+  --c-sky1:#0A1022; --c-sky2:#04060B; --c-far:#0C111B; --c-road:#11151D; --c-lane:#3B4558; --c-walk:#1A202B; --c-plaza:#121822;
+  --c-tree:#173A2A; --c-tree2:#21503A; --c-win:#1A2130; --c-win-on:#FFD27A; --c-warm:#FFB36B; --c-fur:#FF7A3D;
+  --c-headlight:#FFF3C4; --c-tail:#FF4D4D; --c-lamp:#FFCF70; --c-moon:#EDE6CF; --c-pin:#EA4335;
+  --d1:#6F8CFF; --d2:#FF8F52; --d3:#FFD25E; --d4:#3FD6C2;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:1280px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.top .wrap{padding-block:14px 0;display:grid;gap:12px}
+.brandrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;justify-content:space-between}
+h1{font-family:var(--f-display);font-weight:800;font-size:20px;letter-spacing:-.01em;margin:0}
+h1 small{font-family:var(--f-mono);font-weight:400;font-size:11px;color:var(--muted);letter-spacing:.04em;margin-left:8px;text-transform:uppercase}
+.conn{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.goal{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:center}
+.goal .big{font-family:var(--f-display);font-weight:800;font-size:28px;font-variant-numeric:tabular-nums;line-height:1}
+.goal .big span{font-size:14px;color:var(--muted);font-weight:500}
+.bar{position:relative;height:12px;border-radius:6px;background:var(--sunk);overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--ok);border-radius:6px}
+.bar .tick{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
+.goalmeta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.goalmeta strong{color:var(--ink);font-weight:600}
+nav.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.tabs a{padding:10px 12px;color:var(--muted);text-decoration:none;font-weight:600;font-size:13px;border-bottom:2px solid transparent;white-space:nowrap}
+nav.tabs a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
+nav.tabs a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+main .wrap{padding-block:20px 48px;display:grid;gap:24px}
+h2{font-family:var(--f-display);font-weight:700;font-size:15px;margin:0;letter-spacing:.01em}
+.sechead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px}
+.sechead p{margin:0;color:var(--muted);font-size:12px;max-width:70ch}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.s-ready{color:var(--ok);background:var(--ok-soft)}
+.s-setup{color:var(--warn);background:var(--warn-soft)}
+.s-you{color:var(--d3);background:#3A3110}
+.s-place{color:var(--d4);background:#0F2E2A}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+code,.cmd{font-family:var(--f-mono);font-size:12px;background:var(--sunk);padding:1px 6px;border-radius:5px;color:var(--ink)}
+.btn{font:inherit;font-size:13px;font-weight:600;padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+
+/* ---------- city ---------- */
+.citywrap{display:grid;gap:14px}
+.cityframe{position:relative;height:clamp(420px,70vh,780px);border:1px solid var(--line);border-radius:16px;overflow:hidden;background:radial-gradient(120% 90% at 70% 0%,var(--c-sky1),var(--c-sky2) 70%)}
+.city{display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.city.dragging{cursor:grabbing}
+.city text{font-family:var(--f-body)}
+.hud{position:absolute;top:10px;left:10px;display:grid;gap:6px;pointer-events:none;max-width:calc(100% - 120px)}
+.hud .lvl{display:inline-flex;align-items:center;gap:8px;background:rgba(10,14,22,.82);border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+.hud .lvl b{font-family:var(--f-display);font-weight:800;font-size:13px;letter-spacing:.06em;color:var(--c-win-on);text-transform:uppercase}
+.hud .lvl span{font-size:12px;color:var(--ink);font-variant-numeric:tabular-nums}
+.hud .xp{height:5px;border-radius:3px;background:var(--sunk);overflow:hidden;width:180px}
+.hud .xp i{display:block;height:100%;background:linear-gradient(90deg,var(--c-win-on),var(--d2))}
+.hud .nxt{font-size:11px;color:var(--muted)}
+.mapctl{position:absolute;top:10px;right:10px;display:grid;gap:6px}
+.mapctl button,.districts button{font:inherit;font-size:13px;font-weight:700;color:var(--ink);background:rgba(10,14,22,.85);border:1px solid var(--line);border-radius:10px;min-width:40px;height:40px;cursor:pointer}
+.mapctl button[aria-pressed="true"]{border-color:var(--c-win-on);color:var(--c-win-on)}
+.districts{position:absolute;left:10px;right:10px;bottom:10px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.districts button{height:34px;padding:0 12px;font-size:12px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.districts i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.city .fl{fill:#2A3242}.city .fr{fill:#1A202C}.city .ft{fill:#38425A}
+.city .brick .fl{fill:#3B2426}.city .brick .fr{fill:#26171A}.city .brick .ft{fill:#4A3134}
+.city .glass .fl{fill:#13284A}.city .glass .fr{fill:#0C1A33}.city .glass .ft{fill:#1F3D6C}
+.city .metal .fl{fill:#2B3039}.city .metal .fr{fill:#1C2027}.city .metal .ft{fill:#3B414C}
+.city .white .fl{fill:#3E4759}.city .white .fr{fill:#2A3141}.city .white .ft{fill:#56617A}
+.city .warm .fl{fill:#3A2B2A}.city .warm .fr{fill:#271D1D}.city .warm .ft{fill:#4B3A38}
+.city .red .fl{fill:#8A2A2A}.city .red .fr{fill:#5E1C1C}.city .red .ft{fill:#A23434}
+.city .green .fl{fill:#1E4A36}.city .green .fr{fill:#143526}.city .green .ft{fill:#2A6048}
+.city .lamp .fl,.city .lamp .fr,.city .lamp .ft{fill:var(--c-win-on)}
+.city .neonbox .fl,.city .neonbox .fr,.city .neonbox .ft{fill:var(--hue)}
+.city .w{fill:var(--c-win)}
+.city .w.lit,.city .w.lit2{fill:var(--c-win-on)}
+.city .w.warm.lit,.city .w.warm.lit2{fill:var(--c-warm)}
+.city .w.fur.lit,.city .w.fur.lit2{fill:var(--c-fur)}
+.city .w.flk{animation:flicker 2.6s steps(2) infinite}
+.city .trim{fill:none;stroke:var(--hue);stroke-width:1.6}
+.city .neon{fill:var(--hue);font-weight:800;letter-spacing:.08em}
+.city .neon.gold{fill:#FFD25E}.city .neon.red{fill:#FF5A5A}
+.city .dome{fill:#4A5670}.city .dome.gold{fill:#B48A2E}.city .dome.glassd{fill:#24406E}.city .dome.teal{fill:rgba(63,214,194,.35);stroke:var(--d4);stroke-width:1.2}
+.city .bld{cursor:pointer;outline:none}
+.city .bld .art{transition:transform .2s ease}
+.city .bld:hover .art,.city .bld:focus-visible .art,.city .bld.sel .art{transform:translateY(-5px)}
+.city .bld:focus-visible .trim,.city .bld.sel .trim{stroke-width:3.2}
+.city .plate{cursor:pointer}
+.city .pbg{fill:rgba(9,12,19,.9);stroke:var(--hue);stroke-opacity:.55}
+.city .plate.sel .pbg{stroke-opacity:1;stroke-width:2}
+.city .pname{font-size:12px;font-weight:700;fill:var(--ink)}
+.city .pstat{font-size:9.5px;font-family:var(--f-mono);fill:var(--ok);letter-spacing:.04em}
+.city .plate.setup .pstat{fill:var(--warn)}
+.city .plate.you .pstat{fill:var(--d3)}
+.city .plate.place .pstat{fill:var(--d4)}
+.city .beacon{display:none}
+.city .bld.setup .beacon{display:inline;fill:var(--warn);animation:blink 1.6s steps(2) infinite}
+.city .blinkred{fill:#FF3B3B;animation:blink 1.4s steps(2) infinite}
+.city .ring{fill:none;stroke:var(--hue);stroke-width:1.5;opacity:0;transform-box:fill-box;transform-origin:center;animation:ring 2.6s ease-out infinite}
+.city .ring.r2{animation-delay:1.3s}
+.city .puff{fill:#5A6272;opacity:0;transform-box:fill-box;transform-origin:center;animation:puff 3.6s ease-out infinite}
+.city .puff.p2{animation-delay:1.2s}.city .puff.p3{animation-delay:2.4s}
+.city .scan{fill:var(--hue);opacity:.08;animation:scan 2s ease-in-out infinite}
+.city .bubble{fill:var(--d4);opacity:0;transform-box:fill-box;transform-origin:center;animation:bubble 3s ease-in infinite}
+.city .bubble.b2{animation-delay:1s}.city .bubble.b3{animation-delay:2s}
+.city .pinbob{animation:bob 2.4s ease-in-out infinite}
+.city .flow path.route{fill:none;stroke:var(--hue);stroke-width:1.6;stroke-dasharray:2 6;opacity:.55}
+.city .flow .pk{fill:var(--hue)}
+.city .flow.idle path.route{opacity:.18}.city .flow.idle .pk{opacity:.3}
+.city .flabel{display:none}
+.city.labels .flabel,.city .flow.hl .flabel{display:inline}
+.city .flabel rect{fill:rgba(9,12,19,.92);stroke:var(--hue)}
+.city .flabel text{font-size:10.5px;font-weight:700;fill:var(--ink)}
+.city.focusing .flow{opacity:.1}
+.city.focusing .flow.hl{opacity:1}
+.city.focusing .flow.hl path.route{opacity:1;stroke-width:2.6;stroke-dasharray:6 5}
+.city .dname{font-family:var(--f-display);font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.city .star{fill:#C9D3EA}
+@keyframes flicker{0%{fill:var(--c-win-on)}100%{fill:var(--c-win)}}
+@keyframes blink{0%{opacity:1}100%{opacity:.15}}
+@keyframes ring{0%{opacity:.9;transform:scale(.3)}100%{opacity:0;transform:scale(1.8)}}
+@keyframes puff{0%{opacity:0;transform:translate(0,0) scale(.6)}20%{opacity:.75}100%{opacity:0;transform:translate(8px,-30px) scale(1.6)}}
+@keyframes scan{0%,100%{opacity:.06}50%{opacity:.32}}
+@keyframes bubble{0%{opacity:0;transform:translate(0,0)}30%{opacity:.9}100%{opacity:0;transform:translate(0,-22px)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.ticker{overflow:hidden;border:1px solid var(--line);border-radius:10px;background:var(--surface);white-space:nowrap;font-size:12.5px}
+.ticker .track{display:inline-flex;gap:40px;padding:8px 0 8px 100%;animation:crawl 70s linear infinite}
+.ticker .track b{font-weight:600;margin-right:6px}
+.ticker .lbl{font-family:var(--f-mono);font-size:10.5px;color:var(--muted);margin-right:8px}
+@keyframes crawl{to{transform:translateX(-100%)}}
+.gamegrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media (max-width:760px){.gamegrid{grid-template-columns:minmax(0,1fr)}}
+.quests,.achs{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;display:grid;gap:10px;align-content:start}
+.quest{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:start;font-size:13px;background:none;border:0;color:inherit;text-align:left;padding:0;cursor:pointer;font-family:inherit}
+.quest .ck{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line);display:grid;place-items:center;font-size:12px;color:var(--bg)}
+.quest.done .ck{background:var(--ok);border-color:var(--ok)}
+.quest.done .qt{color:var(--muted);text-decoration:line-through}
+.quest .qp{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.achgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.ach{border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:grid;gap:2px;font-size:12px;color:var(--muted)}
+.ach b{font-size:12.5px;color:var(--muted)}
+.ach.on{border-color:var(--c-win-on);background:rgba(255,210,122,.06)}
+.ach.on b{color:var(--c-win-on)}
+@media (prefers-reduced-motion:reduce){.city *,.ticker .track{animation:none!important}.ticker .track{padding-left:12px}}
+
+/* ---------- interior ---------- */
+.interior{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;overscroll-behavior:contain}
+.interior.enter{animation:enterIn .38s cubic-bezier(.2,.7,.2,1)}
+@keyframes enterIn{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.interior.enter{animation:none}}
+.ihead{position:sticky;top:0;z-index:2;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:inset 0 -2px 0 var(--hue);display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:calc(env(safe-area-inset-top,0px) + 10px) max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px))}
+.ititle{display:grid;flex:1 1 160px;min-width:0}
+.ititle h2{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ititle .sub{font-size:12px;color:var(--muted)}
+.inav{display:flex;gap:6px}
+.inav .btn{min-width:40px;font-size:16px;padding:5px 10px}
+.ibody{max-width:1100px;margin:0 auto;padding-block:18px calc(env(safe-area-inset-bottom,0px) + 48px);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:16px}
+.icols{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:grid;gap:10px;align-content:start;min-width:0}
+.card h3{margin:0;font-family:var(--f-display);font-size:14px;font-weight:700}
+.card.alert{border-color:var(--warn);background:linear-gradient(var(--warn-soft),var(--surface) 70%)}
+.role{margin:0;font-size:15px;line-height:1.55;max-width:75ch}
+.card ul,.card ol{margin:0;padding-left:20px;display:grid;gap:5px;font-size:13px}
+.io{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.io div{background:var(--sunk);border-radius:8px;padding:8px 10px;font-size:12.5px}
+.io b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:2px}
+.cmdrow{display:flex;gap:8px;align-items:center;justify-content:space-between;background:var(--sunk);border-radius:8px;padding:7px 8px 7px 10px;min-width:0}
+.cmdrow code{background:none;padding:0;overflow-x:auto;white-space:nowrap;min-width:0}
+.cmdrow button{font:inherit;font-size:11px;font-weight:600;padding:4px 9px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;flex:none}
+.conns{display:flex;flex-wrap:wrap;gap:6px}
+.conns button{font:inherit;font-size:12px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--sunk);color:var(--ink);cursor:pointer}
+.conns button span{color:var(--muted)}
+dl.facts{display:grid;grid-template-columns:110px minmax(0,1fr);gap:6px 10px;margin:0;font-size:13px}
+dl.facts dt{color:var(--muted)}dl.facts dd{margin:0}
+
+/* ---------- plan / rhythm / addons ---------- */
+.phases{display:grid;gap:14px}
+.phase{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:12px;min-width:0}
+.phase .ph{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:space-between}
+.phase .ph b{font-family:var(--f-display);font-size:16px}
+.phase .ph span{font-family:var(--f-mono);font-size:11.5px;color:var(--muted)}
+.phase p{margin:0;color:var(--muted);max-width:75ch}
+.checks{display:grid;gap:8px}
+.checks .quest{font-size:13.5px}
+.quota{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.stat{background:var(--sunk);border-radius:10px;padding:10px 12px;display:grid;gap:2px}
+.stat .v{font-family:var(--f-display);font-weight:800;font-size:22px;line-height:1.15;font-variant-numeric:tabular-nums}
+.stat .l{font-size:11.5px;color:var(--muted)}
+.miles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;position:relative}
+.mile{padding:12px 12px 0;border-top:3px solid var(--line);display:grid;gap:2px}
+.mile b{font-family:var(--f-display);font-size:18px;font-variant-numeric:tabular-nums}
+.mile span{font-size:12px;color:var(--muted)}
+.mile.goal{border-top-color:var(--c-win-on)}.mile.goal b{color:var(--c-win-on)}
+.rhythm{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.rcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:grid;gap:10px;align-content:start;min-width:0}
+.rcard h3{margin:0;font-family:var(--f-display);font-size:15px}
+.rcard .when{font-family:var(--f-mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.ritem{display:grid;grid-template-columns:78px minmax(0,1fr);gap:8px;font-size:13px;padding-top:8px;border-top:1px solid var(--line)}
+.ritem:first-of-type{border-top:0;padding-top:0}
+.ritem .t{font-family:var(--f-mono);font-size:11px;color:var(--muted);padding-top:2px}
+.ritem .who{color:var(--muted);font-size:12px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media (max-width:700px){.split{grid-template-columns:minmax(0,1fr)}}
+.addgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.addon{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:grid;gap:8px;align-content:start}
+.addon .price{font-family:var(--f-display);font-weight:800;font-size:20px}
+.addon h3{margin:0;font-size:14.5px}
+.addon p{margin:0;color:var(--muted);font-size:13px}
+.addon .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--muted)}
+.flowline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px}
+.flowline span{background:var(--sunk);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.flowline i{color:var(--muted);font-style:normal}
+@media (max-width:640px){
+  header.top{position:static}
+  .goal .big{font-size:22px}
+  h1 small{display:none}
+  .goalmeta span:nth-child(n+3){display:none}
+  .cityframe{height:72vh;border-radius:12px}
+  .mapctl button{min-width:36px;height:36px}
+  .hud .xp{width:130px}
+  main .wrap{padding-block:14px 40px}
+  .inav{order:3}
+}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brandrow">
+      <h1>Pinpoint Local HQ<small>GBP agency command center</small></h1>
+      <span class="conn">Phase 0 · Establish</span>
+    </div>
+    <div class="goal">
+      <div class="big">$0<span> / $10,000 MRR</span></div>
+      <div class="bar" role="img" aria-label="$0 of $10,000 monthly recurring revenue goal"><i style="width:0"></i><span class="tick" style="left:10%"></span><span class="tick" style="left:35%"></span><span class="tick" style="left:62.5%"></span></div>
+      <div class="goalmeta">
+        <span>Clients <strong>0</strong> of <strong>40</strong> at $250/mo</span>
+        <span>Pipeline <strong>0</strong> prospects</span>
+        <span>Next milestone <strong>first client</strong> · week 2</span>
+        <span>13 agents · 3 places</span>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Sections">
+      <a href="#city">City</a>
+      <a href="#plan">Launch Plan</a>
+      <a href="#rhythm">Daily Rhythm</a>
+      <a href="#addons">Add-ons</a>
+      <a href="#team">Team Roster</a>
+    </nav>
+  </div>
+</header>
+
+<main><div class="wrap" id="view"></div></main>
+<div id="drawerRoot"></div>
+
+<script>
+(function(){
+/* ---------- data: the agency ---------- */
+const A={
+  prospector:{name:"Prospector",type:"Radar Tower",status:"setup",cadence:"Mon · 150 prospects/week",kpi:"Prospects found & scored",
+    role:"Finds local businesses (here or any city worldwide) whose Google profiles look neglected, scores each 0–100, and adds them to the pipeline.",
+    does:["Searches Google Places for a niche + city (up to 60 results per search)","Scores neglect: no website, no hours, few photos, few reviews, low rating","Skips closed businesses, chains, and profiles with 800+ reviews","Dedupes and appends to prospects.csv, then hands the top 40 to the Auditor"],
+    inp:"A niche + location (\"roofers in Columbus OH\")",out:"prospects.csv rows with score + gaps",
+    cmds:['prospect roofers in Columbus OH','python3 gbp-agency/scripts/find_prospects.py "dentists in Dayton OH" --min-score 40'],
+    files:["scripts/find_prospects.py","data/prospects.csv"],setup:"Needs a Google Places API key (Google Cloud → enable Places API (New) → set GOOGLE_PLACES_API_KEY)."},
+  auditor:{name:"Auditor",type:"Inspection House",status:"ready",cadence:"40 audits/week",kpi:"Audits completed",
+    role:"Turns a prospect into an honest one-page audit scored out of 100 against the top 3 local competitors. The free audit is what opens the door.",
+    does:["Scores 15 areas from the audit rubric (categories, photos, posts, reviews, replies…)","Compares against the top 3 for \"<niche> near <city>\"","Writes the 5 biggest gaps, quick wins, and a paste-ready 3-sentence summary","Marks anything it can't confirm as \"not verified\""],
+    inp:"A scored prospect + rank grid",out:"audits/<slug>.md · stage → audited",cmds:["audit #12"],files:["playbooks/audit-rubric.md","audits/"]},
+  insights:{name:"Insights Analyst",type:"Rank Grid Observatory",status:"setup",cadence:"Prospects on demand · clients 1st of month",kpi:"Average rank & top-3 coverage",
+    role:"Runs local rank grids (a 5×5 heatmap of where a business ranks across its area), competitor watch, review velocity, and AI-search spot checks.",
+    does:["rank_grid.py: 25 searches around the business → color heatmap + competitor table","Same keywords and spacing every month so trends are real","Review velocity vs. the top-3 competitors","Spot-checks ChatGPT / Gemini / AI Overviews for \"best <niche> in <city>\""],
+    inp:"place_id + 2–3 money keywords",out:"grids/<slug>/*.html heatmaps · rank_history.csv",
+    cmds:['grid #12 "roof repair"','python3 gbp-agency/scripts/rank_grid.py <place_id> "roofer" --size 5 --spacing-mi 1'],
+    files:["scripts/rank_grid.py","data/rank_history.csv","grids/"],setup:"Uses the same Google Places API key as the Prospector (25 calls per grid)."},
+  sales:{name:"Sales",type:"Deal Tower",status:"ready",cadence:"40 new emails/week + follow-ups",kpi:"Reply rate ≥ 5%",
+    role:"Writes short, specific outreach that leads with one visible gap, plus the follow-up sequence, call script and objection handling. Drafts only.",
+    does:["Email 1 under 120 words, first line about their real profile","Follow-ups on day 3, 7, 14; stops on any reply or opt-out","Call prep: their audit vs. top competitor, side by side","Never promises rankings; anti-spam footer on every email"],
+    inp:"Audit + rank grid + proof stats",out:"outreach/<slug>.md drafts → your approval",cmds:["outreach #12 #15 #18"],files:["playbooks/outreach-templates.md","outreach/"]},
+  builder:{name:"Builder",type:"Workshop",status:"ready",cadence:"Week 1 of each month + reviews 2×/week",kpi:"Deliverables on time",
+    role:"Produces the actual work: descriptions, categories, services, 4 posts a month, review replies, photo plans, holiday hours. All packaged as a reviewable changeset.",
+    does:["Month 1 Foundation changeset (full fix-up)","4 Google Posts per client per month, in the client's voice","Review replies within the 48-hour SLA","Never touches the live profile; hands to Compliance"],
+    inp:"Client profile + audit + monthly board",out:"clients/<slug>/changesets/*.md (DRAFT)",cmds:["monthly all","reviews all"],files:["playbooks/monthly-service-sop.md","clients/<slug>/changesets/"]},
+  compliance:{name:"Compliance",type:"Inspection Gate",status:"ready",cadence:"Every changeset & outreach draft",kpi:"Zero suspensions",
+    role:"The gate before anything ships. Checks every changeset and email against Google's guidelines and anti-spam law, then returns PASS or FAIL with exact fixes.",
+    does:["No keyword-stuffed names, fake/incentivized reviews, or review gating","No stock/AI photos passed off as real; privacy rules in medical/legal replies","Every stat must be sourced; no ranking guarantees","Writes Result: PASS / FAIL into the file"],
+    inp:"Changesets, outreach drafts, site claims",out:"PASS → Deployer · FAIL → back to Builder",cmds:["(runs automatically inside outreach / monthly / reviews)"],files:["playbooks/compliance-guardrails.md"]},
+  deployer:{name:"Deployer",type:"Launch Pad",status:"ready",cadence:"Weekly posts · 48h review replies",kpi:"Changes verified live",
+    role:"Applies approved changesets to client profiles and proves they went live. Also deploys the agency website.",
+    does:["Refuses anything without a Compliance PASS, active billing, and Manager access","Mode 1: Business Profile API (once Google approves access)","Mode 2: browser-assisted · Mode 3: 10-minute click-by-click checklist","Records live / pending Google review / rejected for every row"],
+    inp:"Changeset with COMPLIANCE_PASS",out:"Live profile + deployment log",cmds:["monthly all"],files:["clients/<slug>/log.md"]},
+  success:{name:"Client Success",type:"Client Lounge",status:"ready",cadence:"Onboarding ≤ 5 days · reports by the 5th",kpi:"Churn < 4%/mo",
+    role:"Onboards new clients, gets Manager access to their profile, sends the one-page monthly report, and keeps clients from leaving.",
+    does:["Welcome email, intake form, Manager-access steps (client stays owner)","Baseline metrics + kickoff summary","Monthly report: what we did, calls/clicks/directions, next month","Spots churn signals and drafts a save plan"],
+    inp:"Paid client · deployment logs · rank grids",out:"Reports, onboarding emails, profile.md",cmds:['won #12 "Jane Doe" jane@example.com',"reports"],files:["playbooks/onboarding.md","clients/_template/profile.md"]},
+  director:{name:"Director",type:"City Hall",status:"ready",cadence:"Daily status · Monday weekly review",kpi:"MRR vs. $10k goal",
+    role:"Runs the business: scoreboard, pipeline health, delivery health, cash, and the top 3 priorities for the week. Tells you what needs your decision.",
+    does:["Weekly review → reports/weekly/<date>.md","Pipeline < 3× target → more prospecting","Reply rate < 3% → rewrite the outreach angle","Escalates clients with missed deliverables"],
+    inp:"pipeline.py stats · billing · board",out:"Weekly review + today's top 3",cmds:["status","weekly review"],files:["WORKFLOW.md","reports/weekly/"]},
+  coordinator:{name:"Coordinator",type:"Clock Tower",status:"ready",cadence:"Continuous",kpi:"Nothing stuck > 7 days",
+    role:"Traffic control. Every handoff goes through it and gets written down. Keeps the pipeline, client folders and the monthly board current.",
+    does:["Moves stages only via pipeline.py so the log stays true","Builds reports/board.md: what's due this week, by whom","Blocks work until billing is active and Manager access is in","One log line per handoff"],
+    inp:"Everything",out:"board.md · activity.log",cmds:["python3 gbp-agency/scripts/pipeline.py stale --days 7"],files:["scripts/pipeline.py","data/activity.log","reports/board.md"]},
+  billing:{name:"Billing Monitor",type:"Bank",status:"setup",cadence:"Daily check · reconcile on the 1st",kpi:"Failed payments recovered",
+    role:"Watches Stripe: active subscriptions, MRR, failed and past-due payments, cancellations. Drafts the reminder emails. Read-only on money.",
+    does:["$250/mo product, $199 rescue, FOUNDING199 coupon, Payment Link","Dunning: day 3 note → day 7 → day 14 pause → day 21 recommend cancel","Keeps clients.csv billing columns in sync","Never refunds, charges or cancels without you"],
+    inp:"Stripe",out:"reports/billing/<date>.md",cmds:["billing"],files:["playbooks/billing-sop.md","data/clients.csv"],setup:"Needs Stripe set up: product, price, Payment Link (say \"set up Stripe\" and approve)."},
+  owner:{name:"Your Office",type:"Founder's Penthouse",status:"you",cadence:"30–60 min/day",kpi:"Calls held · deals closed",
+    role:"The one building only you work in. Approve and send outreach, walk into local businesses, hold sales calls, close, and approve any money action.",
+    does:["Approve & send today's outreach drafts","10 walk-ins/week with a printed audit + free review card","3–5 sales calls/week · close with the Payment Link","Approve the first live change on each client profile"],
+    inp:"Drafts, audits, call prep",out:"Closed deals → Billing",cmds:["status","outreach <ids>"],files:["playbooks/outreach-templates.md (call script + objections)"]},
+  researcher:{name:"Researcher",type:"Library",status:"ready",cadence:"Niche briefs on demand · monthly changelog",kpi:"Only sourced stats used",
+    role:"Finds and verifies why an optimized profile matters, writes niche briefs, and tracks every change Google makes to profiles and policy.",
+    does:["Evidence file: every stat labelled Primary / Secondary / Unverified","Niche briefs: roofing, HVAC, dental, auto…","Monthly \"what changed at Google\" note to Builder & Compliance","Never invents a number"],
+    inp:"Questions from Sales, Compliance, Director",out:"research/why-gbp-matters.md · industries/ · changelog.md",cmds:["research roofing","research changelog"],files:["research/why-gbp-matters.md"]},
+  growth:{name:"Growth",type:"Broadcast Studio",status:"ready",cadence:"Mid-month scan",kpi:"Referrals + add-on revenue",
+    role:"Markets the agency itself: case studies at month 3, the referral program, partner pitches, and upsells that fit what the data shows.",
+    does:["Case study per client after month 3 (with permission)","Referral: both get a month free after month 2 is paid","Partners: web designers, bookkeepers, chambers, BNI","Max one upsell ask per client per quarter"],
+    inp:"Reports, rank history, clients.csv",out:"marketing/case-studies · referrals.csv · upsell flags",cmds:["growth"],files:["playbooks/add-ons.md","marketing/"]},
+  storefront:{name:"Storefront",type:"The Website",status:"place",cadence:"Always open",kpi:"Inbound audit requests",
+    role:"The agency's public landing page: why it matters, what's included, $250/mo, the guarantee, FAQ, and a free-audit request form.",
+    does:["Sourced stats only (Google, BrightLocal)","One plan, one price, one guarantee","Free-audit form feeds the pipeline","Swap name, address, form endpoint, Payment Link before launch"],
+    inp:"Visitors",out:"Audit requests → Your Office",cmds:["(deployed by the Deployer to GitHub Pages / Netlify)"],files:["site/index.html"],setup:"Fill in agency name, mailing address, form endpoint and Payment Link, then deploy."},
+  market:{name:"Add-on Market",type:"Market Hall",status:"place",cadence:"Quarterly offers",kpi:"Revenue per client",
+    role:"Where extra revenue comes from: Review Engine, AI Visibility, Local Site, Listings Sync, Profile Rescue, Citation Cleanup.",
+    does:["+$1,600/mo at 40 clients if 30% take Review Engine and 20% AI Visibility","Review kit generator is built (QR card + scripts)","Offered only when the data shows the need"],
+    inp:"Upsell flags from Growth",out:"Upgraded subscriptions → Billing",cmds:['python3 gbp-agency/scripts/review_kit.py <place_id> "Business Name"'],files:["scripts/review_kit.py","playbooks/add-ons.md"]}
+};
+const DISTRICTS=[
+  {name:"Lead Row",hue:"--d1",blurb:"Find & sell",ids:["prospector","insights","auditor","sales"]},
+  {name:"Workshop Quarter",hue:"--d2",blurb:"Deliver the work",ids:["success","builder","compliance","deployer"]},
+  {name:"City Hall Square",hue:"--d3",blurb:"Run the business",ids:["director","coordinator","owner","billing"]},
+  {name:"Media & Market",hue:"--d4",blurb:"Grow & earn more",ids:["researcher","growth","storefront","market"]}];
+const FLOWS=[
+  ["prospector","auditor","Scored prospects"],["insights","auditor","Rank grids"],["auditor","sales","Audits"],["sales","owner","Drafts to approve"],
+  ["owner","billing","Closed deals"],["billing","success","Paid clients"],["success","builder","Intake + access"],["builder","compliance","Changesets"],
+  ["compliance","deployer","PASS"],["deployer","success","Live changes"],["insights","success","Monthly grids"],["researcher","sales","Proof stats"],
+  ["researcher","compliance","Policy changes"],["growth","prospector","Referrals"],["storefront","owner","Audit requests"],["market","billing","Upsells"],
+  ["director","coordinator","Priorities"],["coordinator","builder","Monthly board"],["billing","director","MRR"]];
+
+/* ---------- helpers ---------- */
+function h(tag,attrs,...kids){const el=document.createElement(tag);if(attrs)for(const k in attrs){const v=attrs[k];if(v==null||v===false)continue;if(k==="class")el.className=v;else if(k.startsWith("on"))el.addEventListener(k.slice(2),v);else el.setAttribute(k,v===true?"":v)}for(const c of kids.flat(Infinity)){if(c==null||c===false)continue;el.append(c.nodeType?c:document.createTextNode(String(c)))}return el}
+const NS="http://www.w3.org/2000/svg";
+function s(tag,attrs,...kids){const el=document.createElementNS(NS,tag);if(attrs)for(const k in attrs){const v=attrs[k];if(v==null||v===false)continue;if(k.startsWith("on"))el.addEventListener(k.slice(2),v);else el.setAttribute(k,v)}for(const c of kids.flat(Infinity)){if(c==null||c===false)continue;el.append(c.nodeType?c:document.createTextNode(String(c)))}return el}
+const STAT={ready:["s-ready","Ready"],setup:["s-setup","Needs setup"],you:["s-you","You"],place:["s-place","Place"]};
+const pill=st=>h("span",{class:"pill "+STAT[st][0]},STAT[st][1]);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function copyBtn(text){return h("button",{type:"button",onclick:async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(text);b.textContent="Copied"}catch(_){const sel=getSelection(),r=document.createRange();r.selectNodeContents(b.previousSibling);sel.removeAllRanges();sel.addRange(r);b.textContent="Selected"}setTimeout(()=>{b.textContent="Copy"},1500)}},"Copy")}
+
+/* ---------- city geometry ---------- */
+const SC=26,CO=0.8660254,OX=700,OY=250;
+function P(x,y,z){z=z||0;return[(x-y)*CO*SC+OX,(x+y)*0.5*SC-z*SC+OY]}
+const f1=n=>n.toFixed(1);
+function pts(...a){return a.map(p=>f1(p[0])+","+f1(p[1])).join(" ")}
+function faceL(x,Y,z){const p=P(x,Y,z);return s("g",{transform:`matrix(${CO},0.5,0,1,${f1(p[0])},${f1(p[1])})`})}
+function faceR(X,y,z){const p=P(X,y,z);return s("g",{transform:`matrix(${CO},-0.5,0,1,${f1(p[0])},${f1(p[1])})`})}
+let SEED=11;const rnd=()=>{SEED=(SEED*16807)%2147483647;return SEED/2147483647};
+function wins(g,len,ht,o){o=o||{};const cw=o.cw||8,ch=o.ch||10,gx=o.gx||14,gy=o.gy||17,top=o.top||8,bot=o.bot||7;
+  const L=len*SC,H=ht*SC;const cols=Math.max(1,Math.floor((L-6)/gx)),rows=Math.max(1,Math.floor((H-top-bot)/gy));const ox=(L-cols*gx)/2+(gx-cw)/2;
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const v=rnd();
+    g.append(s("rect",{class:"w"+(v<0.34?" lit":v<0.6?" lit2":"")+(v>0.88?" flk":"")+(o.warm?" warm":"")+(o.fur?" fur":""),x:f1(ox+c*gx),y:f1(-H+top+r*gy),width:cw,height:ch,rx:1}))}}
+function box(x,y,w,d,hh,o){o=o||{};const z0=o.z||0,z1=z0+hh;const g=s("g",{class:o.tone||"stone"});
+  g.append(s("polygon",{class:"fl",points:pts(P(x,y+d,z0),P(x+w,y+d,z0),P(x+w,y+d,z1),P(x,y+d,z1))}),
+    s("polygon",{class:"fr",points:pts(P(x+w,y+d,z0),P(x+w,y,z0),P(x+w,y,z1),P(x+w,y+d,z1))}),
+    s("polygon",{class:"ft",points:pts(P(x,y,z1),P(x+w,y,z1),P(x+w,y+d,z1),P(x,y+d,z1))}));
+  if(o.win!==false&&hh>0.9){const a=faceL(x,y+d,z0),b=faceR(x+w,y+d,z0);wins(a,w,hh,o.win);wins(b,d,hh,o.win);g.append(a,b)}
+  if(o.trim)g.append(s("polyline",{class:"trim",filter:"url(#glow)",points:pts(P(x,y+d,z1),P(x+w,y+d,z1),P(x+w,y,z1))}));
+  return g}
+function gable(x,y,w,d,z,rise,tone){const a=P(x,y+d/2,z+rise),b=P(x+w,y+d/2,z+rise);return s("g",{class:tone},
+  s("polygon",{class:"ft",points:pts(P(x,y+d,z),P(x+w,y+d,z),b,a)}),s("polygon",{class:"fr",points:pts(P(x+w,y+d,z),P(x+w,y,z),b)}))}
+function pyramid(x,y,w,d,z,rise,tone){const ap=P(x+w/2,y+d/2,z+rise);return s("g",{class:tone},
+  s("polygon",{class:"fl",points:pts(P(x,y+d,z),P(x+w,y+d,z),ap)}),s("polygon",{class:"fr",points:pts(P(x+w,y+d,z),P(x+w,y,z),ap)}))}
+function dome(cx,cy,z,r,cls){const p=P(cx,cy,z),R=r*SC*1.15;return s("path",{class:"dome "+(cls||""),d:`M${f1(p[0]-R)},${f1(p[1])} A${f1(R)},${f1(R*0.95)} 0 0 1 ${f1(p[0]+R)},${f1(p[1])} A${f1(R)},${f1(R*0.5)} 0 0 1 ${f1(p[0]-R)},${f1(p[1])}Z`})}
+function sign(x,Y,z,text,size,cls){const g=faceL(x,Y,z);g.append(s("text",{class:"neon "+(cls||""),x:5,y:0,"font-size":size||10,filter:"url(#glow)"},text));return g}
+function pt(x,y,z){const p=P(x,y,z);return{x:p[0],y:p[1]}}
+function tree(x,y){const a=P(x,y,0),b=P(x,y,0.55),c=P(x,y,0.95);return s("g",null,s("line",{x1:f1(a[0]),y1:f1(a[1]),x2:f1(b[0]),y2:f1(b[1]),stroke:"#3A2D22","stroke-width":2.4}),
+  s("circle",{cx:f1(c[0]),cy:f1(c[1]),r:9.5,fill:"var(--c-tree)"}),s("circle",{cx:f1(c[0]-2.5),cy:f1(c[1]-3),r:5,fill:"var(--c-tree2)"}))}
+function lamp(x,y){const a=P(x,y,0),b=P(x,y,1.15);return s("g",null,s("ellipse",{cx:f1(a[0]),cy:f1(a[1]),rx:30,ry:15,fill:"url(#pool)"}),
+  s("line",{x1:f1(a[0]),y1:f1(a[1]),x2:f1(b[0]),y2:f1(b[1]),stroke:"#4A5466","stroke-width":1.6}),s("circle",{cx:f1(b[0]),cy:f1(b[1]),r:2.6,fill:"var(--c-lamp)",filter:"url(#glow)"}))}
+/* a Google-Maps-style pin, the one symbol this business is about */
+function mapPin(x,y,z,scale,bob){const p=pt(x,y,z);const k=scale||1;
+  const g=s("g",{transform:`translate(${f1(p.x)},${f1(p.y)}) scale(${k})`});const inner=s("g",{class:bob?"pinbob":null});
+  inner.append(s("path",{d:"M0,0 C-4,-10 -12,-16 -12,-25 A12,12 0 1 1 12,-25 C12,-16 4,-10 0,0 Z",fill:"var(--c-pin)",filter:"url(#glow)"}),s("circle",{cx:0,cy:-25,r:4.6,fill:"#5E1712"}));
+  g.append(s("ellipse",{cx:0,cy:1,rx:7,ry:2.5,fill:"#000",opacity:".35"}),inner);return g}
+
+const BUILD={
+  prospector(b){const g=s("g");const tx=b.x+1.05,ty=b.y+1.05;g.append(box(b.x+0.3,b.y+0.3,2.8,2.8,1.1,{tone:"metal",trim:1,win:{top:5}}),sign(b.x+0.35,b.y+3.1,0.85,"SCOUT",9));
+    g.append(box(tx,ty,1.3,1.3,3.8,{tone:"metal",z:1.1,win:{gx:12,gy:20,top:8,bot:10}}));
+    const lp=pt(tx+0.65,ty+0.65,5.4);const beam=s("g",{transform:`translate(${f1(lp.x)},${f1(lp.y)}) scale(1,0.5)`});const rot=s("g");
+    rot.append(s("polygon",{points:"0,0 220,-26 220,26",fill:"url(#beam)"}),s("animateTransform",{attributeName:"transform",type:"rotate",from:"0",to:"360",dur:"8s",repeatCount:"indefinite"}));beam.append(rot);
+    g.append(box(tx+0.1,ty+0.1,1.1,1.1,0.5,{tone:"lamp",z:4.9,win:false}),pyramid(tx,ty,1.3,1.3,5.4,0.7,"metal"),beam,
+      s("circle",{class:"ring",cx:f1(lp.x),cy:f1(lp.y),r:16}),s("circle",{class:"ring r2",cx:f1(lp.x),cy:f1(lp.y),r:16}));return[g,6.2]},
+  insights(b){const g=s("g");g.append(box(b.x+0.5,b.y+0.5,2.6,2.6,3.6,{tone:"glass",trim:1}));
+    const pin=[[0,0,1],[1,0,2],[2,0,1],[0,1,2],[1,1,3],[2,1,2],[0,2,1],[1,2,2],[2,2,1]];const cl={1:"#4FD69C",2:"#FFD25E",3:"#FF8F52"};
+    const top=s("g");pin.forEach(([i,j,c])=>{const p=pt(b.x+1.05+i*0.75,b.y+1.05+j*0.75,3.6);top.append(s("ellipse",{cx:f1(p.x),cy:f1(p.y),rx:6,ry:3.2,fill:cl[c],filter:"url(#glow)"}))});g.append(top);
+    g.append(dome(b.x+1.8,b.y+1.8,3.6,0.55,"glassd"),sign(b.x+0.55,b.y+3.1,3.2,"RANK GRID",9));return[g,4.5]},
+  auditor(b){const g=s("g");const X=b.x+3.12;
+    g.append(box(b.x,b.y,2.6,3,1.5,{tone:"white",trim:1}),gable(b.x,b.y,2.6,3,1.5,0.7,"white"),sign(b.x+0.1,b.y+3,1.2,"AUDITS /100",7.5),
+      box(b.x+3,b.y+0.15,0.25,0.25,2.1,{tone:"metal",win:false}),
+      s("polygon",{class:"scan",points:pts(P(X,b.y+0.4,2.05),P(X,b.y+2.75,2.05),P(X,b.y+2.75,0),P(X,b.y+0.4,0))}),
+      box(b.x+3,b.y+2.8,0.25,0.25,2.1,{tone:"metal",win:false}),box(b.x+3,b.y+0.15,0.25,2.9,0.25,{tone:"neonbox",z:2.1,win:false}));
+    const m=pt(b.x+1.3,b.y+1.5,2.9);g.append(s("circle",{cx:f1(m.x),cy:f1(m.y),r:9,fill:"none",stroke:"var(--hue)","stroke-width":2.6,filter:"url(#glow)"}),s("line",{x1:f1(m.x+6),y1:f1(m.y+6),x2:f1(m.x+15),y2:f1(m.y+15),stroke:"var(--hue)","stroke-width":3.2,"stroke-linecap":"round"}));return[g,3]},
+  sales(b){const g=s("g");g.append(box(b.x+0.4,b.y+0.4,2.6,2.6,5.4,{tone:"glass",trim:1,win:{gx:11,gy:13,cw:7,ch:8}}),
+      box(b.x+0.9,b.y+0.9,1.6,1.6,0.35,{tone:"neonbox",z:5.4,win:false}),sign(b.x+0.45,b.y+3,4.95,"DEALS",13));return[g,5.9]},
+  success(b){const g=s("g");const hp=pt(b.x+1.8,b.y+1.8,3.9);
+    g.append(box(b.x+0.3,b.y+0.3,3,3,3.4,{tone:"warm",trim:1,win:{warm:1,gy:18}}),sign(b.x+0.35,b.y+3.3,3.1,"CLIENT LOUNGE",7.5),
+      s("text",{x:f1(hp.x),y:f1(hp.y),"text-anchor":"middle","font-size":20,class:"neon red",filter:"url(#glow)"},"♥"));return[g,4.1]},
+  builder(b){const g=s("g");const s1=pt(b.x+0.72,b.y+0.72,4.3),s2=pt(b.x+1.62,b.y+0.72,4.3);
+    g.append(box(b.x,b.y,3.8,3.4,1.9,{tone:"brick",trim:1,win:{fur:1}}),box(b.x+0.5,b.y+0.5,0.45,0.45,2.4,{tone:"brick",z:1.9,win:false}),box(b.x+1.4,b.y+0.5,0.45,0.45,2.4,{tone:"brick",z:1.9,win:false}),
+      ...[s1,s2].flatMap((p,i)=>[s("circle",{class:"puff",cx:f1(p.x),cy:f1(p.y),r:6,style:`animation-delay:${i*0.6}s`}),s("circle",{class:"puff p2",cx:f1(p.x),cy:f1(p.y),r:6}),s("circle",{class:"puff p3",cx:f1(p.x),cy:f1(p.y),r:6})]),
+      sign(b.x+0.1,b.y+3.4,1.55,"WORKSHOP",9));return[g,4.4]},
+  compliance(b){const g=s("g");const gate=faceL(b.x+0.2,b.y+3.2,0);
+    gate.append(s("rect",{x:20,y:-40,width:36,height:40,fill:"#0A0D13",stroke:"var(--hue)","stroke-width":1.4}),s("text",{x:38,y:-24,"text-anchor":"middle","font-size":10,"font-weight":800,fill:"#4FD69C",filter:"url(#glow)"},"PASS"),s("text",{x:38,y:-11,"text-anchor":"middle","font-size":8,"font-weight":800,fill:"#FF5A5A",opacity:".7"},"FAIL"));
+    g.append(box(b.x,b.y,3.6,3.2,1.9,{tone:"stone",trim:1}),gate,box(b.x+0.6,b.y+0.6,2.4,2,0.5,{tone:"stone",z:1.9,win:false}),dome(b.x+1.8,b.y+1.6,2.4,0.8,"gold"),sign(b.x+2.2,b.y+3.2,1.45,"QA",11));return[g,3.4]},
+  deployer(b){const g=s("g");const top=pt(b.x+1.5,b.y+1.5,7);const lat=faceL(b.x+1.15,b.y+1.85,1.1);let d="M0,0";for(let i=0;i<12;i++){d+=` L${i%2?0:18},${-(i+1)*12}`}lat.append(s("path",{d,fill:"none",stroke:"#6B7487","stroke-width":1}));
+    g.append(box(b.x,b.y,3,3,1.1,{tone:"metal",trim:1,win:{top:5}}),sign(b.x+0.1,b.y+3,0.85,"DEPLOY",9),box(b.x+1.15,b.y+1.15,0.7,0.7,5.8,{tone:"metal",z:1.1,win:false}),lat,
+      s("circle",{class:"blinkred",cx:f1(top.x),cy:f1(top.y),r:3.4,filter:"url(#glow)"}),s("circle",{class:"ring",cx:f1(top.x),cy:f1(top.y),r:14}),s("circle",{class:"ring r2",cx:f1(top.x),cy:f1(top.y),r:14}));return[g,7]},
+  director(b){const g=s("g");const col=faceL(b.x,b.y+3.4,0);for(let i=0;i<7;i++){col.append(s("rect",{x:8+i*13,y:-44,width:7,height:44,fill:"#5B6680"}));if(i<6)col.append(s("rect",{x:15+i*13,y:-38,width:6,height:26,fill:"var(--c-warm)",opacity:i%2?".9":".5"}))}
+    col.append(s("rect",{x:0,y:-52,width:98.8,height:8,fill:"#6A7591"}));const fp=pt(b.x+1.9,b.y+1.7,3.2),ft=pt(b.x+1.9,b.y+1.7,4.4);
+    g.append(box(b.x,b.y,3.8,3.4,2,{tone:"white",trim:1,win:false}),col,dome(b.x+1.9,b.y+1.7,2,1.15,"gold"),
+      s("line",{x1:f1(fp.x),y1:f1(fp.y),x2:f1(ft.x),y2:f1(ft.y),stroke:"#9AA3B2","stroke-width":1.5}),s("rect",{x:f1(ft.x),y:f1(ft.y),width:15,height:9,fill:"var(--hue)"}),
+      sign(b.x+0.95,b.y+3.4,2.45,"CITY HALL",9));return[g,4.4]},
+  coordinator(b){const g=s("g");const tx=b.x+0.7,ty=b.y+0.7;
+    const clk=face=>{face.append(s("circle",{cx:18,cy:-16,r:11,fill:"var(--c-win-on)",filter:"url(#glow)"}),s("circle",{cx:18,cy:-16,r:11,fill:"none",stroke:"#2A303B","stroke-width":1.5}));
+      const hand=s("line",{x1:18,y1:-16,x2:18,y2:-24,stroke:"#14171D","stroke-width":1.8});hand.append(s("animateTransform",{attributeName:"transform",type:"rotate",from:"0 18 -16",to:"360 18 -16",dur:"10s",repeatCount:"indefinite"}));
+      face.append(hand,s("line",{x1:18,y1:-16,x2:23,y2:-16,stroke:"#14171D","stroke-width":2.2}))};
+    const fL=faceL(tx,ty+1.4,5.9),fR=faceR(tx+1.4,ty+1.4,5.9);clk(fL);clk(fR);
+    g.append(box(b.x,b.y,2.8,2.8,1.8,{tone:"stone",trim:1}),box(tx,ty,1.4,1.4,4.4,{tone:"stone",z:1.8,win:{gx:12,gy:24,top:10,bot:40}}),fL,fR,pyramid(tx,ty,1.4,1.4,6.2,1.3,"metal"),sign(b.x+0.15,b.y+2.8,1.45,"OPS",11));return[g,7.5]},
+  owner(b){const g=s("g");g.append(box(b.x+0.5,b.y+0.5,2.4,2.4,6.4,{tone:"white",trim:1,win:{gx:11,gy:15,cw:7,ch:9}}),
+      box(b.x+0.8,b.y+0.8,1.8,1.8,0.9,{tone:"glass",z:6.4,win:false,trim:1}),sign(b.x+0.55,b.y+2.9,5.9,"YOU",15,"gold"));
+    const t=pt(b.x+1.7,b.y+1.7,7.3);g.append(s("circle",{class:"ring",cx:f1(t.x),cy:f1(t.y),r:14}),s("circle",{class:"ring r2",cx:f1(t.x),cy:f1(t.y),r:14}),s("circle",{cx:f1(t.x),cy:f1(t.y),r:3.4,fill:"#FFD25E",filter:"url(#glow)"}));return[g,7.6]},
+  billing(b){const g=s("g");const col=faceL(b.x,b.y+3,0);for(let i=0;i<6;i++)col.append(s("rect",{x:9+i*15,y:-42,width:8,height:42,fill:"#5B6680"}));
+    for(let i=0;i<5;i++)col.append(s("rect",{x:18+i*15,y:-34,width:5,height:22,fill:"var(--c-warm)",opacity:".75"}));
+    g.append(box(b.x,b.y,3.6,3,1.9,{tone:"white",trim:1,win:false}),col,gable(b.x,b.y,3.6,3,1.9,0.75,"white"),sign(b.x+0.8,b.y+3,1.72,"$ BANK",10,"gold"));return[g,2.9]},
+  researcher(b){const g=s("g");const c=pt(b.x+1.7,b.y+1.6,2.5);
+    g.append(box(b.x,b.y,3.4,3.2,1.6,{tone:"white",trim:1,win:{warm:1}}),dome(b.x+1.7,b.y+1.6,1.6,1.15,"teal"),
+      ...[0,1,2].map(i=>s("circle",{class:"bubble"+(i?" b"+(i+1):""),cx:f1(c.x-8+i*8),cy:f1(c.y),r:2.6})),sign(b.x+0.3,b.y+3.2,1.3,"LIBRARY",10));return[g,3.1]},
+  growth(b){const g=s("g");const scr=faceL(b.x+0.3,b.y+1.5,2.15);
+    scr.append(s("rect",{x:0,y:-40,width:78,height:40,fill:"url(#tv)",stroke:"#3B414C","stroke-width":2}),s("text",{x:39,y:-21,"text-anchor":"middle","font-size":9,"font-weight":800,fill:"#fff"},"REFER A FRIEND"),s("text",{x:39,y:-8,"text-anchor":"middle","font-size":7.5,fill:"#fff",opacity:".85"},"CASE STUDIES"));
+    const ra=pt(b.x+3.3,b.y+0.5,2.3);g.append(box(b.x,b.y,3.6,3.2,2,{tone:"metal",trim:1}),scr,s("circle",{class:"blinkred",cx:f1(ra.x),cy:f1(ra.y),r:3.5,filter:"url(#glow)"}),sign(b.x+0.15,b.y+3.2,1.7,"GROWTH · ON AIR",8));return[g,3.9]},
+  storefront(b){const g=s("g");const aw=faceL(b.x+0.1,b.y+3.2,1.35);for(let i=0;i<8;i++)aw.append(s("rect",{x:i*10,y:0,width:10,height:9,fill:i%2?"#F2EFE6":"#1A7F5A"}));
+    g.append(box(b.x,b.y,3.6,3.2,1.9,{tone:"green",trim:1,win:{warm:1,top:14}}),aw,box(b.x+0.3,b.y+0.3,3,2.6,0.25,{tone:"green",z:1.9,win:false}),sign(b.x+0.2,b.y+3.2,1.65,"PINPOINT LOCAL",7.5));
+    g.append(mapPin(b.x+1.8,b.y+1.6,2.2,1.5,true));return[g,4.4]},
+  market(b){const g=s("g");g.append(box(b.x,b.y,3.8,3.2,1.2,{tone:"warm",trim:1,win:false}));
+    [["#6F8CFF",0],["#FF8F52",1],["#3FD6C2",2],["#FFD25E",3]].forEach(([c,i])=>{const st=s("g",{style:`--hue:${c}`});st.append(box(b.x+0.25+i*0.88,b.y+0.4,0.7,0.7,0.55,{tone:"neonbox",z:1.2,win:false}));g.append(st)});
+    const fr=faceL(b.x,b.y+3.2,0);for(let i=0;i<4;i++)fr.append(s("rect",{x:6+i*21,y:-22,width:15,height:16,fill:"var(--c-warm)",opacity:".8"}));g.append(fr,sign(b.x+0.15,b.y+3.2,1.0,"ADD-ON MARKET",7.5));return[g,2.3]}
+};
+
+/* ---------- city build ---------- */
+const lotXY=(r,c)=>({x0:2+c*7,y0:2+r*7});
+const CITY={b:{},flows:[],svg:null,dragged:false,sel:null};const ANCH={};
+function lotOf(id){for(let r=0;r<4;r++){const c=DISTRICTS[r].ids.indexOf(id);if(c>=0)return{r,c,hue:DISTRICTS[r].hue}}return null}
+const FULL={x:0,y:10,w:1400,h:1040};let VB={...FULL};
+function applyVB(){if(CITY.svg)CITY.svg.setAttribute("viewBox",`${f1(VB.x)} ${f1(VB.y)} ${f1(VB.w)} ${f1(VB.h)}`)}
+function frameAR(){const r=CITY.svg.getBoundingClientRect();return r.width&&r.height?r.width/r.height:1.4}
+function clamp(){VB.x=Math.min(Math.max(VB.x,FULL.x-VB.w*0.4),FULL.x+FULL.w-VB.w*0.6);VB.y=Math.min(Math.max(VB.y,FULL.y-VB.h*0.4),FULL.y+FULL.h-VB.h*0.6)}
+function setView(cx,cy,w){const ar=frameAR();w=Math.min(FULL.w*1.25,Math.max(260,w));VB={x:cx-w/2,y:cy-(w/ar)/2,w,h:w/ar};clamp();applyVB()}
+function fit(){const ar=frameAR();const narrow=CITY.svg.getBoundingClientRect().width<640;if(narrow){setView(700,560,760)}else{const w=Math.max(FULL.w,FULL.h*ar);setView(FULL.x+FULL.w/2,FULL.y+FULL.h/2,w)}}
+function flyTo(r){const p=pt(15,2+7*r+2.5,2);const narrow=CITY.svg.getBoundingClientRect().width<640;setView(p.x,p.y-30,narrow?720:900)}
+function zoomBy(f){setView(VB.x+VB.w/2,VB.y+VB.h/2,VB.w*f)}
+function wirePanZoom(svg){
+  const ptrs=new Map();let start=null;const snap=()=>{start={vb:{...VB},pts:[...ptrs.values()].map(p=>({...p}))}};
+  svg.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.button!==0)return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});if(ptrs.size===1)CITY.dragged=false;snap()});
+  window.addEventListener("pointermove",e=>{if(!ptrs.has(e.pointerId)||!start)return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});const r=svg.getBoundingClientRect();const arr=[...ptrs.values()];
+    if(arr.length===1&&start.pts.length===1){const dx=arr[0].x-start.pts[0].x,dy=arr[0].y-start.pts[0].y;if(!CITY.dragged&&Math.hypot(dx,dy)>7){CITY.dragged=true;svg.classList.add("dragging")}
+      if(CITY.dragged){const k=start.vb.w/r.width;VB={...start.vb,x:start.vb.x-dx*k,y:start.vb.y-dy*k};clamp();applyVB()}}
+    else if(arr.length>=2&&start.pts.length>=2){CITY.dragged=true;const d0=Math.hypot(start.pts[0].x-start.pts[1].x,start.pts[0].y-start.pts[1].y)||1,d1=Math.hypot(arr[0].x-arr[1].x,arr[0].y-arr[1].y)||1;
+      const m0={x:(start.pts[0].x+start.pts[1].x)/2-r.left,y:(start.pts[0].y+start.pts[1].y)/2-r.top},m1={x:(arr[0].x+arr[1].x)/2-r.left,y:(arr[0].y+arr[1].y)/2-r.top};
+      const k0=start.vb.w/r.width;const sx=start.vb.x+m0.x*k0,sy=start.vb.y+m0.y*k0;const nw=Math.min(FULL.w*1.25,Math.max(260,start.vb.w*d0/d1));const k1=nw/r.width;
+      VB={x:sx-m1.x*k1,y:sy-m1.y*k1,w:nw,h:nw*start.vb.h/start.vb.w};clamp();applyVB()}});
+  const end=e=>{if(!ptrs.has(e.pointerId))return;ptrs.delete(e.pointerId);svg.classList.remove("dragging");if(ptrs.size)snap();else start=null};
+  window.addEventListener("pointerup",end);window.addEventListener("pointercancel",end);
+  svg.addEventListener("wheel",e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();const r=svg.getBoundingClientRect();const k=VB.w/r.width;const cx=VB.x+(e.clientX-r.left)*k,cy=VB.y+(e.clientY-r.top)*k;
+    const nw=Math.min(FULL.w*1.25,Math.max(260,VB.w*Math.exp(e.deltaY*0.01)));const k2=nw/VB.w;VB={x:cx-(cx-VB.x)*k2,y:cy-(cy-VB.y)*k2,w:nw,h:VB.h*k2};clamp();applyVB()},{passive:false});
+  if(window.ResizeObserver){let lastW=0;new ResizeObserver(()=>{const r=svg.getBoundingClientRect();if(!r.width)return;if(!lastW){lastW=r.width;fit();return}lastW=r.width;setView(VB.x+VB.w/2,VB.y+VB.h/2,VB.w)}).observe(svg)}
+}
+function pick(id){if(CITY.dragged)return;openDrawer(id)}
+function plateText(st){return st==="ready"?"READY":st==="setup"?"NEEDS SETUP":st==="you"?"YOU WORK HERE":"OPEN"}
+function buildCity(){
+  SEED=11;
+  const svg=s("svg",{class:"city",viewBox:`${FULL.x} ${FULL.y} ${FULL.w} ${FULL.h}`,preserveAspectRatio:"xMidYMid meet",role:"img","aria-label":"Agency city map. Each building is an agent; select one to go inside. Drag to move, pinch to zoom."});
+  CITY.svg=svg;
+  svg.append(s("defs",null,
+    s("filter",{id:"glow",x:"-60%",y:"-60%",width:"220%",height:"220%"},s("feGaussianBlur",{stdDeviation:"2.4",result:"b"}),s("feMerge",null,s("feMergeNode",{in:"b"}),s("feMergeNode",{in:"SourceGraphic"}))),
+    s("radialGradient",{id:"pool"},s("stop",{offset:"0","stop-color":"#FFCF70","stop-opacity":".32"}),s("stop",{offset:"1","stop-color":"#FFCF70","stop-opacity":"0"})),
+    s("radialGradient",{id:"moonglow"},s("stop",{offset:"0","stop-color":"#EDE6CF","stop-opacity":".35"}),s("stop",{offset:"1","stop-color":"#EDE6CF","stop-opacity":"0"})),
+    s("linearGradient",{id:"beam",x1:"0",x2:"1"},s("stop",{offset:"0","stop-color":"#BFD3FF","stop-opacity":".5"}),s("stop",{offset:"1","stop-color":"#BFD3FF","stop-opacity":"0"})),
+    s("linearGradient",{id:"tv",x1:"0",y1:"0",x2:"1",y2:"1"},
+      s("stop",{offset:"0","stop-color":"#3FD6C2"},s("animate",{attributeName:"stop-color",values:"#3FD6C2;#6F8CFF;#FF8F52;#3FD6C2",dur:"7s",repeatCount:"indefinite"})),
+      s("stop",{offset:"1","stop-color":"#6F8CFF"},s("animate",{attributeName:"stop-color",values:"#6F8CFF;#3FD6C2;#FFD25E;#6F8CFF",dur:"7s",repeatCount:"indefinite"})))));
+  const sky=s("g");for(let i=0;i<70;i++){sky.append(s("circle",{class:"star",cx:f1(rnd()*1400),cy:f1(rnd()*360),r:f1(rnd()*1.1+0.3),opacity:f1(rnd()*0.6+0.2)}))}
+  sky.append(s("circle",{cx:1240,cy:110,r:90,fill:"url(#moonglow)"}),s("circle",{cx:1240,cy:110,r:24,fill:"var(--c-moon)"}),s("circle",{cx:1249,cy:104,r:21,fill:"var(--c-sky1)",opacity:".35"}));svg.append(sky);
+  const far=s("g");const edge=(A2,B2,n)=>{for(let i=0;i<n;i++){const t=(i+rnd()*0.6)/n;const x=A2[0]+(B2[0]-A2[0])*t,y=A2[1]+(B2[1]-A2[1])*t;const w=18+rnd()*34,hh=40+rnd()*150;
+    far.append(s("rect",{x:f1(x-w/2),y:f1(y-hh+30),width:f1(w),height:f1(hh),fill:"var(--c-far)"}));for(let k=0;k<6;k++)if(rnd()<0.6)far.append(s("rect",{x:f1(x-w/2+3+rnd()*(w-6)),y:f1(y-hh+36+rnd()*(hh-20)),width:2,height:2.5,fill:"#C8B46A",opacity:f1(0.25+rnd()*0.5)}))}};
+  edge(P(-3,30),P(-3,-3),26);edge(P(-3,-3),P(30,-3),26);svg.append(far);
+  svg.append(s("polygon",{points:pts(P(0,0),P(30,0),P(30,30),P(0,30)),fill:"var(--c-road)",stroke:"#1E2533","stroke-width":2}));
+  const lanes=s("g",{stroke:"var(--c-lane)","stroke-width":1.2,"stroke-dasharray":"7 9",fill:"none"});[1,8,15,22,29].forEach(v=>{lanes.append(s("polyline",{points:pts(P(v,0),P(v,30))}),s("polyline",{points:pts(P(0,v),P(30,v))}))});svg.append(lanes);
+  const loops=[[1,1,29,29],[8,8,22,22],[1,15,15,29],[15,1,29,15],[8,1,22,29]];const cols=["#6F8CFF","#FF8F52","#3FD6C2","#FFD25E","#C9D3EA","#E25555"];const traffic=s("g");let ci=0;
+  loops.forEach((L,li)=>{[-0.45,0.45].forEach((o,di)=>{const [x1,y1,x2,y2]=L;const d=`M${pts(P(x1+o,y1+o))} L${pts(P(x2-o,y1+o))} L${pts(P(x2-o,y2-o))} L${pts(P(x1+o,y2-o))} Z`;
+    const n=li===0?4:2;const dur=40+li*8;for(let k=0;k<n;k++){const car=s("g",null,s("rect",{x:-7,y:-3.4,width:14,height:6.8,rx:2.4,fill:cols[ci++%cols.length]}),s("rect",{x:0.5,y:-2.6,width:3.5,height:5.2,rx:1,fill:"#0A0D13",opacity:".75"}),
+      s("circle",{cx:7,cy:-2,r:1.4,fill:"var(--c-headlight)",filter:"url(#glow)"}),s("circle",{cx:7,cy:2,r:1.4,fill:"var(--c-headlight)",filter:"url(#glow)"}),s("rect",{x:-7.6,y:-3,width:1.3,height:1.8,fill:"var(--c-tail)"}),s("rect",{x:-7.6,y:1.2,width:1.3,height:1.8,fill:"var(--c-tail)"}));
+      const am={dur:dur+"s",repeatCount:"indefinite",rotate:"auto",path:d,begin:f1(-k*dur/n-li*3)+"s"};if(di){am.keyPoints="1;0";am.keyTimes="0;1";am.calcMode="linear"}
+      car.append(s("animateMotion",am));traffic.append(car)}})});svg.append(traffic);
+  const lots=[];DISTRICTS.forEach((d,r)=>d.ids.forEach((id,c)=>lots.push({id,r,c,hue:d.hue})));lots.sort((a,b)=>(a.r+a.c)-(b.r+b.c)||a.c-b.c);
+  const plates=s("g");
+  lots.forEach(L=>{const {x0,y0}=lotXY(L.r,L.c);const hue=`var(${L.hue})`;const a=A[L.id];
+    const lot=s("g",{style:`--hue:${hue}`});
+    lot.append(s("polygon",{points:pts(P(x0,y0),P(x0+5,y0),P(x0+5,y0+5),P(x0,y0+5)),fill:"var(--c-walk)"}),
+      s("polygon",{points:pts(P(x0+0.3,y0+0.3),P(x0+4.7,y0+0.3),P(x0+4.7,y0+4.7),P(x0+0.3,y0+4.7)),fill:"var(--c-plaza)",stroke:hue,"stroke-opacity":".22"}),
+      lamp(x0+0.2,y0+4.8),lamp(x0+4.8,y0+0.2),tree(x0+0.45,y0+0.45));
+    const [art,az]=BUILD[L.id]({x:x0+0.8,y:y0+0.8});ANCH[L.id]=pt(x0+2.5,y0+2.5,az+0.5);
+    const beacon=s("circle",{class:"beacon",cx:f1(ANCH[L.id].x),cy:f1(ANCH[L.id].y-6),r:5,filter:"url(#glow)"});
+    const g=s("g",{class:"bld "+a.status,tabindex:"0",role:"button","aria-label":a.name+", "+STAT[a.status][1]+". Go inside.",onclick:()=>pick(L.id),onkeydown:e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openDrawer(L.id)}}},
+      s("title",null,a.name+": "+a.type),s("g",{class:"art"},art,beacon));
+    lot.append(g);svg.append(lot);
+    const p=pt(x0+5,y0+5,0);const cx=p.x,cy=p.y-6;
+    const pl=s("g",{class:"plate "+a.status,style:`--hue:${hue}`,onclick:()=>pick(L.id)},s("rect",{class:"pbg",x:f1(cx-66),y:f1(cy-12),width:132,height:33,rx:9}),
+      s("circle",{cx:f1(cx-55),cy:f1(cy-2),r:3.4,fill:hue,filter:"url(#glow)"}),s("text",{class:"pname",x:f1(cx+4),y:f1(cy+2),"text-anchor":"middle"},a.name),s("text",{class:"pstat",x:f1(cx+4),y:f1(cy+15),"text-anchor":"middle"},plateText(a.status)));
+    plates.append(pl);CITY.b[L.id]={g,pl}});
+  DISTRICTS.forEach((d,r)=>{const p=pt(-0.6,2+7*r+2.5,0);svg.append(s("text",{class:"dname",x:f1(p.x),y:f1(p.y+4),"text-anchor":"end",fill:`var(${d.hue})`,filter:"url(#glow)"},d.name))});
+  svg.append(plates);
+  const fl=s("g");
+  FLOWS.forEach(([a,b2,label],i)=>{const Aa=ANCH[a],B=ANCH[b2];const dist=Math.hypot(B.x-Aa.x,B.y-Aa.y);const cx=(Aa.x+B.x)/2,cy=Math.min(Aa.y,B.y)-(45+dist*0.22);
+    const d=`M${f1(Aa.x)},${f1(Aa.y)} Q${f1(cx)},${f1(cy)} ${f1(B.x)},${f1(B.y)}`;const mx=0.25*Aa.x+0.5*cx+0.25*B.x,my=0.25*Aa.y+0.5*cy+0.25*B.y;
+    const hue=`var(${lotOf(a).hue})`;const dur=Math.max(2.4,dist/110);const tw=label.length*6.3+18;
+    const idle=A[a].status==="setup";
+    const g=s("g",{class:"flow"+(idle?" idle":""),style:`--hue:${hue}`},s("path",{class:"route",d}),
+      s("circle",{class:"pk",r:3.8,filter:"url(#glow)"},s("animateMotion",{dur:f1(dur)+"s",repeatCount:"indefinite",path:d,begin:f1(-i*0.37)+"s"})),
+      s("circle",{class:"pk",r:2.6,filter:"url(#glow)"},s("animateMotion",{dur:f1(dur)+"s",repeatCount:"indefinite",path:d,begin:f1(-i*0.37-dur/2)+"s"})),
+      s("g",{class:"flabel"},s("rect",{x:f1(mx-tw/2),y:f1(my-10),width:f1(tw),height:20,rx:10}),s("text",{x:f1(mx),y:f1(my+4),"text-anchor":"middle"},label+" →")));
+    fl.append(g);CITY.flows.push({a,b:b2,label,g})});
+  svg.append(fl);
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){try{svg.pauseAnimations()}catch(e){}}
+  wirePanZoom(svg);
+  const hud=h("div",{class:"hud"},h("div",{class:"lvl"},h("b",null,"LVL 1 · Outpost"),h("span",null,"$0/mo · 0 clients")),h("div",{class:"xp"},h("i",{style:"width:0%"})),h("div",{class:"nxt"},"First client → Hamlet"));
+  const lab=h("button",{type:"button","aria-pressed":"false","aria-label":"Show route labels",title:"Label every route",onclick:()=>{const on=!svg.classList.contains("labels");svg.classList.toggle("labels",on);lab.setAttribute("aria-pressed",String(on))}},"⇄");
+  const ctl=h("div",{class:"mapctl"},h("button",{type:"button","aria-label":"Zoom in",onclick:()=>zoomBy(0.75)},"+"),h("button",{type:"button","aria-label":"Zoom out",onclick:()=>zoomBy(1.33)},"−"),h("button",{type:"button","aria-label":"Show whole city",onclick:fit},"⌂"),lab);
+  const dist=h("div",{class:"districts"},DISTRICTS.map((d,r)=>h("button",{type:"button",onclick:()=>flyTo(r)},h("i",{style:`background:var(${d.hue})`}),d.name)));
+  const counts={ready:0,setup:0};Object.values(A).forEach(a=>{if(counts[a.status]!=null)counts[a.status]++});
+  const legend=h("div",{class:"legend"},
+    h("span",null,h("i",{style:"background:var(--ok)"}),counts.ready+" ready to run"),
+    h("span",null,h("i",{style:"background:var(--warn);border-radius:50%"}),counts.setup+" need setup (amber beacon)"),
+    h("span",null,h("i",{style:"background:var(--d3)"}),"Your office"),
+    h("span",null,h("i",{style:"background:var(--d1);height:4px;border-radius:2px"}),"Moving dots = work handed between buildings"));
+  const tick=[["Prospector","Waiting on a Places API key, then 150 prospects/week"],["Auditor","Ready: 100-point rubric loaded"],["Insights","Rank grid + review kit tools built and tested"],["Sales","4-email sequence + call script ready"],["Compliance","Guardrails loaded: no gating, no stuffing, no fake reviews"],["Billing","Waiting on Stripe: $250/mo product + Payment Link"],["Director","Goal set: 40 clients · $10,000 MRR"],["Storefront","Landing page built; needs name, address, form + deploy"]];
+  const ticker=h("div",{class:"ticker"},h("div",{class:"track"},tick.map(([w,t])=>h("span",null,h("span",{class:"lbl"},"SETUP"),h("b",null,w),t))));
+  return h("div",{class:"citywrap"},
+    h("div",{class:"sechead",style:"margin:0"},h("h2",null,"Agency City"),h("p",null,"Tap a building to go inside. Drag to move, pinch or + − to zoom, ⇄ to label every route.")),
+    legend,h("div",{class:"cityframe"},svg,hud,ctl,dist),ticker,
+    h("div",{class:"gamegrid"},launchQuests(),achievements()));
+}
+function setSel(id){CITY.sel=id;if(!CITY.svg)return;CITY.svg.classList.toggle("focusing",!!id);
+  for(const k in CITY.b){CITY.b[k].g.classList.toggle("sel",k===id);CITY.b[k].pl.classList.toggle("sel",k===id)}
+  CITY.flows.forEach(f=>f.g.classList.toggle("hl",!!id&&(f.a===id||f.b===id)))}
+
+/* ---------- launch quests (Phase 0 checklist, remembered in this browser) ---------- */
+const P0=[
+  ["name","Pick the agency name, domain and business email","You"],
+  ["biz","Business basics: LLC/sole prop, bank account, mailing address","You"],
+  ["google","Create the agency Google account (clients add it as Manager)","You"],
+  ["places","Google Cloud: Places API (New) key + $25 budget alert","You + Claude"],
+  ["stripe","Stripe: $250/mo, $199 rescue, FOUNDING199, Payment Link","Billing Monitor"],
+  ["site","Put name, address, form + Payment Link on the site and deploy","Deployer"],
+  ["niches","Pick 2 launch niches; Researcher writes their briefs","Researcher"],
+  ["api","Apply for Google Business Profile API access","You"]];
+let done=store.get("pl-hq-p0",{});
+function syncQuests(){const n=P0.filter(q=>done[q[0]]).length;
+  document.querySelectorAll(".quest[data-k]").forEach(b=>{const d=!!done[b.dataset.k];b.classList.toggle("done",d);b.setAttribute("aria-pressed",String(d));b.querySelector(".ck").textContent=d?"✓":""});
+  document.querySelectorAll(".p0count").forEach(e=>{e.textContent=n+"/"+P0.length+" done · saved in this browser"});
+  document.querySelectorAll(".ach-ribbon").forEach(e=>{const ok=n===P0.length;e.classList.toggle("on",ok);e.firstChild.textContent=(ok?"★ ":"☆ ")+"Ribbon cutting"})}
+function questRow([k,t,who]){const d=!!done[k];return h("button",{type:"button","data-k":k,class:"quest"+(d?" done":""),"aria-pressed":String(d),onclick:()=>{done[k]=!done[k];store.set("pl-hq-p0",done);syncQuests()}},
+  h("span",{class:"ck","aria-hidden":"true"},d?"✓":""),h("span",{class:"qt"},t),h("span",{class:"qp"},who))}
+function launchQuests(){const n=P0.filter(q=>done[q[0]]).length;
+  return h("div",{class:"quests"},h("div",{class:"sechead",style:"margin:0"},h("h2",null,"Launch quests · Phase 0"),h("p",{class:"p0count"},n+"/"+P0.length+" done · saved in this browser")),...P0.map(questRow))}
+function achievements(){const n=P0.filter(q=>done[q[0]]).length;
+  const L=[["Ribbon cutting","Phase 0 complete",n===P0.length],["First pin","First paying client",false],["Founders' five","5 founding clients",false],["Proof","First case study",false],["Hamlet","$2,500 MRR",false],["Town","$5,000 MRR",false],["Borough","25 clients",false],["Metropolis","40 clients · $10k MRR",false]];
+  return h("div",{class:"achs"},h("div",{class:"sechead",style:"margin:0"},h("h2",null,"Milestones"),h("p",null,L.filter(x=>x[2]).length+"/"+L.length+" unlocked")),
+    h("div",{class:"achgrid"},L.map(([t,d,ok],i)=>h("div",{class:"ach"+(ok?" on":"")+(i===0?" ach-ribbon":"")},h("b",null,(ok?"★ ":"☆ ")+t),d))))}
+
+/* ---------- interior ---------- */
+let openId=null;
+function openDrawer(id){const first=openId!==id;openId=id;setSel(id);renderInterior(first)}
+function closeDrawer(){openId=null;setSel(null);renderInterior()}
+function stepAgent(dir){const ids=DISTRICTS.flatMap(d=>d.ids);const i=ids.indexOf(openId);openDrawer(ids[(i+dir+ids.length)%ids.length])}
+function renderInterior(enter){
+  const root=document.getElementById("drawerRoot");root.textContent="";document.body.style.overflow=openId?"hidden":"";
+  if(!openId)return;const a=A[openId];const L=lotOf(openId);const hue=`var(${DISTRICTS[L.r].hue})`;
+  const ins=FLOWS.filter(f=>f[1]===openId),outs=FLOWS.filter(f=>f[0]===openId);
+  const conn=(list,dir)=>list.length?h("div",{class:"conns"},list.map(f=>{const other=dir==="in"?f[0]:f[1];return h("button",{type:"button",onclick:()=>openDrawer(other)},dir==="in"?A[other].name+" ":"",h("span",null,(dir==="in"?"→ ":"")+f[2]+(dir==="out"?" →":"")),dir==="out"?" "+A[other].name:"")})):h("p",{style:"margin:0;color:var(--muted);font-size:13px"},"None");
+  const el=h("div",{class:"interior"+(enter?" enter":""),style:`--hue:${hue}`,role:"dialog","aria-modal":"true","aria-label":a.name},
+    h("div",{class:"ihead"},
+      h("button",{class:"btn",type:"button",onclick:closeDrawer,"aria-label":"Back to the city"},"← City"),
+      h("div",{class:"ititle"},h("h2",null,a.name),h("span",{class:"sub"},a.type+" · "+DISTRICTS[L.r].name)),
+      pill(a.status),
+      h("div",{class:"inav"},h("button",{class:"btn",type:"button","aria-label":"Previous building",onclick:()=>stepAgent(-1)},"‹"),h("button",{class:"btn",type:"button","aria-label":"Next building",onclick:()=>stepAgent(1)},"›"))),
+    h("div",{class:"ibody"},
+      h("p",{class:"role"},a.role),
+      a.setup?h("div",{class:"card alert"},h("h3",null,"Before this building can run"),h("p",{style:"margin:0"},a.setup)):null,
+      h("div",{class:"icols"},
+        h("div",{class:"card"},h("h3",null,"What happens inside"),h("ul",null,a.does.map(x=>h("li",null,x)))),
+        h("div",{class:"card"},h("h3",null,"At a glance"),h("dl",{class:"facts"},h("dt",null,"Runs"),h("dd",null,a.cadence),h("dt",null,"Measured on"),h("dd",null,a.kpi),h("dt",null,"Files"),h("dd",null,a.files.map((f,i)=>[i?", ":"",h("code",null,f)]))),
+          h("div",{class:"io"},h("div",null,h("b",null,"Takes in"),a.inp),h("div",null,h("b",null,"Hands off"),a.out)))),
+      h("div",{class:"card"},h("h3",null,"Tell Claude"),h("p",{style:"margin:0;color:var(--muted);font-size:13px"},"Say these in Claude Code inside the repo."),...a.cmds.map(c=>h("div",{class:"cmdrow"},h("code",null,c),copyBtn(c)))),
+      h("div",{class:"icols"},h("div",{class:"card"},h("h3",null,"Work coming in"),conn(ins,"in")),h("div",{class:"card"},h("h3",null,"Work going out"),conn(outs,"out")))));
+  root.append(el);el.querySelector(".ihead .btn").focus();
+}
+document.addEventListener("keydown",e=>{if(!openId)return;if(e.key==="Escape")closeDrawer();else if(e.key==="ArrowRight")stepAgent(1);else if(e.key==="ArrowLeft")stepAgent(-1)});
+
+/* ---------- other views ---------- */
+function viewPlan(v){
+  const phase=(t,when,goal,body)=>h("article",{class:"phase"},h("div",{class:"ph"},h("b",null,t),h("span",null,when+" · "+goal)),...body);
+  v.append(h("section",null,h("div",{class:"sechead"},h("h2",null,"Launch plan"),h("p",null,"Four phases from zero to $10,000 a month. The agents research, draft, build and check. You approve, send, talk to owners and close.")),
+    h("div",{class:"miles panel",style:"padding:0 12px 12px;margin-bottom:14px"},[["Week 2","$199","First client"],["Week 4","~$1,000","5 founding clients"],["Month 3","~$3,500","15 clients"],["Month 6","~$6,000","25 clients"],["Month 12","$10,000+","40 clients"]].map(([w,m,c],i)=>h("div",{class:"mile"+(i===4?" goal":"")},h("span",null,w),h("b",null,m),h("span",null,c)))),
+    h("div",{class:"phases"},
+      phase("Phase 0 · Establish","Days 1–3","everything switched on",[h("p",null,"Tick these off here or in the City tab. Start with your own city plus 2–3 neighboring towns, in 2 niches: home services, dental/chiro or auto repair."),h("div",{class:"checks"},P0.map(questRow))]),
+      phase("Phase 1 · Founding clients","Weeks 1–4","5 clients at $199/mo",[h("p",null,"Founding rate locked 12 months in exchange for a testimonial and case study. The weekly quota is the whole game at this stage:"),
+        h("div",{class:"quota"},[["150","prospects found & scored"],["40","audits + rank grids"],["40","emails you send"],["10","walk-ins with a printed audit"],["3–5","sales calls"]].map(([n,l])=>h("div",{class:"stat"},h("span",{class:"v"},n),h("span",{class:"l"},l)))),
+        h("p",null,"Math: 40 emails at ~5% reply + 10 walk-ins at ~20% ≈ 4 conversations/week → 1–2 closes/week → 5 clients by week 4. Walk-ins are the local edge: a red rank grid and a free QR review card handed over in person.")]),
+      phase("Phase 2 · Systemize","Months 2–3","10–15 clients",[h("ul",{style:"margin:0;padding-left:20px;display:grid;gap:5px"},
+        ["New clients at full $250/mo","Turn on the scheduled automations (Daily Rhythm tab)","First case study at month 3, then on the site and in email 3","Referral program + pitch 3 partners: web designer, bookkeeper, chamber","Keep delivery ≤ 2.5 hrs/client/month; fix whichever template is slow"].map(x=>h("li",null,x)))]),
+      phase("Phase 3 · Scale","Months 4–12","40 clients · $10k MRR",[h("ul",{style:"margin:0;padding-left:20px;display:grid;gap:5px"},
+        ["Next 2 niches → nearby cities → any city (it's all remote)","Add-ons lift revenue per client from $250 to ~$290","At ~20 clients: part-time VA runs the apply checklists","If Google approves API access: automated posts and review replies"].map(x=>h("li",null,x)))]))));
+}
+function viewRhythm(v){
+  const card=(t,when,items)=>h("div",{class:"rcard"},h("span",{class:"when"},when),h("h3",null,t),...items.map(([tm,txt,who])=>h("div",{class:"ritem"},h("span",{class:"t"},tm),h("div",null,txt,who?h("div",{class:"who"},who):null))));
+  v.append(h("section",null,h("div",{class:"sechead"},h("h2",null,"Daily rhythm"),h("p",null,"What runs when. Your part is 30–60 minutes a day.")),
+    h("div",{class:"panel",style:"padding:14px;margin-bottom:14px;display:grid;gap:10px"},h("h3",{style:"margin:0;font-family:var(--f-display);font-size:14px"},"One client, start to finish"),
+      h("div",{class:"flowline"},["Prospector","Insights + Auditor","Sales","Compliance","You close","Billing","Client Success","Builder","Compliance","Deployer","Monthly report","Growth"].map((x,i,arr)=>[h("span",null,x),i<arr.length-1?h("i",null,"→"):null]))),
+    h("div",{class:"rhythm"},
+      card("Every day","Daily",[["Morning","status → today's top 3","Director"],["Morning","Approve & send outreach drafts","You · Sales → Compliance"],["Midday","Approve review replies (48h SLA)","Builder → Compliance → Deployer"],["Afternoon","Calls, walk-ins, closes; log each one","You"]]),
+      card("Every week","Weekly",[["Mon","Weekly review: MRR, pipeline, delivery, cash","Director"],["Mon","Prospecting batch + top 40 audits & grids","Prospector · Auditor · Insights"],["Tue–Fri","Publish each client's weekly post","Deployer"],["Fri","Billing check + stale deals (7 days)","Billing · Coordinator"]]),
+      card("Every month","Monthly",[["1st","Stripe vs clients.csv reconcile","Billing"],["1st–3rd","Rank grids, same keywords & spacing","Insights"],["By 5th","Client reports sent","Client Success"],["Week 1","Next month's posts → compliance → schedule","Builder"],["Mid","Case studies, referrals, upsell flags","Growth"],["Last Fri","What changed at Google","Researcher"]]),
+      card("Every quarter","Quarterly",[["Q","Categories, attributes, description review","Auditor → Builder"],["Q","NAP citation check · refresh review kit","Builder"],["Q","Pricing & add-on review","Director · Growth"]])),
+    h("div",{class:"split",style:"margin-top:14px"},
+      h("div",{class:"panel tablewrap"},h("table",null,h("thead",null,h("tr",null,h("th",null,"Automation (turn on once there's data)"),h("th",null,"Schedule"))),
+        h("tbody",null,[["Monday brief: status + weekly review","Mon 7:40 am"],["Review watch → draft replies","Mon & Thu"],["Billing check","Daily"],["Stale-deal follow-up drafts","Fri"],["Monthly grids + report drafts","1st"],["Google changelog","Last Fri"]].map(([a,b])=>h("tr",null,h("td",null,a),h("td",{style:"white-space:nowrap;font-family:var(--f-mono);font-size:12px"},b)))))),
+      h("div",{class:"panel tablewrap"},h("table",null,h("thead",null,h("tr",null,h("th",null,"You"),h("th",null,"The agents"))),
+        h("tbody",null,[["Approve & send every email","Find, score, audit, grid, draft"],["Sales calls, walk-ins, closing","Call prep, objection handling"],["Approve money actions","Watch Stripe, draft reminders"],["Approve first live change per client","Changesets, QA, apply checklists"],["Relationships, referrals","Reports, case-study drafts"]].map(([a,b])=>h("tr",null,h("td",null,a),h("td",{style:"color:var(--muted)"},b)))))))));
+}
+function viewAddons(v){
+  const items=[["Rank Grid Report","Included","Monthly 5×5 heatmap for 2–3 keywords + competitor watch. The differentiator.","Insights","Built"],
+    ["Review Engine","+$100/mo","QR counter card, direct link and SMS/email scripts, then we send requests for every completed job.","Builder","Kit built · sending needs an SMS provider"],
+    ["AI Search Visibility","+$50/mo","Does ChatGPT / Gemini / AI Overviews name them for \"best <niche> in <city>\"? Who's named instead, and what to fix.","Insights","Ready"],
+    ["Local Site","$500 + $50/mo","Fast one-page site for businesses with no website, linked from the profile.","Builder + Deployer","Ready"],
+    ["Listings Sync","+$50/mo","Mirror hours, photos and posts to Apple Business Connect, Bing Places, Facebook.","Deployer","Manual for now"],
+    ["Profile Rescue","$199 once","Suspended, duplicate, unverified or lost-ownership profiles.","Client Success","Ready"],
+    ["Citation Cleanup","$300 once","Fix name, address and phone on the top ~30 directories.","Builder","Manual"],
+    ["Multi-location","$200/loc/mo","Core plan per location for 3+ locations, with a roll-up report.","All","Ready"]];
+  v.append(h("section",null,h("div",{class:"sechead"},h("h2",null,"Add-on market"),h("p",null,"At 40 clients, 30% on Review Engine and 20% on AI Visibility adds about $1,600/mo with no new clients. Offer one only when the data shows the need.")),
+    h("div",{class:"addgrid"},items.map(([t,p,d,who,st])=>h("article",{class:"addon"},h("span",{class:"price"},p),h("h3",null,t),h("p",null,d),h("div",{class:"meta"},h("span",{class:"pill "+(st.startsWith("Built")||st==="Ready"?"s-ready":"s-setup")},st),h("span",null,who)))))));
+}
+function viewTeam(v){
+  v.append(h("section",null,h("div",{class:"sechead"},h("h2",null,"Team roster"),h("p",null,"13 agents and 3 places. Select a row to go inside.")),
+    h("div",{class:"panel tablewrap"},h("table",null,h("thead",null,h("tr",null,["Building","Job","Runs","Measured on","Status"].map(t=>h("th",null,t)))),
+      h("tbody",null,DISTRICTS.flatMap(d=>d.ids.map(id=>{const a=A[id];return h("tr",{style:"cursor:pointer",tabindex:"0",onclick:()=>openDrawer(id),onkeydown:e=>{if(e.key==="Enter")openDrawer(id)}},
+        h("td",null,h("strong",null,a.name),h("div",{style:"font-size:12px;color:var(--muted)"},d.name)),h("td",{style:"color:var(--muted);max-width:420px"},a.role),
+        h("td",{style:"font-family:var(--f-mono);font-size:12px;min-width:150px"},a.cadence),h("td",null,a.kpi),h("td",null,pill(a.status)))})))))));
+}
+
+/* ---------- router ---------- */
+const VIEWS={city:v=>v.append(buildCity()),plan:viewPlan,rhythm:viewRhythm,addons:viewAddons,team:viewTeam};
+function current(){const k=location.hash.slice(1);return k in VIEWS?k:"city"}
+function render(){const k=current();document.querySelectorAll("#tabs a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+k?"page":"false"));
+  const v=document.getElementById("view");v.textContent="";CITY.b={};CITY.flows=[];VIEWS[k](v);if(openId)setSel(openId)}
+window.addEventListener("hashchange",render);
+render();
+})();
+</script>
