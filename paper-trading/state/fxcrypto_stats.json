@@ -1,0 +1,201 @@
+{
+ "forex": {
+  "period": "2021-11-30 to 2026-11-27",
+  "since": "2024-11-27",
+  "all": {
+   "n": 307,
+   "win_rate": 36.2,
+   "avg_r": -0.126,
+   "worst_r": -2.23,
+   "best_r": 5.16,
+   "p5_r": -1.03
+  },
+  "recent_2y": {
+   "n": 133,
+   "win_rate": 34.6,
+   "avg_r": -0.206,
+   "worst_r": -1.14,
+   "best_r": 3.95,
+   "p5_r": -1.03
+  },
+  "recent_2y_long": {
+   "n": 73,
+   "win_rate": 37.0,
+   "avg_r": -0.148,
+   "worst_r": -1.14,
+   "best_r": 3.95,
+   "p5_r": -1.03
+  },
+  "recent_2y_short": {
+   "n": 60,
+   "win_rate": 31.7,
+   "avg_r": -0.277,
+   "worst_r": -1.03,
+   "best_r": 2.73,
+   "p5_r": -1.03
+  },
+  "by_symbol": {
+   "EURUSD=X": {
+    "n": 16,
+    "win_rate": 56.2,
+    "avg_r": 0.393,
+    "worst_r": -1.03,
+    "best_r": 2.73,
+    "p5_r": -1.03
+   },
+   "GBPUSD=X": {
+    "n": 21,
+    "win_rate": 28.6,
+    "avg_r": -0.326,
+    "worst_r": -1.02,
+    "best_r": 1.6,
+    "p5_r": -1.02
+   },
+   "AUDUSD=X": {
+    "n": 19,
+    "win_rate": 31.6,
+    "avg_r": -0.194,
+    "worst_r": -1.03,
+    "best_r": 3.95,
+    "p5_r": -1.03
+   },
+   "NZDUSD=X": {
+    "n": 22,
+    "win_rate": 31.8,
+    "avg_r": -0.409,
+    "worst_r": -1.02,
+    "best_r": 1.5,
+    "p5_r": -1.01
+   },
+   "JPY=X": {
+    "n": 18,
+    "win_rate": 16.7,
+    "avg_r": -0.519,
+    "worst_r": -1.03,
+    "best_r": 1.5,
+    "p5_r": -1.03
+   },
+   "CAD=X": {
+    "n": 19,
+    "win_rate": 42.1,
+    "avg_r": -0.2,
+    "worst_r": -1.14,
+    "best_r": 2.5,
+    "p5_r": -1.14
+   },
+   "CHF=X": {
+    "n": 18,
+    "win_rate": 38.9,
+    "avg_r": -0.057,
+    "worst_r": -1.03,
+    "best_r": 2.18,
+    "p5_r": -1.03
+   }
+  }
+ },
+ "crypto": {
+  "period": "2021-11-30 to 2026-11-28",
+  "since": "2024-11-28",
+  "all": {
+   "n": 244,
+   "win_rate": 36.5,
+   "avg_r": 0.967,
+   "worst_r": -1.02,
+   "best_r": 49.38,
+   "p5_r": -1.02
+  },
+  "recent_2y": {
+   "n": 84,
+   "win_rate": 39.3,
+   "avg_r": 0.214,
+   "worst_r": -1.02,
+   "best_r": 6.19,
+   "p5_r": -1.02
+  },
+  "recent_2y_long": {
+   "n": 84,
+   "win_rate": 39.3,
+   "avg_r": 0.214,
+   "worst_r": -1.02,
+   "best_r": 6.19,
+   "p5_r": -1.02
+  },
+  "recent_2y_short": {
+   "n": 0
+  },
+  "by_symbol": {
+   "BTC-USD": {
+    "n": 9,
+    "win_rate": 44.4,
+    "avg_r": 0.323,
+    "worst_r": -1.02,
+    "best_r": 2.84,
+    "p5_r": -1.02
+   },
+   "ETH-USD": {
+    "n": 11,
+    "win_rate": 45.5,
+    "avg_r": 0.103,
+    "worst_r": -1.01,
+    "best_r": 3.27,
+    "p5_r": -1.01
+   },
+   "SOL-USD": {
+    "n": 8,
+    "win_rate": 75.0,
+    "avg_r": 1.075,
+    "worst_r": -0.65,
+    "best_r": 6.19,
+    "p5_r": -0.65
+   },
+   "XRP-USD": {
+    "n": 9,
+    "win_rate": 33.3,
+    "avg_r": 0.176,
+    "worst_r": -1.02,
+    "best_r": 4.04,
+    "p5_r": -1.02
+   },
+   "BNB-USD": {
+    "n": 11,
+    "win_rate": 45.5,
+    "avg_r": 0.494,
+    "worst_r": -1.02,
+    "best_r": 3.89,
+    "p5_r": -1.02
+   },
+   "ADA-USD": {
+    "n": 11,
+    "win_rate": 18.2,
+    "avg_r": -0.44,
+    "worst_r": -1.01,
+    "best_r": 1.88,
+    "p5_r": -1.01
+   },
+   "DOGE-USD": {
+    "n": 8,
+    "win_rate": 37.5,
+    "avg_r": -0.176,
+    "worst_r": -1.01,
+    "best_r": 1.62,
+    "p5_r": -1.01
+   },
+   "AVAX-USD": {
+    "n": 8,
+    "win_rate": 25.0,
+    "avg_r": -0.038,
+    "worst_r": -1.02,
+    "best_r": 2.56,
+    "p5_r": -1.02
+   },
+   "LINK-USD": {
+    "n": 9,
+    "win_rate": 33.3,
+    "avg_r": 0.545,
+    "worst_r": -1.01,
+    "best_r": 4.19,
+    "p5_r": -1.01
+   }
+  }
+ }
+}

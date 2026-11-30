@@ -61,7 +61,7 @@ def _corr(a, b):
 
 
 def review(agent, key, sym, setup, entry, stop, target, shares, gate, stats, data, book, earnings, cutoff,
-           total_equity, open_risk, atr_now, why):
+           total_equity, open_risk, atr_now, why, news=None):
     from universe import SECTOR_OF, SECTOR_ETFS
     sector = SECTOR_OF.get(sym) or SECTOR_ETFS.get(sym, "Market")
     risk = round(shares * (entry - stop), 2)
@@ -96,6 +96,8 @@ def review(agent, key, sym, setup, entry, stop, target, shares, gate, stats, dat
     bad_gap = round(p5 * risk, 2)
     check("A bad gap", -bad_gap <= MAX_BAD_GAP_LOSS * total_equity,
           f"the worst 5% of backtest trades lost {p5}R or more: ${-bad_gap:,.2f} here; the limit is {100 * MAX_BAD_GAP_LOSS:.0f}% of combined equity")
+
+    check("News", not news, news or "no red-flag headlines in the last 3 days")
 
     failed = [c["name"] for c in checks if c["result"] == "Fail"]
     sid = f"{key}-{sym}"

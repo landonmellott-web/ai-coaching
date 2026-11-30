@@ -13,6 +13,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from market import bars, analyze, next_earnings, atr, sma
 from universe import SECTOR_ETFS, STOCKS, SECTOR_OF
 from preflight import load_stats, setup_gate, sector_gate, review
+import fxcrypto as FXC
+from news import watch as watch_news
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LEDGER = os.path.join(ROOT, "state", "ledger.json")
@@ -24,13 +26,13 @@ EARNINGS_DAYS = 14       # no new entries this close to a report
 
 # The three agents. Each one is its own paper account with its own slice of the $5,000.
 AGENTS = {
-    "pullback": {"name": "Pullback agent", "platform": "Paper account A", "cash": 2000.0,
+    "pullback": {"name": "Pullback agent", "platform": "Paper account A", "cash": 1500.0,
                  "about": "Setup A from the plan: buys a dip to the 20-day average in a stock that is trending up.",
                  "max_positions": 3, "time_stop": 10},
-    "breakout": {"name": "Breakout agent", "platform": "Paper account B", "cash": 1500.0,
+    "breakout": {"name": "Breakout agent", "platform": "Paper account B", "cash": 1000.0,
                  "about": "Setup B from the plan: buys a close above a 3-week tight range on heavy volume.",
                  "max_positions": 3, "time_stop": 15},
-    "sector": {"name": "Sector ETF agent", "platform": "Paper account C", "cash": 1500.0,
+    "sector": {"name": "Sector ETF agent", "platform": "Paper account C", "cash": 1000.0,
                "about": "Holds the 3 strongest sector ETFs that are above a rising 50-day average; rechecks every Monday.",
                "max_positions": 3, "time_stop": None},
 }
@@ -39,6 +41,7 @@ RISK_WEAK_MARKET = 0.01  # halved while SPY is below its 50-day average, as the 
 MAX_POSITION = 0.35      # largest single position, share of account equity
 WEEKLY_LOSS_LIMIT = 0.06
 DRAWDOWN_LIMIT = 0.15
+ALL = {**AGENTS, **FXC.AGENTS}   # all five agents, for names and starting cash
 
 
 def now_et():
@@ -51,7 +54,7 @@ def load_ledger(reset=False):
     return {"created": now_et().isoformat(timespec="minutes"), "last_bar": None,
             "accounts": {k: {"cash": a["cash"], "start": a["cash"], "positions": {}, "orders": [],
                              "trades": [], "equity": [], "peak": a["cash"], "halted": None}
-                         for k, a in AGENTS.items()},
+                         for k, a in ALL.items()},
             "log": []}
 
 
@@ -68,8 +71,12 @@ def bar_on(b, date):
     return next((x for x in b if x["date"] == date), None)
 
 
+def pos_value(s, p, price):
+    return FXC.value(s, p, price) if "notional" in p else p["shares"] * price
+
+
 def equity(acct, prices):
-    return acct["cash"] + sum(p["shares"] * prices.get(s, p["entry"]) for s, p in acct["positions"].items())
+    return acct["cash"] + sum(pos_value(s, p, prices.get(s, p["entry"])) for s, p in acct["positions"].items())
 
 
 def log(L, msg):
@@ -167,8 +174,8 @@ def run(reset=False):
         dates = [last]                       # first run: nothing to fill yet, only signals at the latest close
     else:
         for d in dates:
-            for key, acct in L["accounts"].items():
-                process_day(L, key, acct, data, d)
+            for key in AGENTS:
+                process_day(L, key, L["accounts"][key], data, d)
     L["last_bar"] = last
     prices = {s: b[-1]["close"] for s, b in data.items()}
 
@@ -196,6 +203,24 @@ def run(reset=False):
         a["earnings_ok"] = earnings_ok(a["symbol"])
         a["sector"] = SECTOR_OF[a["symbol"]]
 
+    # News watcher: headlines for everything held, ordered or on the watchlist, plus every currency pair and coin
+    targets = {a["symbol"]: (a["symbol"], None) for a in watch}
+    for ac in L["accounts"].values():
+        for s in list(ac["positions"]) + [o["symbol"] for o in ac["orders"]]:
+            targets.setdefault(s, (FXC.name(s), FXC.CRYPTO.get(s) or (FXC.FX.get(s) or s)))
+    targets.update({s: (n, n) for s, n in FXC.CRYPTO.items()})
+    targets.update({s: (n, n) for s, n in FXC.FX.items()})
+    news_rows, news_flags, news_failed = watch_news(targets)
+    held_all = {s: ALL[k]["name"] for k, ac in L["accounts"].items() for s in ac["positions"]}
+    for r in news_rows:
+        r["held_by"] = held_all.get(r["symbol"], "")
+    L["news"] = {"rows": news_rows[:150], "flags": news_flags, "failed": news_failed}
+    for s, f in news_flags.items():
+        if s in held_all:
+            log(L, f"News watcher: ALERT on {FXC.name(s)}, held by {held_all[s]} — {f}")
+    if news_failed:
+        log(L, f"News watcher: could not fetch headlines for {', '.join(news_failed)}")
+
     # Pre-trade checks: a setup trades only while its recent backtest is profitable in this kind of market
     stats = load_stats(log=lambda m: log(L, m))
     gates = {"pullback": setup_gate(stats, "pullback", weak), "breakout": setup_gate(stats, "breakout", weak),
@@ -215,7 +240,7 @@ def run(reset=False):
             acct["halted"] = f"weekly loss limit hit (${week_pnl:.2f}): no new trades until next week"
         elif acct["halted"] and acct["halted"].startswith("weekly"):
             acct["halted"] = None
-        if acct["halted"]:
+        if acct["halted"] or key not in AGENTS:
             continue
         held = set(acct["positions"]) | {o["symbol"] for o in acct["orders"]}
         slots = AGENTS[key]["max_positions"] - len(held)
@@ -271,7 +296,7 @@ def run(reset=False):
                           shares=shares, gate=gates[key], stats=stats, data=data, book=[s for s, _ in book],
                           earnings=earn.get(sym) if sym in earn else next_earnings(sym), cutoff=cutoff,
                           total_equity=total_eq, open_risk=sum(p["risk_usd"] for a in L["accounts"].values() for p in a["positions"].values()),
-                          atr_now=atr(data[sym]), why=why)
+                          atr_now=atr(data[sym]), why=why, news=news_flags.get(sym))
             L["checks"].append(rep_)
             if rep_["decision"] != "Approved":
                 log(L, f"{AGENTS[key]['name']}: BLOCKED {sym} by pre-trade checks — {rep_['blocked_by']}")
@@ -282,6 +307,12 @@ def run(reset=False):
             slots -= 1
             log(L, f"{AGENTS[key]['name']}: ORDER buy {shares} {sym} at the next open (signal close ${entry:.2f}, stop ${stop}, target {target and '$' + str(target)}) — passed all pre-trade checks")
     L["first_signals_pending"] = False
+
+    # Forex and crypto agents: their own bars (crypto trades 7 days a week), fills, exits and checks
+    fx_prices, fx_checks, fx_gates = FXC.step(L, log, news_flags, RISK, lambda: sum(equity(a, prices) for a in L["accounts"].values()))
+    prices.update(fx_prices)
+    L["checks"] += fx_checks
+    L["gates"].update(fx_gates)
 
     for key, acct in L["accounts"].items():
         eq = round(equity(acct, prices), 2)
@@ -300,9 +331,9 @@ def write_journal(L):
     rows = ["date_in,ticker,setup,entry,stop,target,shares,risk_usd,date_out,exit,pnl_usd,r_multiple,followed_rules,notes"]
     for key, acct in L["accounts"].items():
         for t in acct["trades"]:
-            rows.append(f"{t['date_in']},{t['symbol']},{t['setup']},{t['entry']},{t['stop']},{t['target'] or ''},{t['shares']},{t['risk_usd']},{t['date_out']},{t['exit']},{t['pnl']},{t['r']},Y,{AGENTS[key]['name']} - {t['reason']}")
+            rows.append(f"{t['date_in']},{t['symbol']},{t['setup']},{t['entry']},{t['stop']},{t['target'] or ''},{t['shares']},{t['risk_usd']},{t['date_out']},{t['exit']},{t['pnl']},{t['r']},Y,{ALL[key]['name']} - {t['reason']}")
         for s, p in acct["positions"].items():
-            rows.append(f"{p['date_in']},{s},{p['setup']},{p['entry']},{p['stop']},{p['target'] or ''},{p['shares']},{p['risk_usd']},,,,,Y,{AGENTS[key]['name']} - open")
+            rows.append(f"{p['date_in']},{s},{p['setup']},{p['entry']},{p['stop']},{p['target'] or ''},{p['shares']},{p['risk_usd']},,,,,Y,{ALL[key]['name']} - open")
     open(JOURNAL, "w").write("\n".join(rows) + "\n")
 
 
@@ -312,33 +343,41 @@ def _status(key, gate):
     return "Benchmark: holding SPY" if key == "sector" else "Gate closed: in cash"
 
 
+def _fmt_px(v):
+    return None if v is None else (round(v, 2) if v >= 20 else round(v, 5))
+
+
 def write_dashboard(L, an, watch, prices, spy_a, weak, risk_pct, strong):
     """One JSON file of flat tables, one per dashboard section."""
     accounts, positions, orders, trades, curve = [], [], [], [], []
     for key, acct in L["accounts"].items():
-        name = AGENTS[key]["name"]
+        name = ALL[key]["name"]
         eq = round(equity(acct, prices), 2)
         closed = acct["trades"]
         wins = [t for t in closed if t["pnl"] > 0]
         unreal = 0.0
         for s, p in acct["positions"].items():
-            px = round(prices.get(s, p["entry"]), 2)
-            pnl = round((px - p["entry"]) * p["shares"], 2)
+            px = prices.get(s, p["entry"])
+            val = pos_value(s, p, px)
+            cost = p["notional"] if "notional" in p else p["shares"] * p["entry"]
+            pnl = round(val - cost, 2)
             unreal += pnl
-            positions.append({"agent": name, "symbol": s, "setup": p["setup"], "shares": p["shares"], "entry": p["entry"],
-                              "price": px, "value": round(px * p["shares"], 2), "stop": p["stop"], "target": p["target"],
-                              "pnl": pnl, "pnl_pct": round(100 * (px / p["entry"] - 1), 2), "date_in": p["date_in"], "days": p["days"]})
+            positions.append({"agent": name, "symbol": FXC.name(s), "setup": p["setup"], "shares": round(p["shares"], 6), "entry": _fmt_px(p["entry"]),
+                              "price": _fmt_px(px), "value": round(val, 2), "stop": _fmt_px(p["stop"]), "target": p["target"],
+                              "pnl": pnl, "pnl_pct": round(100 * pnl / cost, 2) if cost else 0, "date_in": p["date_in"], "days": p["days"]})
         for o in acct["orders"]:
-            orders.append({"agent": name, "symbol": o["symbol"], "setup": o["setup"], "shares": o["shares"],
-                           "signal_close": round(o["limit_ref"], 2), "cost": round(o["limit_ref"] * o["shares"], 2),
-                           "stop": o["stop"], "target": o["target"], "placed": o["placed"], "why": o["why"]})
+            cost = o["notional"] if "notional" in o else o["limit_ref"] * o["shares"]
+            orders.append({"agent": name, "symbol": FXC.name(o["symbol"]), "setup": o["setup"],
+                           "shares": None if "notional" in o else o["shares"],
+                           "signal_close": _fmt_px(o["limit_ref"]), "cost": round(cost, 2),
+                           "stop": _fmt_px(o["stop"]), "target": o["target"], "placed": o["placed"], "why": o["why"]})
         for n, tr in enumerate(closed):
             trades.append({"id": f"{key}-{n + 1}", "agent": name, "symbol": tr["symbol"], "setup": tr["setup"], "shares": tr["shares"],
                            "date_in": tr["date_in"], "entry": tr["entry"], "date_out": tr["date_out"], "exit": tr["exit"],
                            "pnl": tr["pnl"], "r": tr["r"], "reason": tr["reason"]})
         for e in acct["equity"]:
             curve.append({"date": e["date"], "agent": name, "equity": e["equity"]})
-        accounts.append({"id": key, "agent": name, "platform": AGENTS[key]["platform"], "strategy": AGENTS[key]["about"],
+        accounts.append({"id": key, "agent": name, "platform": ALL[key]["platform"], "strategy": ALL[key]["about"],
                          "start": acct["start"], "cash": round(acct["cash"], 2), "equity": eq,
                          "pnl": round(eq - acct["start"], 2), "return_pct": round(100 * (eq / acct["start"] - 1), 2),
                          "unrealized": round(unreal, 2), "open_positions": len(acct["positions"]), "pending_orders": len(acct["orders"]),
@@ -372,21 +411,25 @@ def write_dashboard(L, an, watch, prices, spy_a, weak, risk_pct, strong):
                    "status": status})
     checks = [{k: c[k] for k in ("id", "agent", "symbol", "setup", "decision", "blocked_by", "shares", "entry", "stop", "target",
                                   "if_target", "if_stop", "if_bad_gap", "if_worst", "expected", "track_record", "checks_passed")} for c in L.get("checks", [])]
-    gates = [{"setup": k, "agent": AGENTS[k]["name"], "ok": "Open" if g["ok"] else "Closed", "detail": g["detail"]} for k, g in L.get("gates", {}).items()]
+    gates = [{"setup": k, "agent": ALL[k]["name"], "ok": "Open" if g["ok"] else "Closed", "detail": g["detail"]} for k, g in L.get("gates", {}).items()]
     check_rows = [{"id": c["id"], "check": x["name"], "result": x["result"], "detail": x["detail"]} for c in L.get("checks", []) for x in c["checks"]]
     log_rows = [{"time": x["time"].replace("T", " "), "event": x["msg"]} for x in L["log"][-40:][::-1]]
     dash = {"summary": summary, "accounts": accounts, "positions": positions, "orders": orders, "trades": trades[-100:],
             "equity": curve, "sectors": sectors, "watchlist": wl, "log": log_rows,
             "checks": checks, "check_details": check_rows, "gates": gates,
+            "news": [{k: r.get(k) for k in ("symbol", "name", "date", "age_days", "publisher", "title", "link", "flag", "held_by")}
+                     for r in (L.get("news") or {}).get("rows", [])],
             "meta": [{"label": "Engine", "value": "paper-trading/engine/run.py in landonmellott-web/ai-coaching"},
                      {"label": "Prices", "value": "Yahoo Finance daily bars (completed sessions only)"},
                      {"label": "Earnings dates", "value": "Nasdaq analyst earnings-date endpoint"},
-                     {"label": "Fills", "value": f"Orders fill at the next session's open, ${SLIPPAGE:.2f}/share slippage on every fill; simulated, no broker"}]}
+                     {"label": "News", "value": "Yahoo Finance search headlines, scanned for red-flag words; flagged within 3 days blocks new orders"},
+                     {"label": "Fills", "value": f"Orders fill at the next session's open: ${SLIPPAGE:.2f}/share slippage on stocks, 0.02% on currencies, 0.1% on crypto; simulated, no broker"}]}
     COLS = {"positions": ["agent", "symbol", "setup", "shares", "entry", "price", "value", "stop", "target", "pnl", "pnl_pct", "date_in", "days"],
             "orders": ["agent", "symbol", "setup", "shares", "signal_close", "cost", "stop", "target", "placed", "why"],
             "trades": ["id", "agent", "symbol", "setup", "shares", "date_in", "entry", "date_out", "exit", "pnl", "r", "reason"],
             "checks": ["id", "agent", "symbol", "setup", "decision", "blocked_by", "shares", "entry", "stop", "target", "if_target", "if_stop", "if_bad_gap", "if_worst", "expected", "track_record", "checks_passed"],
-            "check_details": ["id", "check", "result", "detail"]}
+            "check_details": ["id", "check", "result", "detail"],
+            "news": ["symbol", "name", "date", "age_days", "publisher", "title", "link", "flag", "held_by"]}
     dash["columns"] = {k: COLS.get(k) or (list(v[0]) if v else []) for k, v in dash.items() if isinstance(v, list) and k != "meta"}
     json.dump(dash, open(DASHBOARD, "w"), indent=1)
 
@@ -403,7 +446,7 @@ def cancel(key, sym, reason):
         if c["id"] == f"{key}-{sym}":
             c["decision"], c["blocked_by"] = "Blocked", f"Review veto: {reason}"
             c["checks"].append({"name": "Analyst review", "result": "Fail", "detail": reason})
-    log(L, f"{AGENTS[key]['name']}: CANCELLED {sym} after review — {reason}")
+    log(L, f"{ALL[key]['name']}: CANCELLED {sym} after review — {reason}")
     json.dump(L, open(LEDGER, "w"), indent=1)
     print("cancelled; rerun `python3 run.py --redraw` to refresh the dashboard file")
 
@@ -416,6 +459,9 @@ def redraw():
         data = {s: b for s, b in zip(syms, ex.map(completed_bars, syms)) if b}
     an = {s: a for s, a in ((s, analyze(s, b)) for s, b in data.items()) if a}
     prices = {s: b[-1]["close"] for s, b in data.items()}
+    for s in list(FXC.FX) + list(FXC.CRYPTO):
+        b = FXC.completed(s)
+        if b: prices[s] = b[-1]["close"]
     old = json.load(open(DASHBOARD)) if os.path.exists(DASHBOARD) else {}
     keep = {w["symbol"]: w for w in old.get("watchlist", [])}
     watch = [dict(an[s], earnings=w["earnings"] or None, earnings_ok=w["status"] != "Earnings soon", sector=w["sector"]) for s, w in keep.items() if s in an]
@@ -423,8 +469,28 @@ def redraw():
     write_dashboard(L, an, watch, prices, an["SPY"], weak, RISK_WEAK_MARKET if weak else RISK, set())
 
 
+def close_now(key, sym, reason):
+    """Close a holding at its last completed close (used by the daily review after a news alert)."""
+    L = load_ledger()
+    acct = L["accounts"][key]
+    if sym not in acct["positions"]:
+        print(f"{key} does not hold {sym}"); return
+    if key in FXC.AGENTS:
+        b = FXC.completed(sym)
+        FXC._close(L, log, key, acct, sym, b[-1]["close"], b[-1]["date"], f"review: {reason}")
+    else:
+        b = completed_bars(sym)
+        close_position(L, key, acct, sym, b[-1]["close"], b[-1]["date"], f"review: {reason}")
+    json.dump(L, open(LEDGER, "w"), indent=1)
+    write_journal(L)
+    print("closed; rerun `python3 run.py --redraw` to refresh the dashboard file")
+
+
 if __name__ == "__main__":
-    if "--cancel" in sys.argv:
+    if "--close" in sys.argv:
+        i = sys.argv.index("--close")
+        close_now(sys.argv[i + 1], sys.argv[i + 2], " ".join(sys.argv[i + 3:]) or "closed in review")
+    elif "--cancel" in sys.argv:
         i = sys.argv.index("--cancel")
         cancel(sys.argv[i + 1], sys.argv[i + 2], " ".join(sys.argv[i + 3:]) or "vetoed in review")
     elif "--redraw" in sys.argv:
