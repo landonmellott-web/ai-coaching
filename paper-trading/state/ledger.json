@@ -1,0 +1,184 @@
+{
+ "created": "2026-11-29T19:31-05:00",
+ "last_bar": "2026-11-27",
+ "accounts": {
+  "pullback": {
+   "cash": 2000.0,
+   "start": 2000.0,
+   "positions": {},
+   "orders": [],
+   "trades": [],
+   "equity": [
+    {
+     "date": "2026-11-27",
+     "equity": 2000.0
+    }
+   ],
+   "peak": 2000.0,
+   "halted": null
+  },
+  "breakout": {
+   "cash": 1500.0,
+   "start": 1500.0,
+   "positions": {},
+   "orders": [],
+   "trades": [],
+   "equity": [
+    {
+     "date": "2026-11-27",
+     "equity": 1500.0
+    }
+   ],
+   "peak": 1500.0,
+   "halted": null
+  },
+  "sector": {
+   "cash": 1500.0,
+   "start": 1500.0,
+   "positions": {},
+   "orders": [
+    {
+     "symbol": "SPY",
+     "shares": 2,
+     "stop": 0.0,
+     "target": null,
+     "setup": "benchmark",
+     "placed": "2026-11-27",
+     "limit_ref": 728.3200073242188,
+     "why": "benchmark: buy and hold SPY, the bar the other agents have to beat",
+     "earnings": null
+    }
+   ],
+   "trades": [],
+   "equity": [
+    {
+     "date": "2026-11-27",
+     "equity": 1500.0
+    }
+   ],
+   "peak": 1500.0,
+   "halted": null
+  }
+ },
+ "log": [
+  {
+   "time": "2026-11-29T19:32-05:00",
+   "msg": "Pullback agent: BLOCKED SPG by pre-trade checks \u2014 Setup track record"
+  },
+  {
+   "time": "2026-11-29T19:32-05:00",
+   "msg": "Sector ETF agent: ORDER buy 2 SPY at the next open as the buy-and-hold benchmark (rotation 2.6%/yr vs SPY buy-and-hold 7.3%/yr over the last 2 years \u2014 rotation lost to SPY, so this account holds SPY as the benchmark instead)"
+  }
+ ],
+ "gates": {
+  "pullback": {
+   "ok": false,
+   "label": "last 2 years with SPY below its 50-day average",
+   "stats": {
+    "n": 273,
+    "win_rate": 37.7,
+    "avg_r": -0.181,
+    "best_r": 3.87,
+    "worst_r": -4.6,
+    "median_r": -1.0,
+    "full_stop_pct": 50.2,
+    "gap_through_stop_pct": 6.6,
+    "p5_r": -1.12,
+    "p95_r": 1.96
+   },
+   "detail": "273 backtest trades in the last 2 years with SPY below its 50-day average: 37.7% won, average -0.181R per trade \u2014 not profitable, so this setup is not trading"
+  },
+  "breakout": {
+   "ok": false,
+   "label": "last 2 years with SPY below its 50-day average",
+   "stats": {
+    "n": 84,
+    "win_rate": 32.1,
+    "avg_r": -0.075,
+    "best_r": 2.69,
+    "worst_r": -1.43,
+    "median_r": -1.0,
+    "full_stop_pct": 54.8,
+    "gap_through_stop_pct": 6.0,
+    "p5_r": -1.09,
+    "p95_r": 2.41
+   },
+   "detail": "84 backtest trades in the last 2 years with SPY below its 50-day average: 32.1% won, average -0.075R per trade \u2014 not profitable, so this setup is not trading"
+  },
+  "sector": {
+   "ok": false,
+   "label": "last 2 years",
+   "detail": "rotation 2.6%/yr vs SPY buy-and-hold 7.3%/yr over the last 2 years \u2014 rotation lost to SPY, so this account holds SPY as the benchmark instead"
+  }
+ },
+ "checks": [
+  {
+   "id": "pullback-SPG",
+   "agent": "Pullback agent",
+   "symbol": "SPG",
+   "setup": "pullback",
+   "why": "pulled back to the 20-day average ($229.2) in an uptrend and closed above the prior day's high",
+   "decision": "Blocked",
+   "blocked_by": "Setup track record",
+   "shares": 1,
+   "entry": 235.27,
+   "stop": 222.79,
+   "target": 260.23,
+   "if_target": 24.96,
+   "if_stop": -12.48,
+   "if_bad_gap": -13.98,
+   "if_worst": -57.41,
+   "expected": -2.26,
+   "track_record": "37.7% win, -0.181R avg (273 trades, last 2 years with SPY below its 50-day average)",
+   "checks_passed": "8 of 9",
+   "checks": [
+    {
+     "name": "Setup track record",
+     "result": "Fail",
+     "detail": "273 backtest trades in the last 2 years with SPY below its 50-day average: 37.7% won, average -0.181R per trade \u2014 not profitable, so this setup is not trading"
+    },
+    {
+     "name": "Size",
+     "result": "Pass",
+     "detail": "1 shares at $235.27 = $235.27, risking $12.48 to the stop"
+    },
+    {
+     "name": "Stop vs daily noise",
+     "result": "Pass",
+     "detail": "stop is $12.48 away; an average day moves $4.19 (ATR 14)"
+    },
+    {
+     "name": "Earnings",
+     "result": "Pass",
+     "detail": "no report scheduled in the next 2 weeks"
+    },
+    {
+     "name": "Not already held",
+     "result": "Pass",
+     "detail": "no agent holds or has ordered it"
+    },
+    {
+     "name": "Sector concentration",
+     "result": "Pass",
+     "detail": "0 Real Estate position(s) open across all agents; the limit is 2"
+    },
+    {
+     "name": "Correlation with holdings",
+     "result": "Pass",
+     "detail": "nothing held yet"
+    },
+    {
+     "name": "Total risk if every stop hits",
+     "result": "Pass",
+     "detail": "$12.48 of $5,000.00 combined equity (0.2%); the limit is 6%"
+    },
+    {
+     "name": "A bad gap",
+     "result": "Pass",
+     "detail": "the worst 5% of backtest trades lost -1.12R or more: $13.98 here; the limit is 3% of combined equity"
+    }
+   ]
+  }
+ ],
+ "first_signals_pending": false
+}

@@ -1,2 +1,1 @@
 date_in,ticker,setup,entry,stop,target,shares,risk_usd,date_out,exit,pnl_usd,r_multiple,followed_rules,notes
-2026-12-01,EXAMPLE,pullback,50.00,47.00,56.00,33,99.00,2026-12-08,56.00,198.00,2.0,Y,Example row - delete before starting
