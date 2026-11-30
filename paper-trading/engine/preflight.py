@@ -73,8 +73,8 @@ def review(agent, key, sym, setup, entry, stop, target, shares, gate, stats, dat
         checks.append({"name": name, "result": "Pass" if ok else "Fail", "detail": detail})
 
     check("Setup track record", gate["ok"], gate["detail"])
-    check("Size", shares >= 1, f"{shares} shares at ${entry:.2f} = ${shares * entry:,.2f}, risking ${risk:,.2f} to the stop"
-          if shares >= 1 else f"one share at ${entry:.2f} is more than the account's risk or size limits allow")
+    check("Size", shares * entry >= 1, f"{shares:g} shares at ${entry:.2f} = ${shares * entry:,.2f}, risking ${risk:,.2f} to the stop"
+          if shares * entry >= 1 else f"under $1 of stock fits the account's risk and size limits")
     if stop:
         dist = entry - stop
         check("Stop vs daily noise", atr_now is None or dist >= MIN_STOP_ATR * atr_now,

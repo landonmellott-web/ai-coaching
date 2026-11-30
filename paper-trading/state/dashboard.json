@@ -2,9 +2,9 @@
  "summary": [
   {
    "as_of_close": "2026-11-27",
-   "updated": "2026-11-29 19:41 ET",
-   "start": 5000.0,
-   "equity": 5000.0,
+   "updated": "2026-11-29 19:46 ET",
+   "start": 50.0,
+   "equity": 50.0,
    "pnl": 0.0,
    "return_pct": 0.0,
    "open_positions": 0,
@@ -15,7 +15,13 @@
    "spy_sma200": 733.34,
    "spy_vs_50d_pct": -3.81,
    "market": "Weak: SPY below its 50-day average",
-   "risk_pct": 1.0
+   "risk_pct": 1.0,
+   "goal": 50000.0,
+   "goal_start": "2026-11-30",
+   "goal_date": "2026-12-06",
+   "goal_days_left": 7,
+   "goal_progress_pct": 0.1,
+   "goal_needed_per_day_pct": 168.0
   }
  ],
  "accounts": [
@@ -24,9 +30,9 @@
    "agent": "Pullback agent",
    "platform": "Paper account A",
    "strategy": "Setup A from the plan: buys a dip to the 20-day average in a stock that is trending up.",
-   "start": 1500.0,
-   "cash": 1500.0,
-   "equity": 1500.0,
+   "start": 15.0,
+   "cash": 15.0,
+   "equity": 15.0,
    "pnl": 0.0,
    "return_pct": 0.0,
    "unrealized": 0.0,
@@ -43,9 +49,9 @@
    "agent": "Breakout agent",
    "platform": "Paper account B",
    "strategy": "Setup B from the plan: buys a close above a 3-week tight range on heavy volume.",
-   "start": 1000.0,
-   "cash": 1000.0,
-   "equity": 1000.0,
+   "start": 10.0,
+   "cash": 10.0,
+   "equity": 10.0,
    "pnl": 0.0,
    "return_pct": 0.0,
    "unrealized": 0.0,
@@ -62,9 +68,9 @@
    "agent": "Sector ETF agent",
    "platform": "Paper account C",
    "strategy": "Holds the 3 strongest sector ETFs that are above a rising 50-day average; rechecks every Monday.",
-   "start": 1000.0,
-   "cash": 1000.0,
-   "equity": 1000.0,
+   "start": 10.0,
+   "cash": 10.0,
+   "equity": 10.0,
    "pnl": 0.0,
    "return_pct": 0.0,
    "unrealized": 0.0,
@@ -81,9 +87,9 @@
    "agent": "Forex agent",
    "platform": "Paper account D",
    "strategy": "Trend following on 7 major currency pairs, long or short: enters on a 20-day closing high or low on the right side of the 100-day average, stop 2 ATR away, exits on a 10-day reversal.",
-   "start": 750.0,
-   "cash": 750.0,
-   "equity": 750.0,
+   "start": 7.5,
+   "cash": 7.5,
+   "equity": 7.5,
    "pnl": 0.0,
    "return_pct": 0.0,
    "unrealized": 0.0,
@@ -100,9 +106,9 @@
    "agent": "Crypto agent",
    "platform": "Paper account E",
    "strategy": "Trend following on 9 large cryptocurrencies, long only: buys a 20-day closing high above the 100-day average, stop 2 ATR away, exits on a 10-day low.",
-   "start": 750.0,
-   "cash": 750.0,
-   "equity": 750.0,
+   "start": 7.5,
+   "cash": 7.5,
+   "equity": 7.5,
    "pnl": 0.0,
    "return_pct": 0.0,
    "unrealized": 0.0,
@@ -121,9 +127,9 @@
    "agent": "Sector ETF agent",
    "symbol": "SPY",
    "setup": "benchmark",
-   "shares": 1,
+   "shares": 0.0135,
    "signal_close": 728.32,
-   "cost": 728.32,
+   "cost": 9.83,
    "stop": 0.0,
    "target": null,
    "placed": "2026-11-27",
@@ -135,32 +141,37 @@
   {
    "date": "2026-11-27",
    "agent": "Pullback agent",
-   "equity": 1500.0
+   "equity": 15.0
   },
   {
    "date": "2026-11-27",
    "agent": "Breakout agent",
-   "equity": 1000.0
+   "equity": 10.0
   },
   {
    "date": "2026-11-27",
    "agent": "Sector ETF agent",
-   "equity": 1000.0
+   "equity": 10.0
   },
   {
    "date": "2026-11-27",
    "agent": "Forex agent",
-   "equity": 750.0
+   "equity": 7.5
   },
   {
    "date": "2026-11-27",
    "agent": "Crypto agent",
-   "equity": 750.0
+   "equity": 7.5
   },
   {
    "date": "2026-11-27",
    "agent": "All accounts",
-   "equity": 5000.0
+   "equity": 50.0
+  },
+  {
+   "date": "2026-11-28",
+   "agent": "Moonshot test (10x)",
+   "equity": 50.0
   }
  ],
  "sectors": [
@@ -546,11 +557,11 @@
  ],
  "log": [
   {
-   "time": "2026-11-29 19:41-05:00",
-   "event": "Sector ETF agent: ORDER buy 1 SPY at the next open as the buy-and-hold benchmark (rotation 2.6%/yr vs SPY buy-and-hold 7.3%/yr over the last 2 years \u2014 rotation lost to SPY, so this account holds SPY as the benchmark instead)"
+   "time": "2026-11-29 19:46-05:00",
+   "event": "Sector ETF agent: ORDER buy 0.0135 SPY at the next open as the buy-and-hold benchmark (rotation 2.6%/yr vs SPY buy-and-hold 7.3%/yr over the last 2 years \u2014 rotation lost to SPY, so this account holds SPY as the benchmark instead)"
   },
   {
-   "time": "2026-11-29 19:41-05:00",
+   "time": "2026-11-29 19:46-05:00",
    "event": "Pullback agent: BLOCKED SPG by pre-trade checks \u2014 Setup track record"
   }
  ],
@@ -562,15 +573,15 @@
    "setup": "pullback",
    "decision": "Blocked",
    "blocked_by": "Setup track record",
-   "shares": 1,
+   "shares": 0.012,
    "entry": 235.27,
    "stop": 222.79,
    "target": 260.23,
-   "if_target": 24.96,
-   "if_stop": -12.48,
-   "if_bad_gap": -13.98,
-   "if_worst": -57.41,
-   "expected": -2.26,
+   "if_target": 0.3,
+   "if_stop": -0.15,
+   "if_bad_gap": -0.17,
+   "if_worst": -0.69,
+   "expected": -0.03,
    "track_record": "37.7% win, -0.181R avg (273 trades, last 2 years with SPY below its 50-day average)",
    "checks_passed": "9 of 10"
   }
@@ -586,7 +597,7 @@
    "id": "pullback-SPG",
    "check": "Size",
    "result": "Pass",
-   "detail": "1 shares at $235.27 = $235.27, risking $12.48 to the stop"
+   "detail": "0.012 shares at $235.27 = $2.82, risking $0.15 to the stop"
   },
   {
    "id": "pullback-SPG",
@@ -622,13 +633,13 @@
    "id": "pullback-SPG",
    "check": "Total risk if every stop hits",
    "result": "Pass",
-   "detail": "$12.48 of $5,000.00 combined equity (0.2%); the limit is 6%"
+   "detail": "$0.15 of $50.00 combined equity (0.3%); the limit is 6%"
   },
   {
    "id": "pullback-SPG",
    "check": "A bad gap",
    "result": "Pass",
-   "detail": "the worst 5% of backtest trades lost -1.12R or more: $13.98 here; the limit is 3% of combined equity"
+   "detail": "the worst 5% of backtest trades lost -1.12R or more: $0.17 here; the limit is 3% of combined equity"
   },
   {
    "id": "pullback-SPG",
@@ -667,6 +678,75 @@
    "agent": "Crypto agent",
    "ok": "Open",
    "detail": "84 backtest trades in the last 2 years: 39.3% won, average +0.214R per trade"
+  }
+ ],
+ "moonshot": [
+  {
+   "agent": "Moonshot test (10x)",
+   "start": 50.0,
+   "equity": 50.0,
+   "pnl": 0.0,
+   "return_pct": 0.0,
+   "status": "Running",
+   "leverage": 10,
+   "days_run": 0,
+   "next_pick": "Chainlink (7-day return +5.1%)",
+   "started": "2026-11-30"
+  }
+ ],
+ "moonshot_days": [],
+ "moonshot_sim": [
+  {
+   "leverage": "1x",
+   "paths": 10000,
+   "historical_windows": 1808,
+   "p_goal": 0.0,
+   "p_double": 0.0,
+   "p_wiped": 0.0,
+   "median_end": 49.04,
+   "best_end": 88.99,
+   "hist_p_goal": 0.0,
+   "hist_p_wiped": 0.0,
+   "hist_best_end": 103.65
+  },
+  {
+   "leverage": "3x",
+   "paths": 10000,
+   "historical_windows": 1808,
+   "p_goal": 0.0,
+   "p_double": 1.8,
+   "p_wiped": 0.0,
+   "median_end": 45.56,
+   "best_end": 260.44,
+   "hist_p_goal": 0.0,
+   "hist_p_wiped": 0.0,
+   "hist_best_end": 314.53
+  },
+  {
+   "leverage": "10x",
+   "paths": 10000,
+   "historical_windows": 1808,
+   "p_goal": 0.0,
+   "p_double": 11.2,
+   "p_wiped": 35.1,
+   "median_end": 18.44,
+   "best_end": 3053.45,
+   "hist_p_goal": 0.0,
+   "hist_p_wiped": 30.8,
+   "hist_best_end": 3519.67
+  },
+  {
+   "leverage": "25x",
+   "paths": 10000,
+   "historical_windows": 1808,
+   "p_goal": 0.0,
+   "p_double": 4.0,
+   "p_wiped": 92.6,
+   "median_end": 0.0,
+   "best_end": 13774.21,
+   "hist_p_goal": 0.0,
+   "hist_p_wiped": 90.2,
+   "hist_best_end": 2984.51
   }
  ],
  "news": [
@@ -1672,17 +1752,6 @@
    "held_by": ""
   },
   {
-   "symbol": "JPY=X",
-   "name": "USD/JPY",
-   "date": "2026-11-27",
-   "age_days": 2.0,
-   "publisher": "Associated Press",
-   "title": "BC-Nikkei 225 Futures",
-   "link": "https://finance.yahoo.com/markets/world-indices/articles/bc-nikkei-225-futures-233012215.html",
-   "flag": "",
-   "held_by": ""
-  },
-  {
    "symbol": "PG",
    "name": "PG",
    "date": "2026-11-27",
@@ -1723,6 +1792,17 @@
    "publisher": "24/7 Wall St.",
    "title": "Is 10,000 XRP Enough to Retire On by 2035?",
    "link": "https://finance.yahoo.com/markets/crypto/articles/10-000-xrp-enough-retire-222241884.html",
+   "flag": "",
+   "held_by": ""
+  },
+  {
+   "symbol": "JPY=X",
+   "name": "USD/JPY",
+   "date": "2026-11-27",
+   "age_days": 2.1,
+   "publisher": "Associated Press",
+   "title": "BC-Nikkei 225 Futures",
+   "link": "https://finance.yahoo.com/markets/world-indices/articles/bc-nikkei-225-futures-233012215.html",
    "flag": "",
    "held_by": ""
   },
@@ -2299,21 +2379,21 @@
    "held_by": ""
   },
   {
-   "symbol": "EURUSD=X",
-   "name": "EUR/USD",
+   "symbol": "MA",
+   "name": "MA",
    "date": "2026-11-27",
-   "age_days": 2.7,
-   "publisher": "FX Empire",
-   "title": "US Dollar Price Forecast: DXY Slips Below 103.86 as EUR/USD, GBP/USD Weigh ECB, BoE",
-   "link": "https://finance.yahoo.com/markets/currencies/articles/us-dollar-price-forecast-dxy-064317496.html",
+   "age_days": 2.8,
+   "publisher": "Barchart",
+   "title": "Is Mastercard Stock Outperforming the Nasdaq?",
+   "link": "https://finance.yahoo.com/markets/stocks/articles/mastercard-stock-outperforming-nasdaq-060351246.html",
    "flag": "",
    "held_by": ""
   },
   {
-   "symbol": "GBPUSD=X",
-   "name": "GBP/USD",
+   "symbol": "EURUSD=X",
+   "name": "EUR/USD",
    "date": "2026-11-27",
-   "age_days": 2.7,
+   "age_days": 2.8,
    "publisher": "FX Empire",
    "title": "US Dollar Price Forecast: DXY Slips Below 103.86 as EUR/USD, GBP/USD Weigh ECB, BoE",
    "link": "https://finance.yahoo.com/markets/currencies/articles/us-dollar-price-forecast-dxy-064317496.html",
@@ -2359,7 +2439,13 @@
    "spy_sma200",
    "spy_vs_50d_pct",
    "market",
-   "risk_pct"
+   "risk_pct",
+   "goal",
+   "goal_start",
+   "goal_date",
+   "goal_days_left",
+   "goal_progress_pct",
+   "goal_needed_per_day_pct"
   ],
   "accounts": [
    "id",
@@ -2479,6 +2565,39 @@
    "agent",
    "ok",
    "detail"
+  ],
+  "moonshot": [
+   "agent",
+   "start",
+   "equity",
+   "pnl",
+   "return_pct",
+   "status",
+   "leverage",
+   "days_run",
+   "next_pick",
+   "started"
+  ],
+  "moonshot_days": [
+   "date",
+   "coin",
+   "move_pct",
+   "result_pct",
+   "equity",
+   "liquidated"
+  ],
+  "moonshot_sim": [
+   "leverage",
+   "paths",
+   "historical_windows",
+   "p_goal",
+   "p_double",
+   "p_wiped",
+   "median_end",
+   "best_end",
+   "hist_p_goal",
+   "hist_p_wiped",
+   "hist_best_end"
   ],
   "news": [
    "symbol",

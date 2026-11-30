@@ -14,6 +14,7 @@ from market import bars, analyze, next_earnings, atr, sma
 from universe import SECTOR_ETFS, STOCKS, SECTOR_OF
 from preflight import load_stats, setup_gate, sector_gate, review
 import fxcrypto as FXC
+import moonshot as MOON
 from news import watch as watch_news
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -24,15 +25,16 @@ ET = ZoneInfo("America/New_York")
 SLIPPAGE = 0.03          # dollars per share, against us on every fill
 EARNINGS_DAYS = 14       # no new entries this close to a report
 
-# The three agents. Each one is its own paper account with its own slice of the $5,000.
+# The stock agents. Each one is its own paper account with its own slice of the desk's starting money.
+DESK_START = 50.0        # the desk starts with $50 (Landon's choice); shares are fractional, as most brokers allow
 AGENTS = {
-    "pullback": {"name": "Pullback agent", "platform": "Paper account A", "cash": 1500.0,
+    "pullback": {"name": "Pullback agent", "platform": "Paper account A", "cash": 0.30 * DESK_START,
                  "about": "Setup A from the plan: buys a dip to the 20-day average in a stock that is trending up.",
                  "max_positions": 3, "time_stop": 10},
-    "breakout": {"name": "Breakout agent", "platform": "Paper account B", "cash": 1000.0,
+    "breakout": {"name": "Breakout agent", "platform": "Paper account B", "cash": 0.20 * DESK_START,
                  "about": "Setup B from the plan: buys a close above a 3-week tight range on heavy volume.",
                  "max_positions": 3, "time_stop": 15},
-    "sector": {"name": "Sector ETF agent", "platform": "Paper account C", "cash": 1000.0,
+    "sector": {"name": "Sector ETF agent", "platform": "Paper account C", "cash": 0.20 * DESK_START,
                "about": "Holds the 3 strongest sector ETFs that are above a rising 50-day average; rechecks every Monday.",
                "max_positions": 3, "time_stop": None},
 }
@@ -106,10 +108,8 @@ def process_day(L, key, acct, data, date):
         if (o["stop"] and fill <= o["stop"]) or (o["target"] and fill >= o["target"]):
             log(L, f"{AGENTS[key]['name']}: cancelled {o['symbol']}, it opened at ${b['open']:.2f}, past the stop or target")
             continue
-        shares = o["shares"]
-        while shares > 0 and shares * fill > acct["cash"]:
-            shares -= 1
-        if shares <= 0:
+        shares = round(min(o["shares"], acct["cash"] / fill), 4)
+        if shares * fill < 1:
             log(L, f"{AGENTS[key]['name']}: cancelled {o['symbol']}, not enough cash")
             continue
         acct["cash"] -= shares * fill
@@ -261,8 +261,8 @@ def run(reset=False):
                     close_position(L, key, acct, s, prices[s], last, "rotation failed its backtest gate; switching to the SPY benchmark")
             acct["orders"] = [o for o in acct["orders"] if o["symbol"] == "SPY"]
             if "SPY" not in acct["positions"] and not acct["orders"]:
-                shares = int(acct["cash"] * 0.98 / prices["SPY"])
-                if shares >= 1:
+                shares = round(acct["cash"] * 0.98 / prices["SPY"], 4)
+                if shares * prices["SPY"] >= 1:
                     acct["orders"].append({"symbol": "SPY", "shares": shares, "stop": 0.0, "target": None, "setup": "benchmark",
                                            "placed": last, "limit_ref": prices["SPY"], "why": "benchmark: buy and hold SPY, the bar the other agents have to beat", "earnings": None})
                     log(L, f"{AGENTS[key]['name']}: ORDER buy {shares} SPY at the next open as the buy-and-hold benchmark ({gates['sector']['detail']})")
@@ -288,7 +288,7 @@ def run(reset=False):
             per_share = entry - stop
             if per_share <= 0:
                 continue
-            shares = int(min(eq * risk_pct / per_share, eq * MAX_POSITION / entry, budget / entry))
+            shares = round(min(eq * risk_pct / per_share, eq * MAX_POSITION / entry, budget / entry), 4)
             target = None if setup == "sector ETF" else round(entry + 2 * per_share, 2)
             book = [(s, a) for a in L["accounts"].values() for s in list(a["positions"]) + [o["symbol"] for o in a["orders"]]]
             total_eq = sum(equity(a, prices) for a in L["accounts"].values())
@@ -313,6 +313,9 @@ def run(reset=False):
     prices.update(fx_prices)
     L["checks"] += fx_checks
     L["gates"].update(fx_gates)
+
+    # Moonshot test: the all-in leveraged chase of $50 -> $50,000, on paper and kept apart from the desk
+    MOON.step(L, log)
 
     for key, acct in L["accounts"].items():
         eq = round(equity(acct, prices), 2)
@@ -391,13 +394,30 @@ def write_dashboard(L, an, watch, prices, spy_a, weak, risk_pct, strong):
     for c in curve:
         by_date[c["date"]] = round(by_date.get(c["date"], 0) + c["equity"], 2)
     curve += [{"date": d, "agent": "All accounts", "equity": v} for d, v in sorted(by_date.items())]
+    m = L.get("moonshot") or {}
+    curve += [{"date": h["date"], "agent": f"Moonshot test ({MOON.LEVERAGE}x)", "equity": h["equity"]} for h in m.get("history", [])]
+    started = m.get("started") or L["last_bar"]
+    goal_date = (dt.date.fromisoformat(started) + dt.timedelta(days=MOON.DAYS - 1)).isoformat()
+    days_left = min(MOON.DAYS, max(0, (dt.date.fromisoformat(goal_date) - now_et().date()).days))
     summary = [{"as_of_close": L["last_bar"], "updated": now_et().strftime("%Y-%m-%d %H:%M ET"), "start": start, "equity": eq,
                 "pnl": round(eq - start, 2), "return_pct": round(100 * (eq / start - 1), 2),
                 "open_positions": len(positions), "pending_orders": len(orders), "closed_trades": len(trades),
                 "spy": round(spy_a["close"], 2), "spy_sma50": spy_a["sma50"], "spy_sma200": spy_a["sma200"],
                 "spy_vs_50d_pct": round(100 * (spy_a["close"] / spy_a["sma50"] - 1), 2),
                 "market": "Weak: SPY below its 50-day average" if weak else "Healthy: SPY above its 50-day average",
-                "risk_pct": round(risk_pct * 100, 1)}]
+                "risk_pct": round(risk_pct * 100, 1),
+                "goal": MOON.GOAL, "goal_start": started, "goal_date": goal_date, "goal_days_left": days_left,
+                "goal_progress_pct": round(100 * eq / MOON.GOAL, 3),
+                "goal_needed_per_day_pct": round(100 * ((MOON.GOAL / eq) ** (1 / days_left) - 1), 0) if days_left and eq > 0 else None}]
+    moon = [{"agent": f"Moonshot test ({MOON.LEVERAGE}x)", "start": m.get("start", MOON.START), "equity": m.get("equity", MOON.START),
+             "pnl": round(m.get("equity", MOON.START) - m.get("start", MOON.START), 2),
+             "return_pct": round(100 * (m.get("equity", MOON.START) / m.get("start", MOON.START) - 1), 2),
+             "status": m.get("status", "Running"), "leverage": MOON.LEVERAGE, "days_run": len(m.get("days", [])),
+             "next_pick": m.get("next_pick", ""), "started": started}]
+    moon_days = [{k: d[k] for k in ("date", "coin", "move_pct", "result_pct", "equity")} | {"liquidated": "Yes" if d["liquidated"] else "No"}
+                 for d in m.get("days", [])][::-1]
+    sim = MOON.load_sim()
+    moon_sim = [dict(r) for r in sim["results"]]
     sectors = sorted([{"etf": e, "sector": SECTOR_ETFS[e], "ret_1m": an[e]["ret_1m"], "ret_3m": an[e]["ret_3m"],
                        "above_50d": "Yes" if an[e]["close"] > an[e]["sma50"] else "No"} for e in SECTOR_ETFS if e in an],
                      key=lambda x: -(x["ret_3m"] or -99))
@@ -417,6 +437,7 @@ def write_dashboard(L, an, watch, prices, spy_a, weak, risk_pct, strong):
     dash = {"summary": summary, "accounts": accounts, "positions": positions, "orders": orders, "trades": trades[-100:],
             "equity": curve, "sectors": sectors, "watchlist": wl, "log": log_rows,
             "checks": checks, "check_details": check_rows, "gates": gates,
+            "moonshot": moon, "moonshot_days": moon_days, "moonshot_sim": moon_sim,
             "news": [{k: r.get(k) for k in ("symbol", "name", "date", "age_days", "publisher", "title", "link", "flag", "held_by")}
                      for r in (L.get("news") or {}).get("rows", [])],
             "meta": [{"label": "Engine", "value": "paper-trading/engine/run.py in landonmellott-web/ai-coaching"},
@@ -429,7 +450,8 @@ def write_dashboard(L, an, watch, prices, spy_a, weak, risk_pct, strong):
             "trades": ["id", "agent", "symbol", "setup", "shares", "date_in", "entry", "date_out", "exit", "pnl", "r", "reason"],
             "checks": ["id", "agent", "symbol", "setup", "decision", "blocked_by", "shares", "entry", "stop", "target", "if_target", "if_stop", "if_bad_gap", "if_worst", "expected", "track_record", "checks_passed"],
             "check_details": ["id", "check", "result", "detail"],
-            "news": ["symbol", "name", "date", "age_days", "publisher", "title", "link", "flag", "held_by"]}
+            "news": ["symbol", "name", "date", "age_days", "publisher", "title", "link", "flag", "held_by"],
+            "moonshot_days": ["date", "coin", "move_pct", "result_pct", "equity", "liquidated"]}
     dash["columns"] = {k: COLS.get(k) or (list(v[0]) if v else []) for k, v in dash.items() if isinstance(v, list) and k != "meta"}
     json.dump(dash, open(DASHBOARD, "w"), indent=1)
 

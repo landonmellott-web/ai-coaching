@@ -1,0 +1,586 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<script>
+dash.loader('summary', { description: 'Takes the summary table from the engine\'s output file.', fn: ({ answer }) => ({ data: answer.summary || [], columns: (answer.columns || {}).summary || [], meta: answer.meta || [] }) });
+dash.loader('accounts', { description: 'Takes the accounts table from the engine\'s output file.', fn: ({ answer }) => ({ data: answer.accounts || [], columns: (answer.columns || {}).accounts || [], meta: answer.meta || [] }) });
+dash.loader('gates', { description: 'Takes the gates table from the engine\'s output file.', fn: ({ answer }) => ({ data: answer.gates || [], columns: (answer.columns || {}).gates || [], meta: answer.meta || [] }) });
+dash.loader('checks', { description: 'Takes the checks table from the engine\'s output file.', fn: ({ answer }) => ({ data: answer.checks || [], columns: (answer.columns || {}).checks || [], meta: answer.meta || [] }) });
+dash.loader('check_details', { description: 'Takes the check_details table from the engine\'s output file.', fn: ({ answer }) => ({ data: answer.check_details || [], columns: (answer.columns || {}).check_details || [], meta: answer.meta || [] }) });
+dash.loader('orders', { description: 'Takes the orders table from the engine\'s output file.', fn: ({ answer }) => ({ data: answer.orders || [], columns: (answer.columns || {}).orders || [], meta: answer.meta || [] }) });
+dash.loader('positions', { description: 'Takes the positions table from the engine\'s output file.', fn: ({ answer }) => ({ data: answer.positions || [], columns: (answer.columns || {}).positions || [], meta: answer.meta || [] }) });
+dash.loader('trades', { description: 'Takes the trades table from the engine\'s output file.', fn: ({ answer }) => ({ data: answer.trades || [], columns: (answer.columns || {}).trades || [], meta: answer.meta || [] }) });
+dash.loader('equity', { description: 'Takes the equity table from the engine\'s output file.', fn: ({ answer }) => ({ data: answer.equity || [], columns: (answer.columns || {}).equity || [], meta: answer.meta || [] }) });
+dash.loader('watchlist', { description: 'Takes the watchlist table from the engine\'s output file.', fn: ({ answer }) => ({ data: answer.watchlist || [], columns: (answer.columns || {}).watchlist || [], meta: answer.meta || [] }) });
+dash.loader('sectors', { description: 'Takes the sectors table from the engine\'s output file.', fn: ({ answer }) => ({ data: answer.sectors || [], columns: (answer.columns || {}).sectors || [], meta: answer.meta || [] }) });
+dash.loader('log', { description: 'Takes the log table from the engine\'s output file.', fn: ({ answer }) => ({ data: answer.log || [], columns: (answer.columns || {}).log || [], meta: answer.meta || [] }) });
+dash.loader('news', { description: 'Takes the news table from the engine\'s output file.', fn: ({ answer }) => ({ data: answer.news || [], columns: (answer.columns || {}).news || [], meta: answer.meta || [] }) });
+dash.loader('moonshot', { description: 'Takes the moonshot table from the engine\'s output file.', fn: ({ answer }) => ({ data: answer.moonshot || [], columns: (answer.columns || {}).moonshot || [], meta: answer.meta || [] }) });
+dash.loader('moonshot_days', { description: 'Takes the moonshot_days table from the engine\'s output file.', fn: ({ answer }) => ({ data: answer.moonshot_days || [], columns: (answer.columns || {}).moonshot_days || [], meta: answer.meta || [] }) });
+dash.loader('moonshot_sim', { description: 'Takes the moonshot_sim table from the engine\'s output file.', fn: ({ answer }) => ({ data: answer.moonshot_sim || [], columns: (answer.columns || {}).moonshot_sim || [], meta: answer.meta || [] }) });
+</script>
+<style>
+  .ptd { display: grid; gap: var(--cds-gap-xl); font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+  .ptd h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; text-wrap: balance; }
+  .ptd h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; text-wrap: balance; }
+  .ptd p { margin: 0; }
+  .ptd-lede { display: grid; gap: var(--cds-gap-sm); max-width: 70ch; }
+  .ptd-takeaway { font-size: var(--cds-font-size-body); line-height: 1.5; }
+  .ptd-note { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); line-height: 1.5; }
+  .ptd-section { display: grid; gap: var(--cds-gap-md); min-width: 0; }
+  .ptd-section > header { display: grid; gap: var(--cds-gap-xs); }
+  .ptd-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--cds-gap-md); }
+  .ptd-tile, .ptd-agent { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: grid; gap: var(--cds-gap-xs); align-content: start; min-width: 0; }
+  .ptd-tile-label { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); letter-spacing: 0.02em; }
+  .ptd-big { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; line-height: 1.15; }
+  .ptd-sub { font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; color: var(--color-fg-muted); }
+  .ptd-agents { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--cds-gap-md); }
+  .ptd-agent-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--cds-gap-sm); }
+  .ptd-agent-name { font-weight: var(--cds-font-weight-medium); }
+  .ptd-agent-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--cds-gap-sm); margin-block: var(--cds-gap-sm); }
+  .ptd-agent-stats dt { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .ptd-agent-stats dd { margin: 0; font-variant-numeric: tabular-nums; }
+  .ptd-chip { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: var(--cds-font-size-caption); border: 1px solid var(--color-border-line); white-space: nowrap; }
+  .ptd-chip.is-ok { color: var(--color-ok); border-color: currentColor; }
+  .ptd-chip.is-warn { color: var(--color-warn); border-color: currentColor; }
+  .ptd-chip.is-bad { color: var(--color-bad); border-color: currentColor; }
+  .ptd-good { color: var(--color-ok); }
+  .ptd-badv { color: var(--color-bad); }
+  .ptd-tablewrap { overflow-x: auto; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); }
+  .ptd table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+  .ptd th, .ptd td { padding: var(--cds-pad-sm) var(--cds-pad-md); text-align: left; border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+  .ptd th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); white-space: nowrap; }
+  .ptd td.num, .ptd th.num { text-align: right; white-space: nowrap; }
+  .ptd tbody tr:last-child td { border-bottom: 0; }
+  .ptd-empty td { color: var(--color-fg-muted); text-align: left; }
+  .ptd-chart { position: relative; min-height: 240px; }
+  .ptd-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .ptd-chart .tick text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
+  .ptd-chart .domain, .ptd-chart .tick line { stroke: var(--cds-chart-axis); }
+  .ptd-chart .grid line { stroke: var(--cds-chart-grid); }
+  .ptd-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .ptd-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .ptd-legend i { width: 12px; height: 3px; border-radius: 2px; display: inline-block; }
+  .ptd-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-sm) var(--cds-pad-md); font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; white-space: nowrap; z-index: 2; }
+  .ptd-checks { display: grid; gap: var(--cds-gap-sm); }
+  .ptd-checks details { border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-sm) var(--cds-pad-md); }
+  .ptd-checks summary { cursor: pointer; font-size: var(--cds-font-size-caption); }
+  .ptd-checks ul { margin: var(--cds-gap-sm) 0 0; padding-left: 1.2em; display: grid; gap: 4px; font-size: var(--cds-font-size-caption); }
+  .ptd-log { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: var(--cds-font-size-caption); }
+  .ptd-log time { color: var(--color-fg-muted); font-variant-numeric: tabular-nums; margin-right: var(--cds-gap-sm); }
+  .ptd-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--cds-gap-xl); }
+  .ptd-foot { display: grid; gap: var(--cds-gap-sm); }
+  .ptd-foot details { font-size: var(--cds-font-size-caption); line-height: 1.6; color: var(--color-fg-muted); }
+  .ptd-foot summary { cursor: pointer; color: var(--color-fg); }
+  .ptd-foot ul { padding-left: 1.2em; margin: var(--cds-gap-sm) 0 0; display: grid; gap: 4px; }
+</style>
+
+<div class="ptd">
+  <section class="ptd-lede" id="overview">
+    <h1>Paper Trading Desk</h1>
+    <p class="ptd-takeaway" data-draw="takeaway">—</p>
+    <p class="ptd-note">Simulated money only. Five agents each run their own paper account across stocks, ETFs, currencies and crypto; no order reaches a real broker or exchange. Prices are daily closes from Yahoo Finance, as of the close of <span data-draw="asof" data-source="summary" data-field="as_of_close" data-row="0">—</span>.</p>
+  </section>
+
+  <section class="ptd-tiles" id="totals" aria-label="Totals">
+    <div class="ptd-tile">
+      <span class="ptd-tile-label">Desk paper equity</span>
+      <span class="ptd-big" data-draw="equity" data-source="summary" data-field="equity" data-row="0" data-fetchpriority="high">—</span>
+      <span class="ptd-sub">started at <span data-draw="start" data-source="summary" data-field="start" data-row="0">—</span></span>
+    </div>
+    <div class="ptd-tile">
+      <span class="ptd-tile-label">Profit / loss since start</span>
+      <span class="ptd-big" data-draw="pnl" data-source="summary" data-field="pnl" data-row="0">—</span>
+      <span class="ptd-sub" data-draw="ret" data-source="summary" data-field="return_pct" data-row="0">—</span>
+    </div>
+    <div class="ptd-tile">
+      <span class="ptd-tile-label">Open positions · pending orders</span>
+      <span class="ptd-big"><span data-draw="openpos" data-source="summary" data-field="open_positions" data-row="0">—</span> · <span data-draw="pending" data-source="summary" data-field="pending_orders" data-row="0">—</span></span>
+      <span class="ptd-sub">orders fill at the next session's open</span>
+    </div>
+    <div class="ptd-tile">
+      <span class="ptd-tile-label">Market (SPY vs its 50-day average)</span>
+      <span class="ptd-big" data-draw="spygap" data-source="summary" data-field="spy_vs_50d_pct" data-row="0">—</span>
+      <span class="ptd-sub" data-draw="market" data-source="summary" data-field="market" data-row="0">—</span>
+    </div>
+  </section>
+
+  <section class="ptd-section" id="goal">
+    <header>
+      <h2>Road to $50,000</h2>
+      <p class="ptd-note">The goal is to turn the $50 desk into $50,000 in 7 days. Beside the desk, a separate $50 paper account runs the moonshot test: the all-in, leveraged way someone would chase that goal, with no checks, so the odds can be watched instead of argued about.</p>
+    </header>
+    <div class="ptd-tiles">
+      <div class="ptd-tile">
+        <span class="ptd-tile-label">Desk toward the goal</span>
+        <span class="ptd-big" data-draw="goal-progress" data-source="summary" data-field="goal_progress_pct" data-row="0">—</span>
+        <span class="ptd-sub">of $50,000, by <span data-draw="goal-date" data-source="summary" data-field="goal_date" data-row="0">—</span></span>
+      </div>
+      <div class="ptd-tile">
+        <span class="ptd-tile-label">Gain needed every day from here</span>
+        <span class="ptd-big" data-draw="goal-pace" data-source="summary" data-field="goal_needed_per_day_pct" data-row="0">—</span>
+        <span class="ptd-sub">compounded, over the <span data-draw="goal-days" data-source="summary" data-field="goal_days_left" data-row="0">—</span> days left</span>
+      </div>
+      <div class="ptd-tile">
+        <span class="ptd-tile-label" data-draw="moon-label" data-source="moonshot" data-field="agent" data-row="0">—</span>
+        <span class="ptd-big" data-draw="moon-equity" data-source="moonshot" data-field="equity" data-row="0">—</span>
+        <span class="ptd-sub"><span data-draw="moon-status" data-source="moonshot" data-field="status" data-row="0">—</span> · next: <span data-draw="moon-next" data-source="moonshot" data-field="next_pick" data-row="0">—</span></span>
+      </div>
+    </div>
+    <p class="ptd-takeaway" data-draw="sim-takeaway" data-source="moonshot_sim">—</p>
+    <div class="ptd-tablewrap">
+      <table data-source="moonshot_sim" data-row-key="leverage">
+        <thead><tr>
+          <th data-field="leverage">Leverage</th><th class="num" data-field="p_goal">Reached $50,000</th><th class="num" data-field="p_double">Doubled</th>
+          <th class="num" data-field="p_wiped">Wiped out</th><th class="num" data-field="median_end">Typical ending</th><th class="num" data-field="best_end">Best ending</th>
+          <th class="num" data-field="hist_p_goal">Real weeks at $50,000</th><th class="num" data-field="hist_p_wiped">Real weeks wiped out</th>
+        </tr></thead>
+        <tbody data-draw="sim-table"></tbody>
+      </table>
+    </div>
+    <p class="ptd-note">Each row: 10,000 random 7-day runs from $50, drawn from 5 years of real daily moves of the coin with the best 7-day return, all in at that leverage, with 0.1% fees each way and liquidation when a day's low would take 90% of the margin. The last two columns replay every real 7-day stretch of those 5 years instead. Typical ending is the median.</p>
+    <div class="ptd-tablewrap">
+      <table data-source="moonshot_days" data-row-key="date">
+        <thead><tr>
+          <th data-field="date">Day</th><th data-field="coin">Coin</th><th class="num" data-field="move_pct">Coin's move</th><th class="num" data-field="result_pct">Account result</th><th class="num" data-field="equity">Account after</th><th data-field="liquidated">Liquidated</th>
+        </tr></thead>
+        <tbody data-draw="moon-days"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="ptd-section" id="agents">
+    <header>
+      <h2>The agents</h2>
+      <p class="ptd-note">The $50 desk is split across five paper accounts: $15 pullback, $10 breakout, $10 sector ETF, $7.50 forex, $7.50 crypto, with fractional shares and coins. Each agent trades only while its setup passes its backtest gate.</p>
+    </header>
+    <div class="ptd-agents" data-draw="agents" data-source="accounts"></div>
+  </section>
+
+  <section class="ptd-section" id="checks">
+    <header>
+      <h2>Pre-trade checks</h2>
+      <p class="ptd-note">Every order an agent wants to place is priced in dollars for each outcome and run through the risk checks first, including the news watcher. "Bad gap" is what the worst 5% of backtest trades lost; "worst case" is the single worst trade on record. Expected is the backtest's average result per trade, in dollars at this size.</p>
+    </header>
+    <div class="ptd-tablewrap">
+      <table data-source="checks" data-row-key="id">
+        <thead><tr>
+          <th data-field="agent">Agent</th><th data-field="symbol">Stock</th><th data-field="decision">Decision</th>
+          <th class="num" data-field="if_target">If target</th><th class="num" data-field="if_stop">If stop</th>
+          <th class="num" data-field="if_bad_gap">Bad gap</th><th class="num" data-field="if_worst">Worst case</th>
+          <th class="num" data-field="expected">Expected</th><th data-field="track_record">Setup's record</th><th data-field="checks_passed">Checks</th>
+        </tr></thead>
+        <tbody data-draw="checks-table"></tbody>
+      </table>
+    </div>
+    <div class="ptd-checks" data-draw="check-details" data-source="check_details"></div>
+  </section>
+
+  <section class="ptd-section" id="equity-chart">
+    <header>
+      <h2>Equity by account</h2>
+      <p class="ptd-note">Each account's value at every close since the start, cash plus open positions marked at the close.</p>
+    </header>
+    <div class="ptd-legend" data-draw="equity-legend"></div>
+    <div class="ptd-chart" data-draw="equity-chart" data-source="equity"></div>
+  </section>
+
+  <section class="ptd-section" id="positions">
+    <header><h2>Open positions</h2></header>
+    <div class="ptd-tablewrap">
+      <table data-source="positions" data-row-key="agent,symbol">
+        <thead><tr>
+          <th data-field="agent">Agent</th><th data-field="symbol">Stock</th><th class="num" data-field="shares">Shares</th>
+          <th class="num" data-field="entry">Entry</th><th class="num" data-field="price">Last close</th><th class="num" data-field="stop">Stop</th>
+          <th class="num" data-field="target">Target</th><th class="num" data-field="pnl">P/L</th><th class="num" data-field="pnl_pct">P/L %</th><th data-field="date_in">Since</th>
+        </tr></thead>
+        <tbody data-draw="positions-table"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="ptd-section" id="orders">
+    <header><h2>Pending orders</h2><p class="ptd-note">Placed at the last close; they fill at the next session's open with $0.03 a share slippage, or cancel if the open is already past the stop or target.</p></header>
+    <div class="ptd-tablewrap">
+      <table data-source="orders" data-row-key="agent,symbol">
+        <thead><tr>
+          <th data-field="agent">Agent</th><th data-field="symbol">Stock</th><th class="num" data-field="shares">Shares</th>
+          <th class="num" data-field="signal_close">Signal close</th><th class="num" data-field="cost">About</th><th class="num" data-field="stop">Stop</th><th class="num" data-field="target">Target</th><th data-field="why">Why</th>
+        </tr></thead>
+        <tbody data-draw="orders-table"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="ptd-section" id="trades">
+    <header><h2>Closed trades</h2><p class="ptd-note">R is the result as a multiple of the amount risked: +2R hit a 2:1 target, −1R hit the stop.</p></header>
+    <div class="ptd-tablewrap">
+      <table data-source="trades" data-row-key="id">
+        <thead><tr>
+          <th data-field="agent">Agent</th><th data-field="symbol">Stock</th><th data-field="date_in">In</th><th class="num" data-field="entry">Entry</th>
+          <th data-field="date_out">Out</th><th class="num" data-field="exit">Exit</th><th class="num" data-field="pnl">P/L</th><th class="num" data-field="r">R</th><th data-field="reason">Exit reason</th>
+        </tr></thead>
+        <tbody data-draw="trades-table"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="ptd-two">
+    <section class="ptd-section" id="sectors">
+      <header>
+        <h2>Sector strength, last 3 months</h2>
+        <p class="ptd-note">Sector ETF returns. Green bars are above their 50-day average, the agents' test for a sector worth trading in.</p>
+      </header>
+      <div class="ptd-chart" data-draw="sector-chart" data-source="sectors"></div>
+    </section>
+    <section class="ptd-section" id="activity">
+      <header><h2>Activity</h2><p class="ptd-note">What the agents did on their latest runs, newest first.</p></header>
+      <ul class="ptd-log" data-draw="log" data-source="log"></ul>
+    </section>
+  </div>
+
+  <section class="ptd-section" id="news">
+    <header>
+      <h2>News watch</h2>
+      <p class="ptd-note">Recent headlines for every holding, pending order, watchlist stock, currency pair and coin. A red-flag headline in the last 3 days (a downgrade, lawsuit, probe, guidance cut, hack, or a drop of 10% or more) blocks new orders in that market and raises an alert on any holding for the daily review.</p>
+    </header>
+    <p class="ptd-takeaway" data-draw="news-summary" data-source="news">—</p>
+    <div class="ptd-tablewrap">
+      <table data-source="news" data-row-key="symbol,title">
+        <thead><tr>
+          <th data-field="date">Date</th><th data-field="name">Market</th><th data-field="title">Headline</th><th data-field="publisher">Source</th><th data-field="flag">Flag</th><th data-field="held_by">Held by</th>
+        </tr></thead>
+        <tbody data-draw="news-table"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="ptd-section" id="watchlist">
+    <header>
+      <h2>Watchlist</h2>
+      <p class="ptd-note">Up to 25 stocks in an uptrend inside sectors above their 50-day average, strongest 3-month return first. Triggered means the pullback setup fired at the last close; forming means it is near the 20-day average but has not turned up yet.</p>
+    </header>
+    <div class="ptd-tablewrap">
+      <table data-source="watchlist" data-row-key="symbol">
+        <thead><tr>
+          <th data-field="symbol">Stock</th><th data-field="sector">Sector</th><th class="num" data-field="close">Close</th><th class="num" data-field="sma20">20-day</th>
+          <th class="num" data-field="sma50">50-day</th><th class="num" data-field="rsi14">RSI</th><th class="num" data-field="ret_1m">1 month</th><th class="num" data-field="ret_3m">3 months</th>
+          <th data-field="earnings">Earnings</th><th data-field="status">Setup</th>
+        </tr></thead>
+        <tbody data-draw="watchlist-table"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="ptd-foot" id="method">
+    <details>
+      <summary>How the agents decide</summary>
+      <ul>
+        <li>Each stock account risks 2% of its value per trade, halved to 1% while SPY is below its 50-day average. No position over 35% of its account; at most 3 at a time.</li>
+        <li>Forex and crypto follow trends on daily bars without leverage: a 20-day closing high (or, for forex, low) on the right side of the 100-day average, a stop 2 ATR away, and an exit on a 10-day reversal. Crypto trades 7 days a week and is long only; forex can go short. Each risks 2% of its account per trade.</li>
+        <li>Gate: a setup trades only if its backtest over the last 2 years, in the same kind of market as today, made money on average across at least 50 trades. The backtest reruns weekly on 5 years of daily bars for 117 large US stocks, 7 currency pairs and 9 coins.</li>
+        <li>Checks per order: the setup's record, size, stop at least one day's average range away, no earnings within 2 weeks, not already held by another agent, at most 2 positions per sector, 60-day correlation under 0.85 with any holding, total risk if every stop hits under 6% of combined equity, a bad-gap loss under 3%, and no red-flag headline in the last 3 days.</li>
+        <li>The Sector ETF agent holds SPY as a buy-and-hold benchmark whenever its rotation has lost to SPY over the last 2 years.</li>
+        <li>The moonshot test is kept out of the desk's totals. Every day at the open it goes all in, at 10x, on the coin with the best 7-day return and closes at that day's close; a day whose low would take 90% of the margin liquidates it.</li>
+        <li>Backtests use today's large companies, so they leave out ones that fell out of the list; that flatters past results. Past results do not predict future ones.</li>
+      </ul>
+    </details>
+  </section>
+</div>
+
+<script>
+  window.ptd = (() => {
+    const usd = d3.format('$,.2f'), usd0 = d3.format('$,.0f'), pct = d3.format('+.2f'), num = d3.format(',');
+    const signed = (v) => (v > 0 ? '+' : v < 0 ? '−' : '') + usd(Math.abs(v));
+    const td = (tr, text, cls) => { const c = document.createElement('td'); c.textContent = text ?? '—'; if (cls) c.className = cls; tr.appendChild(c); return c; };
+    const chip = (text, tone) => { const s = document.createElement('span'); s.className = 'ptd-chip' + (tone ? ' is-' + tone : ''); s.textContent = text; return s; };
+    const toneOf = (v) => (v > 0 ? 'ptd-good' : v < 0 ? 'ptd-badv' : '');
+    function table(body, id, cols, emptyText, rowKey) {
+      const d = dash.data(id);
+      body.replaceChildren();
+      const width = body.closest('table').querySelectorAll('thead th').length;
+      if (d.status === 'loading') return;
+      const rows = d.status === 'ok' ? d.data : [];
+      if (d.status === 'error' || !rows.length) {
+        const tr = document.createElement('tr'); tr.className = 'ptd-empty';
+        const c = td(tr, d.status === 'error' ? "This table didn't load. Refresh the page to try again." : emptyText); c.colSpan = width;
+        body.appendChild(tr); return;
+      }
+      for (const r of rows) {
+        const tr = document.createElement('tr');
+        if (rowKey) tr.dataset.key = rowKey.map((k) => encodeURIComponent(String(r[k]))).join(',');
+        for (const col of cols) {
+          const v = r[col.f];
+          const c = td(tr, col.fmt ? (v == null || v === '' ? '—' : col.fmt(v, r)) : (v ?? '—'), col.num ? 'num' : '');
+          if (col.tone && typeof v === 'number') c.classList.add(...[toneOf(v)].filter(Boolean));
+          if (col.chip) { c.replaceChildren(col.chip(v, r)); }
+        }
+        body.appendChild(tr);
+      }
+    }
+    return { usd, usd0, pct, num, signed, td, chip, toneOf, table };
+  })();
+</script>
+
+<script>
+  const P = window.ptd;
+  const one = (id) => { const d = dash.data(id); return d.status === 'ok' && d.data.length ? d.data[0] : null; };
+  const put = (name, fn) => dash.draw(name, (el) => { const r = one('summary'); el.textContent = r ? fn(r) : '—'; el.classList.toggle('dash-skeleton', dash.data('summary').status === 'loading'); });
+  put('asof', (r) => d3.utcFormat('%b %-d, %Y')(new Date(r.as_of_close)));
+  put('equity', (r) => P.usd(r.equity));
+  put('start', (r) => P.usd0(r.start));
+  put('pnl', (r) => P.signed(r.pnl));
+  put('ret', (r) => P.pct(r.return_pct) + '% since the start');
+  put('openpos', (r) => P.num(r.open_positions));
+  put('pending', (r) => P.num(r.pending_orders));
+  put('spygap', (r) => P.pct(r.spy_vs_50d_pct) + '%');
+  put('market', (r) => r.market + '; agents risk ' + r.risk_pct + '% per trade');
+  dash.draw('pnl', (el) => { const r = one('summary'); el.textContent = r ? P.signed(r.pnl) : '—'; el.className = 'ptd-big ' + (r ? P.toneOf(r.pnl) : ''); });
+  dash.draw('spygap', (el) => { const r = one('summary'); el.textContent = r ? P.pct(r.spy_vs_50d_pct) + '%' : '—'; el.className = 'ptd-big ' + (r ? P.toneOf(r.spy_vs_50d_pct) : ''); });
+
+
+  const moon = () => { const d = dash.data('moonshot'); return d.status === 'ok' && d.data.length ? d.data[0] : null; };
+  dash.draw('goal-progress', (el) => { const r = one('summary'); el.textContent = r ? d3.format('.2~f')(r.goal_progress_pct) + '%' : '—'; });
+  dash.draw('goal-date', (el) => { const r = one('summary'); el.textContent = r ? d3.utcFormat('%a %b %-d')(new Date(r.goal_date)) : '—'; });
+  dash.draw('goal-pace', (el) => { const r = one('summary'); el.textContent = r && r.goal_needed_per_day_pct != null ? '+' + d3.format(',.0f')(r.goal_needed_per_day_pct) + '%' : '—'; });
+  dash.draw('goal-days', (el) => { const r = one('summary'); el.textContent = r ? String(r.goal_days_left) : '—'; });
+  dash.draw('moon-label', (el) => { const m = moon(); el.textContent = m ? m.agent : '—'; });
+  dash.draw('moon-equity', (el) => { const m = moon(); el.textContent = m ? P.usd(m.equity) : '—'; el.className = 'ptd-big ' + (m ? P.toneOf(m.pnl) : ''); });
+  dash.draw('moon-status', (el) => { const m = moon(); el.textContent = m ? m.status + (m.days_run ? `, ${m.days_run} day${m.days_run > 1 ? 's' : ''} run` : ', starts at the next daily open') : '—'; });
+  dash.draw('moon-next', (el) => { const m = moon(); el.textContent = m && m.next_pick ? m.next_pick : '—'; });
+  dash.draw('sim-takeaway', (el) => {
+    const d = dash.data('moonshot_sim');
+    if (d.status !== 'ok' || !d.data.length) { el.textContent = '—'; return; }
+    const hit = d.data.reduce((s, r) => s + r.p_goal, 0), top = d.data[d.data.length - 1];
+    el.textContent = hit === 0
+      ? `In 10,000 simulated weeks at each leverage, none reached $50,000. At ${top.leverage}, ${top.p_wiped}% of runs were wiped out and the best one ended at ${P.usd0(top.best_end)}.`
+      : `Only a sliver of simulated weeks reached $50,000; at ${top.leverage}, ${top.p_wiped}% were wiped out.`;
+  });
+  dash.draw('sim-table', (body) => P.table(body, 'moonshot_sim', [
+    { f: 'leverage' }, { f: 'p_goal', num: true, fmt: (v) => d3.format('.2~f')(v) + '%' }, { f: 'p_double', num: true, fmt: (v) => v + '%' },
+    { f: 'p_wiped', num: true, fmt: (v) => v + '%' }, { f: 'median_end', num: true, fmt: P.usd }, { f: 'best_end', num: true, fmt: P.usd0 },
+    { f: 'hist_p_goal', num: true, fmt: (v) => d3.format('.2~f')(v) + '%' }, { f: 'hist_p_wiped', num: true, fmt: (v) => v + '%' },
+  ], 'The simulation has not run yet.'));
+  dash.draw('moon-days', (body) => P.table(body, 'moonshot_days', [
+    { f: 'date' }, { f: 'coin' }, { f: 'move_pct', num: true, tone: true, fmt: (v) => P.pct(v) + '%' },
+    { f: 'result_pct', num: true, tone: true, fmt: (v) => (v > 0 ? '+' : '') + v + '%' }, { f: 'equity', num: true, fmt: P.usd },
+    { f: 'liquidated', chip: (v) => P.chip(v, v === 'Yes' ? 'bad' : '') },
+  ], 'The moonshot test starts with the next completed crypto day.'));
+
+  dash.draw('takeaway', (el) => {
+    const r = one('summary'), a = dash.data('accounts');
+    if (!r || a.status !== 'ok') { el.textContent = '—'; return; }
+    const trading = a.data.filter((x) => x.status === 'Trading').map((x) => x.agent);
+    const bench = a.data.some((x) => x.status.startsWith('Benchmark'));
+    let s = `The $50 desk is at ${P.usd(r.equity)}, ${P.signed(r.pnl)} since the start, ${d3.format('.2~f')(r.goal_progress_pct)}% of the way to $50,000. `;
+    s += r.spy_vs_50d_pct < 0 ? `SPY closed ${Math.abs(r.spy_vs_50d_pct).toFixed(1)}% below its 50-day average, a weak market. ` : `SPY closed ${r.spy_vs_50d_pct.toFixed(1)}% above its 50-day average. `;
+    s += trading.length ? `${trading.join(' and ')} ${trading.length > 1 ? 'are' : 'is'} trading` : 'No stock setup has a profitable recent record in this kind of market, so the stock agents are in cash';
+    s += bench ? ', and the Sector ETF account holds SPY as the benchmark.' : '.';
+    el.textContent = s;
+  });
+
+  dash.draw('agents', (el) => {
+    const d = dash.data('accounts');
+    el.replaceChildren();
+    if (d.status !== 'ok') { el.textContent = d.status === 'error' ? "The accounts didn't load. Refresh the page to try again." : ''; el.classList.toggle('dash-skeleton', d.status === 'loading'); return; }
+    el.classList.remove('dash-skeleton');
+    for (const a of d.data) {
+      const card = document.createElement('article'); card.className = 'ptd-agent'; card.id = 'agent-' + a.id;
+      card.dataset.source = 'accounts'; card.dataset.where = 'id=' + encodeURIComponent(a.id);
+      const head = document.createElement('div'); head.className = 'ptd-agent-head';
+      const nm = document.createElement('span'); nm.className = 'ptd-agent-name'; nm.textContent = a.agent;
+      const tone = a.status === 'Trading' ? 'ok' : a.status.startsWith('Benchmark') ? 'warn' : 'bad';
+      head.append(nm, P.chip(a.status, tone));
+      const plat = document.createElement('span'); plat.className = 'ptd-sub'; plat.textContent = a.platform + ' · started with ' + (a.start < 100 ? P.usd(a.start) : P.usd0(a.start));
+      const big = document.createElement('span'); big.className = 'ptd-big'; big.textContent = P.usd(a.equity);
+      big.dataset.source = 'accounts'; big.dataset.field = 'equity'; big.dataset.where = 'id=' + encodeURIComponent(a.id);
+      const dl = document.createElement('dl'); dl.className = 'ptd-agent-stats';
+      for (const [label, field, fmt] of [['Return', 'return_pct', (v) => P.pct(v) + '%'], ['Cash', 'cash', P.usd0], ['Trades', 'closed_trades', P.num]]) {
+        const w = document.createElement('div'); const dt = document.createElement('dt'); dt.textContent = label;
+        const dd = document.createElement('dd'); dd.textContent = a[field] == null ? '—' : fmt(a[field]);
+        dd.dataset.source = 'accounts'; dd.dataset.field = field; dd.dataset.where = 'id=' + encodeURIComponent(a.id);
+        if (field === 'return_pct') dd.className = P.toneOf(a[field]);
+        w.append(dt, dd); dl.appendChild(w);
+      }
+      const how = document.createElement('p'); how.className = 'ptd-note'; how.textContent = a.strategy;
+      const gate = document.createElement('p'); gate.className = 'ptd-note'; gate.textContent = 'Gate: ' + a.gate;
+      card.append(head, plat, big, dl, how, gate);
+      el.appendChild(card);
+    }
+  });
+
+  dash.draw('checks-table', (body) => P.table(body, 'checks', [
+    { f: 'agent' }, { f: 'symbol' },
+    { f: 'decision', chip: (v, r) => P.chip(v + (r.blocked_by ? ': ' + r.blocked_by : ''), v === 'Approved' ? 'ok' : 'bad') },
+    { f: 'if_target', num: true, tone: true, fmt: P.signed }, { f: 'if_stop', num: true, tone: true, fmt: P.signed },
+    { f: 'if_bad_gap', num: true, tone: true, fmt: P.signed }, { f: 'if_worst', num: true, tone: true, fmt: P.signed },
+    { f: 'expected', num: true, tone: true, fmt: P.signed }, { f: 'track_record' }, { f: 'checks_passed' },
+  ], 'No agent proposed a trade at the last close.'));
+
+  dash.draw('check-details', (el) => {
+    const d = dash.data('check_details');
+    el.replaceChildren();
+    if (d.status !== 'ok' || !d.data.length) return;
+    const groups = d3.group(d.data, (r) => r.id);
+    for (const [id, rows] of groups) {
+      const det = document.createElement('details');
+      const sum = document.createElement('summary');
+      const failed = rows.filter((r) => r.result === 'Fail').length;
+      sum.textContent = `${id.replace('-', ': ')} — ${rows.length - failed} of ${rows.length} checks passed`;
+      const ul = document.createElement('ul');
+      for (const r of rows) {
+        const li = document.createElement('li');
+        const b = document.createElement('b'); b.textContent = (r.result === 'Pass' ? '✓ ' : '✗ ') + r.check + ': ';
+        b.className = r.result === 'Pass' ? 'ptd-good' : 'ptd-badv';
+        li.append(b, document.createTextNode(r.detail));
+        ul.appendChild(li);
+      }
+      det.append(sum, ul); el.appendChild(det);
+    }
+  });
+
+  dash.draw('positions-table', (body) => P.table(body, 'positions', [
+    { f: 'agent' }, { f: 'symbol' }, { f: 'shares', num: true, fmt: P.num }, { f: 'entry', num: true, fmt: P.usd }, { f: 'price', num: true, fmt: P.usd },
+    { f: 'stop', num: true, fmt: (v) => (v ? P.usd(v) : 'none') }, { f: 'target', num: true, fmt: P.usd },
+    { f: 'pnl', num: true, tone: true, fmt: P.signed }, { f: 'pnl_pct', num: true, tone: true, fmt: (v) => P.pct(v) + '%' }, { f: 'date_in' },
+  ], 'No open positions yet. Pending orders fill at the next open.', ['agent', 'symbol']));
+
+  dash.draw('orders-table', (body) => P.table(body, 'orders', [
+    { f: 'agent' }, { f: 'symbol' }, { f: 'shares', num: true, fmt: P.num }, { f: 'signal_close', num: true, fmt: P.usd }, { f: 'cost', num: true, fmt: P.usd0 },
+    { f: 'stop', num: true, fmt: (v) => (v ? P.usd(v) : 'none') }, { f: 'target', num: true, fmt: P.usd }, { f: 'why' },
+  ], 'No pending orders.', ['agent', 'symbol']));
+
+  dash.draw('trades-table', (body) => P.table(body, 'trades', [
+    { f: 'agent' }, { f: 'symbol' }, { f: 'date_in' }, { f: 'entry', num: true, fmt: P.usd }, { f: 'date_out' }, { f: 'exit', num: true, fmt: P.usd },
+    { f: 'pnl', num: true, tone: true, fmt: P.signed }, { f: 'r', num: true, tone: true, fmt: (v) => (v > 0 ? '+' : '') + v.toFixed(2) + 'R' }, { f: 'reason' },
+  ], 'No closed trades yet.'));
+
+  dash.draw('watchlist-table', (body) => P.table(body, 'watchlist', [
+    { f: 'symbol' }, { f: 'sector' }, { f: 'close', num: true, fmt: P.usd }, { f: 'sma20', num: true, fmt: P.usd }, { f: 'sma50', num: true, fmt: P.usd },
+    { f: 'rsi14', num: true, fmt: (v) => v.toFixed(1) }, { f: 'ret_1m', num: true, tone: true, fmt: (v) => P.pct(v) + '%' }, { f: 'ret_3m', num: true, tone: true, fmt: (v) => P.pct(v) + '%' },
+    { f: 'earnings', fmt: (v) => v || 'none set' },
+    { f: 'status', chip: (v) => P.chip(v, v === 'Triggered' ? 'ok' : v === 'Earnings soon' ? 'bad' : v === 'Forming' ? 'warn' : '') },
+  ], 'No stocks qualify for the watchlist right now.'));
+
+
+  dash.draw('news-summary', (el) => {
+    const d = dash.data('news');
+    if (d.status !== 'ok') { el.textContent = '—'; return; }
+    const flagged = d.data.filter((r) => r.flag && r.age_days <= 3);
+    const markets = new Set(d.data.map((r) => r.symbol)).size;
+    el.textContent = flagged.length
+      ? `${flagged.length} red-flag headline${flagged.length > 1 ? 's' : ''} in the last 3 days across ${new Set(flagged.map((r) => r.name)).size} market(s); those markets are blocked for new orders.`
+      : `No red-flag headlines in the last 3 days across the ${markets} markets watched.`;
+  });
+
+  dash.draw('news-table', (body) => {
+    const d = dash.data('news');
+    body.replaceChildren();
+    if (d.status === 'loading') return;
+    const rows = d.status === 'ok' ? d.data.slice(0, 60) : [];
+    if (!rows.length) {
+      const tr = document.createElement('tr'); tr.className = 'ptd-empty';
+      const c = P.td(tr, d.status === 'error' ? "Headlines didn't load. Refresh the page to try again." : 'No headlines yet.'); c.colSpan = 6; body.appendChild(tr); return;
+    }
+    for (const r of rows) {
+      const tr = document.createElement('tr');
+      tr.dataset.key = [r.symbol, r.title].map((v) => encodeURIComponent(String(v))).join(',');
+      P.td(tr, r.date); P.td(tr, r.name);
+      const c = document.createElement('td');
+      if (r.link && /^https:\/\//.test(r.link)) { const a = document.createElement('a'); a.href = r.link; a.target = '_blank'; a.rel = 'noopener'; a.textContent = r.title; c.appendChild(a); }
+      else c.textContent = r.title;
+      tr.appendChild(c);
+      P.td(tr, r.publisher);
+      const f = document.createElement('td'); if (r.flag) f.appendChild(P.chip(r.flag, r.age_days <= 3 ? 'bad' : 'warn')); else f.textContent = '—'; tr.appendChild(f);
+      P.td(tr, r.held_by || '—');
+      body.appendChild(tr);
+    }
+  });
+
+  dash.draw('log', (el) => {
+    const d = dash.data('log');
+    el.replaceChildren();
+    if (d.status !== 'ok') return;
+    for (const r of d.data) {
+      const li = document.createElement('li');
+      const t = document.createElement('time'); t.textContent = r.time;
+      li.append(t, document.createTextNode(r.event));
+      el.appendChild(li);
+    }
+    if (!d.data.length) el.textContent = 'Nothing yet.';
+  });
+</script>
+
+<script>
+  const PT = window.ptd;
+  dash.draw('equity-legend', (el) => {
+    const d = dash.data('equity');
+    el.replaceChildren();
+    if (d.status !== 'ok') return;
+    const names = [...new Set(d.data.map((r) => r.agent))];
+    names.forEach((n, i) => { const s = document.createElement('span'); const sw = document.createElement('i'); sw.style.background = dash.colors[i % dash.colors.length]; s.append(sw, document.createTextNode(n)); el.appendChild(s); });
+  });
+
+  dash.draw('equity-chart', (el) => {
+    const d = dash.data('equity');
+    el.replaceChildren();
+    if (d.status !== 'ok') { if (d.status === 'error') el.textContent = "The equity chart didn't load."; return; }
+    const rows = d.data.map((r) => ({ ...r, t: new Date(r.date) }));
+    const names = [...new Set(rows.map((r) => r.agent))];
+    const W = el.clientWidth || 600, H = 260, m = { t: 12, r: 16, b: 28, l: 64 };
+    const dates = [...new Set(rows.map((r) => r.date))];
+    const x = dates.length > 1 ? d3.scaleUtc(d3.extent(rows, (r) => r.t), [m.l, W - m.r]) : d3.scalePoint(dates.map((s) => new Date(s)), [m.l, W - m.r]).padding(0.5);
+    const y = d3.scaleLinear(d3.extent(rows, (r) => r.equity), [H - m.b, m.t]).nice();
+    if (y.domain()[0] === y.domain()[1]) y.domain([y.domain()[0] * 0.98, y.domain()[1] * 1.02]).nice();
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img')
+      .attr('aria-label', 'Line chart of each paper account\'s equity at every close since the start');
+    svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat('')).call((g) => g.select('.domain').remove());
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(dates.length > 1 ? d3.axisBottom(x).tickValues(dates.length <= 8 ? dates.map((s) => new Date(s)) : null).ticks(Math.max(2, Math.floor(W / 110))).tickFormat(d3.utcFormat('%b %-d')) : d3.axisBottom(x).tickFormat(d3.utcFormat('%b %-d')));
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(d3.format('$,.0f')));
+    const xp = (r) => x(dates.length > 1 ? r.t : new Date(r.date));
+    names.forEach((n, i) => {
+      const pts = rows.filter((r) => r.agent === n);
+      const col = dash.colors[i % dash.colors.length];
+      svg.append('path').datum(pts).attr('fill', 'none').style('stroke', col).attr('stroke-width', 2).attr('d', d3.line().x(xp).y((r) => y(r.equity)));
+      svg.append('circle').attr('cx', xp(pts[pts.length - 1])).attr('cy', y(pts[pts.length - 1].equity)).attr('r', 3.5).style('fill', col);
+    });
+    const tip = document.createElement('div'); tip.className = 'ptd-tip'; tip.hidden = true; el.appendChild(tip);
+    svg.on('pointermove', (ev) => {
+      const [px] = d3.pointer(ev);
+      let best = dates[0], bd = Infinity;
+      for (const s of dates) { const dx = Math.abs(x(dates.length > 1 ? new Date(s) : new Date(s)) - px); if (dx < bd) { bd = dx; best = s; } }
+      const at = rows.filter((r) => r.date === best);
+      tip.replaceChildren();
+      const h = document.createElement('div'); h.textContent = d3.utcFormat('%b %-d, %Y')(new Date(best)); tip.appendChild(h);
+      for (const r of at) { const l = document.createElement('div'); l.textContent = `${r.agent}: ${PT.usd(r.equity)}`; tip.appendChild(l); }
+      tip.hidden = false;
+      const bx = el.getBoundingClientRect(), sx = bx.width / W;
+      tip.style.left = Math.min(bx.width - tip.offsetWidth, Math.max(0, xp(at[0]) * sx + 10)) + 'px'; tip.style.top = '8px';
+    }).on('pointerleave', () => { tip.hidden = true; });
+  });
+
+  dash.draw('sector-chart', (el) => {
+    const d = dash.data('sectors');
+    el.replaceChildren();
+    if (d.status !== 'ok') { if (d.status === 'error') el.textContent = "The sector chart didn't load."; return; }
+    const rows = d.data;
+    const W = el.clientWidth || 400, bh = 22, m = { t: 4, r: 52, b: 24, l: 8 };
+    const probe = d3.select(el).append('svg').attr('width', 0).attr('height', 0);
+    const lw = Math.max(...rows.map((r) => probe.append('text').style('font-size', 'var(--cds-font-size-caption)').text(r.sector).node().getComputedTextLength())) + 12;
+    probe.remove();
+    const H = m.t + m.b + rows.length * bh;
+    const ext = d3.extent([0, ...rows.map((r) => r.ret_3m)]);
+    const x = d3.scaleLinear(ext, [m.l + lw, W - m.r]).nice();
+    const y = d3.scaleBand(rows.map((r) => r.etf), [m.t, H - m.b]).padding(0.25);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', 'Bar chart of each sector ETF\'s 3-month return');
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor((W - lw) / 80))).tickFormat((v) => v + '%'));
+    svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-reference)');
+    const g = svg.append('g').selectAll('g').data(rows).join('g');
+    g.append('rect').attr('x', (r) => x(Math.min(0, r.ret_3m))).attr('y', (r) => y(r.etf)).attr('height', y.bandwidth())
+      .attr('width', (r) => Math.abs(x(r.ret_3m) - x(0))).attr('rx', 2)
+      .style('fill', (r) => (r.above_50d === 'Yes' ? 'var(--color-ok)' : 'var(--cds-chart-muted)'));
+    g.append('text').attr('x', m.l).attr('y', (r) => y(r.etf) + y.bandwidth() / 2).attr('dy', '0.35em').style('font-size', 'var(--cds-font-size-caption)').style('fill', 'var(--cds-text-secondary)').text((r) => r.sector);
+    g.append('text').attr('x', (r) => x(r.ret_3m) + (r.ret_3m < 0 ? -4 : 4)).attr('text-anchor', (r) => (r.ret_3m < 0 ? 'end' : 'start'))
+      .attr('y', (r) => y(r.etf) + y.bandwidth() / 2).attr('dy', '0.35em').style('font-size', 'var(--cds-font-size-caption)').style('fill', 'var(--color-fg)')
+      .text((r) => (r.ret_3m > 0 ? '+' : '') + r.ret_3m.toFixed(1) + '%');
+  });
+</script>

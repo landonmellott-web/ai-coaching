@@ -23,10 +23,10 @@ ENTRY_DAYS, EXIT_DAYS, SMA_DAYS, STOP_ATR = 20, 10, 100, 2.0
 MIN_TRADES = 30
 
 AGENTS = {
-    "forex": {"name": "Forex agent", "platform": "Paper account D", "cash": 750.0, "kind": "fx", "universe": FX,
+    "forex": {"name": "Forex agent", "platform": "Paper account D", "cash": 7.5, "kind": "fx", "universe": FX,
               "about": "Trend following on 7 major currency pairs, long or short: enters on a 20-day closing high or low on the right side of the 100-day average, stop 2 ATR away, exits on a 10-day reversal.",
               "max_positions": 2, "max_position": 0.5, "shorts": True, "time_stop": None},
-    "crypto": {"name": "Crypto agent", "platform": "Paper account E", "cash": 750.0, "kind": "crypto", "universe": CRYPTO,
+    "crypto": {"name": "Crypto agent", "platform": "Paper account E", "cash": 7.5, "kind": "crypto", "universe": CRYPTO,
                "about": "Trend following on 9 large cryptocurrencies, long only: buys a 20-day closing high above the 100-day average, stop 2 ATR away, exits on a 10-day low.",
                "max_positions": 3, "max_position": 0.35, "shorts": False, "time_stop": None},
 }
@@ -186,7 +186,7 @@ def step(L, log, news_flags, risk_pct, total_equity_fn):
             sym_rec = stats[key]["by_symbol"].get(sym, {"n": 0})
             items = [
                 ("Setup track record", g["ok"], g["detail"]),
-                ("Size", notional >= 25, f"${notional:,.2f} {'long' if side > 0 else 'short'}, risking ${risk:,.2f} to the stop" if notional >= 25 else "less than $25 of room left"),
+                ("Size", notional >= 1, f"${notional:,.2f} {'long' if side > 0 else 'short'}, risking ${risk:,.2f} to the stop" if notional >= 1 else "less than $1 of room left"),
                 ("This market's own record", sym_rec["n"] < 3 or sym_rec.get("avg_r", 0) > -0.5,
                  f"{sym_rec['n']} trades in {name(sym)} in the last 2 years" + (f", average {sym_rec['avg_r']:+.2f}R" if sym_rec["n"] else "")),
                 ("Total risk if every stop hits", True, "checked across all agents below"),
