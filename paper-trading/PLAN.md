@@ -25,17 +25,17 @@ Why swing trading at $5,000: in the US, a margin account under $25,000 is limite
 
 | Rule | Value |
 |---|---|
-| Risk per trade | **1% of the account = $50** (the most you can lose if the stop is hit) |
+| Risk per trade | **2% of the account = $100** (the most you can lose if the stop is hit). Raised from 1% at Landon's request for paper trading. |
 | Stop loss | Set **before** entry, on every trade, no exceptions |
-| Position size | `shares = $50 / (entry price − stop price)` |
-| Largest single position | 25% of the account ($1,250) |
+| Position size | `shares = $100 / (entry price − stop price)` |
+| Largest single position | 35% of the account ($1,750) |
 | Open positions at once | 4 at most |
-| Reward target | At least **2× the risk** (2R = $100 on a $50 risk) |
-| Weekly loss limit | −3% ($150). Hit it, and no new trades until next week. |
-| Drawdown limit | −10% from the account's high ($500). Hit it, and stop to review the rules before trading again. |
+| Reward target | At least **2× the risk** (2R = $200 on a $100 risk) |
+| Weekly loss limit | −6% ($300). Hit it, and no new trades until next week. |
+| Drawdown limit | −15% from the account's high ($750). Hit it, and stop to review the rules before trading again. |
 | Earnings | Don't hold through an earnings report. Check the date before every entry. |
 
-**Example:** you want to buy at $50.00 with a stop at $48.00, so the risk is $2.00 per share. $50 ÷ $2.00 = **25 shares** ($1,250 position, right at the cap). The target is at least $54.00 (2R).
+**Example:** you want to buy at $50.00 with a stop at $47.00, so the risk is $3.00 per share. $100 ÷ $3.00 = **33 shares** ($1,650 position, under the $1,750 cap). The target is at least $56.00 (2R).
 
 ---
 
@@ -87,7 +87,7 @@ Why swing trading at $5,000: in the US, a margin account under $25,000 is limite
 
 Columns in `journal.csv`: date in, ticker, setup, entry, stop, target, shares, risk $, date out, exit, P/L $, R multiple, followed rules (Y/N), notes.
 
-**R multiple** = P/L ÷ risk. A $100 win on a $50 risk is +2R; a full stop-out is −1R.
+**R multiple** = P/L ÷ risk. A $200 win on a $100 risk is +2R; a full stop-out is −1R.
 
 ---
 
@@ -98,7 +98,7 @@ Columns in `journal.csv`: date in, ticker, setup, entry, stop, target, shares, r
 | Rules followed | 90%+ of trades |
 | Win rate | 40% or better works when wins are 2R |
 | Average R per trade (expectancy) | Above +0.2R |
-| Largest drawdown | Under 10% |
+| Largest drawdown | Under 15% |
 | Biggest mistake | Named, with one fix for next month |
 
 Ask Claude for a `portfolio-review` of open positions, and a `thesis-review` on any trade you feel strongly about.
@@ -111,9 +111,9 @@ Move to real money only when **all** of these hold:
 - [ ] At least 3 months and 40 trades logged
 - [ ] Rules followed on 90%+ of trades
 - [ ] Positive expectancy over the last 30 trades
-- [ ] Never hit the 10% drawdown limit, or hit it, reviewed, and recovered
+- [ ] Never hit the 15% drawdown limit, or hit it, reviewed, and recovered
 
-Even then, start real trading at **half size** (0.5% risk = $25 a trade) for the first month. Paper fills are kinder than real ones, and real money feels different.
+Even then, start real trading at **1% risk** ($50 a trade) for the first month. Paper fills are kinder than real ones, and real money feels different.
 
 ---
 
