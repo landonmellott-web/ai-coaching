@@ -113,7 +113,6 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 <script type="module">
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {RGBELoader} from 'three/addons/loaders/RGBELoader.js';
 import {GroundedSkybox} from 'three/addons/objects/GroundedSkybox.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
@@ -141,7 +140,7 @@ const camera=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,.05,600);came
 /* ---------- loading ---------- */
 const mgr=new THREE.LoadingManager();
 mgr.onProgress=(u,a,b)=>{barEl.style.width=(a/b*100).toFixed(0)+'%';loadEl.textContent=`Loading materials and furniture… ${a} of ${b}`;};
-const TL=new THREE.TextureLoader(mgr),GL=new GLTFLoader(mgr),HL=new RGBELoader(mgr);
+const TL=new THREE.TextureLoader(mgr),GL=new GLTFLoader();
 const T={};
 function tset(name,{color=true}={}){if(T[name])return T[name];const mk=(s,srgb)=>{const t=TL.load(`assets/tex/${name}_${s}.jpg`);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;if(srgb)t.colorSpace=THREE.SRGBColorSpace;return t;};
   return T[name]={map:color?mk('diff',true):null,normalMap:mk('nor'),roughnessMap:mk('rough')};}
@@ -404,9 +403,8 @@ const INTERIOR=['bulb','itrim','drywall','paint','ceil','floor','tile','btile','
 const intBase=new Map();for(const k of INTERIOR){M[k].envMap=roomEnv;intBase.set(M[k],M[k].envMapIntensity);}
 function interiorEnv(k){for(const [m,b] of intBase)m.envMapIntensity=b*k;}
 let envTex=null,sky=null;
-HL.load('assets/env/noon_grass_1k.hdr',t=>{t.mapping=THREE.EquirectangularReflectionMapping;envTex=pmrem.fromEquirectangular(t).texture;scene.environment=envTex;t.dispose();});
 TL.load('assets/env/noon_grass_bg.jpg',t=>{t.mapping=THREE.EquirectangularReflectionMapping;t.colorSpace=THREE.SRGBColorSpace;
-  sky=new GroundedSkybox(t,9,220,64);sky.position.y=9+GRADE-.02;scene.add(sky);});
+  envTex=pmrem.fromEquirectangular(t).texture;scene.environment=envTex;sky=new GroundedSkybox(t,9,220,64);sky.position.y=9+GRADE-.02;scene.add(sky);});
 const sun=new THREE.DirectionalLight(0xfff3e2,3.2);sun.position.set(9,22,17);sun.castShadow=true;
 sun.shadow.mapSize.set(isTouch?1024:2048,isTouch?1024:2048);Object.assign(sun.shadow.camera,{left:-16,right:16,top:16,bottom:-16,near:1,far:70});sun.shadow.bias=-.0003;sun.shadow.normalBias=.02;
 scene.add(sun,sun.target);
@@ -420,7 +418,8 @@ const fireL=new THREE.PointLight(0xff7a2a,0,4,2);fireL.position.set(-1.8,.6,-3.7
 const models={};const furn=L.furn,props=L.props;
 const MODEL_LIST=['sofa_03','modern_arm_chair_01','modern_coffee_table_01','side_table_01','dining_table','dining_chair_02','bar_chair_round_01','potted_plant_02','potted_plant_04','ceiling_fan','throw_pillows_01','ClassicNightstand_01','ceramic_vase_01','hanging_picture_frame_02','modern_ceiling_lamp_01','wicker_basket_01','standing_picture_frame_01','shrub_04','shrub_03','planter_box_01','outdoor_table_chair_set_01','ladder_sectioned_01','cement_bag','cardboard_box_01','portable_generator','wooden_crate_01','sledgehammer_01'];
 const OUTDOOR=new Set(['shrub_04','shrub_03','planter_box_01','outdoor_table_chair_set_01','ladder_sectioned_01','cement_bag','cardboard_box_01','portable_generator','wooden_crate_01','sledgehammer_01']);
-for(const n of MODEL_LIST)GL.load(`assets/models/${n}/${n}.gltf`,g=>{g.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(!OUTDOOR.has(n)&&o.material){o.material.envMap=roomEnv;o.material.envMapIntensity=.55;intBase.set(o.material,.55);}}});models[n]=g.scene;});
+const b64buf=b=>{const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u.buffer;};
+for(const n of MODEL_LIST){const url=`assets/m/${n}.js`;mgr.itemStart(url);import(new URL(url,location.href).href).then(mod=>GL.parse(b64buf(mod.default),'',g=>{g.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(!OUTDOOR.has(n)&&o.material){o.material.envMap=roomEnv;o.material.envMapIntensity=.55;intBase.set(o.material,.55);}}});models[n]=g.scene;mgr.itemEnd(url);},e=>{console.warn(n,e);mgr.itemEnd(url);})).catch(e=>{console.warn(n,e);mgr.itemEnd(url);});}
 function put(n,x,z,ry=0,{y=FL,parent=furn,s=1,yAlign=true}={}){const src=models[n];if(!src)return null;const o=src.clone(true);const box=new THREE.Box3().setFromObject(o);const c=box.getCenter(new THREE.Vector3());
   const inner=new THREE.Group();o.position.set(-c.x,yAlign?-box.min.y:0,-c.z);inner.add(o);inner.scale.setScalar(s);const g=new THREE.Group();g.add(inner);g.position.set(x,y,z);g.rotation.y=ry;parent.add(g);return g;}
 function placeModels(){
@@ -495,7 +494,7 @@ $('opts').addEventListener('click',e=>{const b=e.target.closest('button[data-k]'
 $('optBtn').onclick=()=>{const o=$('opts').classList.toggle('open');$('optBtn').setAttribute('aria-pressed',o);};
 function setTime(i){const night=i===1;nightLights.visible=night;sun.intensity=night?0:3.2;fill.intensity=night?.03:.25;
   scene.environmentIntensity=night?.05:1;interiorEnv(night?.12:1);M.ceil.emissiveIntensity=night?.025:.32;if(sky)sky.material.color.setScalar(night?.09:1);M.bulb.emissiveIntensity=night?6:0;M.fire.emissiveIntensity=night||stage>=8?4:0;fireL.intensity=(night&&stage>=7)?3:0;
-  bloom.enabled=night;renderer.toneMappingExposure=night?1.25:.9;}
+  bloom.enabled=night;renderer.toneMappingExposure=night?1.25:1.1;}
 /* ---------- stages ---------- */
 const STAGES=[['Lot','Survey stakes and string lines mark the footprint on a graded pad.'],['Slab','Monolithic concrete slab with plumbing stubbed up and anchor bolts set.'],
  ['Framing','2×6 exterior walls and 2×4 partitions on 16-inch centres, headers over every opening, engineered trusses at 24 inches.'],
