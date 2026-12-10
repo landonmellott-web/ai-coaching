@@ -3,9 +3,11 @@
 | Group | What their listing looks like | What we sell | Price |
 |---|---|---|---|
 | **STAGING** | New build that's **finished**, but the photos show **empty rooms** | Photoreal **4K virtual staging of every room**, so buyers see how livable it is | **$150 per house** |
-| **TOURS** | **To-be-built / pre-construction / under construction**: just an elevation render and a floor plan (or framing photos) | A **furnished 3D walkthrough tour** built from the floor plan, so buyers can walk a house that doesn't exist yet | **About $1,000**, 50% deposit, back **next week** |
+| **TOURS** | **To-be-built / pre-construction / under construction**: just an elevation render and a floor plan (or framing photos) | A **furnished 3D walkthrough tour** built from the floor plan, so buyers can walk a house that doesn't exist yet | **About $1,000**, 50% deposit, ready by **Tuesday** |
 
 The angle for both, especially on listings that have sat 30+ days: *"this might be the push it needs to finally sell."*
+
+**Ready to send:** `leads/top200.csv` has a finished email (`email_subject`, `email_body`) and a `text_message` for each of the 200 agents, with their exact days on market already filled in. The templates below are for anyone else.
 
 The `segment` column in `leads/leads.csv` tells you which pitch each lead gets. The `opener` column is a first line already written from their address, price and days on market.
 
@@ -24,7 +26,7 @@ The `segment` column in `leads/leads.csv` tells you which pitch each lead gets. 
 5. **Send email touch 1** (template below), with the sample attached or linked. Send waves of about 20, morning, Tue–Thu.
 6. **Text the same day** if a mobile number is published (most agents' cards show their cell). Agents answer texts far faster than email.
 7. **Follow up:** touch 2 the next day as a reply in the same thread, touch 3 on day 4, and a close-out on day 10.
-8. **When someone says yes:** STAGING: pull the listing photos, stage every room in 4K, deliver within 48 hours, and invoice $150. TOURS: get the floor plan PDF, build the furnished walkthrough, take a 50% deposit (about $500) up front, deliver next week, then collect the balance. Then ask: "Want me to do your other listings the same way?"
+8. **When someone says yes:** STAGING: pull the listing photos, stage every room in 4K, deliver within 48 hours, and invoice $150. TOURS: get the floor plan PDF, build the furnished walkthrough, take a 50% deposit (about $500) up front, deliver by Tuesday, then collect the balance. Then ask: "Want me to do your other listings the same way?"
 9. **Track everything** in the `status` / `last_touch` / `notes` columns of `leads.csv`.
 
 ### Image prompts (what produced the demo images)
@@ -67,9 +69,9 @@ Hi {First name},
 
 {opener}
 
-I build furnished 3D walkthrough tours from the floor plan, so a buyer can click room to room through a house that isn't built yet and actually picture living there. I'm doing these for a barndominium firm and nine other builders right now. Here's my work: mellottmarketing.com, and here's what a plan looks like furnished: {demo link}#inside
+I build furnished 3D walkthrough tours from the floor plan. It's literally the Matterport of unfinished homes: buyers walk room to room through a house that isn't built yet. I'm doing these for a barndominium firm and nine other builders right now. Here's my work: mellottmarketing.com, and here's what a plan looks like furnished: {demo link}#inside
 
-For {address} it's about $1,000. You put down a 50% deposit and you'd have the tour back next week. If you send me the floor plan (or the builder's spec sheet), I'll get started. If it's not a fit, just tell me.
+I'd be happy to build one for {address} for $1,000. With a 50% deposit, I'll have it ready for you by Tuesday. If you send me the floor plan (or the builder's spec sheet), I'll get started. If it's not a fit, just tell me.
 
 Landon Mellott
 Mellott Marketing · York, PA · 717-884-5347
@@ -81,7 +83,7 @@ Hi {First name},
 
 I noticed you have {N} new-construction listings, including {address 1} and {address 2}, and buyers only get an elevation and a floor plan on most of them.
 
-I build furnished 3D walkthrough tours from the floor plan, so buyers can walk the house before it's framed. Here's my work: mellottmarketing.com. One plan is about $1,000, back next week with a 50% deposit, and if several listings share plans, the price per listing drops a lot.
+I build furnished 3D walkthrough tours from the floor plan. It's literally the Matterport of unfinished homes: buyers walk the house before it's framed. Here's my work: mellottmarketing.com. One plan is $1,000, ready by Tuesday with a 50% deposit, and if several listings share plans, the price per listing drops a lot.
 
 If you send me the plan you'd most like to see, and a time that works to talk, I'll have it ready to show you.
 
@@ -89,7 +91,7 @@ Landon Mellott
 Mellott Marketing · York, PA · 717-884-5347
 
 ### Follow-ups (both groups)
-- **Touch 2, next day, reply in the same thread, no links:** "Hi {Name}, just following up on {address}. If you send me the {photos / floor plan}, I'll have it back to you next week. Thanks, Landon"
+- **Touch 2, next day, reply in the same thread, no links:** "Hi {Name}, just following up on {address}. If you send me the {photos / floor plan}, I'll have it ready for you by Tuesday. Thanks, Landon"
 - **Touch 3, day 4:** a short line plus the demo link: "every room in this started as a flat floor plan / an empty room, same as yours."
 - **Touch 4, day 10:** "I'll leave it here for now. If a listing ever comes up where you'd like buyers to see the inside, I'm around. Landon · 717-884-5347"
 
@@ -101,7 +103,7 @@ Mellott Marketing · York, PA · 717-884-5347
 > "Hi {Name}, this is Landon Mellott, I'm local in York. Quick one: I was looking at your listing at {address}, it's a beautiful build but the photos are all empty rooms. I do 4K virtual staging of every room for $150 flat, and it helps buyers see how livable it is. It's been up about {DOM} days, and this might be the push it needs. Can I text you a before-and-after so you can see it?"
 
 **Call script, TOURS:**
-> "Hi {Name}, Landon Mellott in York. I saw your to-be-built listing at {address}. Right now buyers just get the elevation and a floor plan. I build furnished 3D walkthroughs from the floor plan so they can actually walk the house before it's built. About a thousand dollars, back next week with a 50% deposit. Can I text you a link to one I've done?"
+> "Hi {Name}, Landon Mellott in York. I saw your to-be-built listing at {address}. Right now buyers just get the elevation and a floor plan. I build furnished 3D walkthroughs from the floor plan so they can actually walk the house before it's built. About a thousand dollars, ready by Tuesday with a 50% deposit. Can I text you a link to one I've done?"
 
 **Voicemail:** say your name, the address, "$150 to furnish every room in the photos" or "a walkable 3D tour of the floor plan", and "I'll text you an example." Then text it.
 
@@ -134,5 +136,5 @@ Mellott Marketing · York, PA · 717-884-5347
 
 ## Economics
 - STAGING: about 0.75 Higgsfield credits per room image, then upscale to 4K. Roughly 15–25 credits and 20–30 minutes per house. $150 is an easy yes.
-- TOURS: about $1,000 per plan, back next week with a 50% deposit. Agents with several listings on the same plan get the biggest return.
+- TOURS: $1,000 per plan, ready by Tuesday with a 50% deposit. Agents with several listings on the same plan get the biggest return.
 - Upsell: a staging client who has a to-be-built listing becomes a tour client.

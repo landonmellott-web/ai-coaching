@@ -42,12 +42,59 @@ top = agents[:200]
 PRIOR = {e: "Emailed before (3D-tour outreach), no reply in Gmail: reference that note, don't pitch cold" for e in
   ["newhomesales@sahomebuilder.com","gclymer@thegcteam.net","sales@aldenmanagement.net","amy.danz@cbrealty.com","aaltman@inchandco.com",
    "csherbocker@inchandco.com","don@cbburkholderhomes.com","mikemuren@gmail.com","onlinesalesconsultant@eddyhomes.com","myteam@adamflinchbaugh.com"]}
-cols = ["rank","segment","agent","brokerage","phone","office_phone","email","email_type","n_listings","property","price","days_on_market","status","opener","other_listings","region","source_url","prior_contact","contacted","reply","notes"]
+SIG = "Landon Mellott\nMellott Marketing · York, PA · 717-884-5347"
+
+def first_names(name):
+    parts = re.split(r"\s*(?:&|/|\band\b)\s*", name)
+    fs = [p.split()[0].rstrip(".,").capitalize() for p in parts if p.split()]
+    fs = [f for f in fs if len(f) > 1] or ["there"]
+    return " and ".join(dict.fromkeys(fs[:2]))
+
+def short(addr): return addr.split(",")[0].strip()
+
+def compose(a):
+    t = a["top"]; fn = first_names(a["name"]); ad = short(t["property_address"])
+    price = f" at {t['list_price']}" if t["list_price"] else ""
+    d = dom(t); dtxt = f"It's been on the market {d:,} days" if d else ""
+    prior = a["email"] in PRIOR
+    lead_in = "I reached out a while back about 3D tours, and wanted to follow up with something more specific. " if prior else ""
+    if a["segs"] == "STAGING":
+        subj = f"{ad}, furnished"
+        body = (f"Hi {fn},\n\n{lead_in}I was looking at your listing at {ad}{price}. "
+                + (f"{dtxt}, and the photos show empty rooms. " if dtxt else "The photos show empty rooms. ")
+                + "Furnished photos might be the push it needs to finally sell.\n\n"
+                "I do photoreal 4K virtual staging of every room in the house for $150 total, so buyers scrolling online can see how livable it actually is. "
+                "Every image is labeled \"virtually staged\" for the MLS, and you'd have them back within two days.\n\n"
+                "Here's a before/after from a similar new build: {DEMO}#staging\n\n"
+                "If you want it, just reply and I'll pull the photos from the listing. If not, no worries, just let me know.\n\n" + SIG)
+        text = (f"Hi {fn}, this is Landon Mellott in York. I saw {ad}"
+                + (f" has been on the market {d:,} days" if d else "") + " and the photos are all empty rooms. I do 4K virtual staging of every room for $150 total. Want me to send you a before/after?")
+    else:
+        many = a["n"] >= 3
+        subj = f"Walking through {ad}"
+        body = (f"Hi {fn},\n\n{lead_in}I saw your listing at {ad}{price}. "
+                + (f"{dtxt}, and right now buyers only get the elevation and a floor plan. " if dtxt else "Right now buyers only get the elevation and a floor plan. ")
+                + "A walkthrough they can actually click through might be the push it needs to finally sell.\n\n"
+                "I build furnished 3D walkthrough tours from the floor plan. It's literally the Matterport of unfinished homes: buyers walk room to room through a house that isn't built yet. "
+                "Here's my work: mellottmarketing.com\n\n"
+                f"I'd be happy to build one for {ad} for $1,000. With a 50% deposit, I'll have it ready for you by Tuesday. "
+                "Just send me the floor plan or the builder's spec sheet and I'll get started."
+                + (f" And since you have {a['n']} new-construction listings, I'm happy to talk about doing several." if many else "")
+                + "\n\nIf it's not a fit, just tell me.\n\n" + SIG)
+        text = (f"Hi {fn}, Landon Mellott in York. Your listing at {ad}"
+                + (f" has been on the market {d:,} days" if d else "") + ". I build furnished 3D walkthroughs from the floor plan, basically the Matterport of unfinished homes. $1,000, 50% down, ready by Tuesday. Can I send you an example?")
+    return subj, body, text
+
+DEMO = "https://claude.ai/artifact/LzitkVKu81dmd1Kiy12cag"
+
+cols = ["rank","segment","agent","brokerage","phone","office_phone","email","email_type","n_listings","property","price","days_on_market","status","opener","other_listings","region","source_url","prior_contact","email_subject","email_body","text_message","contacted","reply","notes"]
 with open(os.path.join(HERE, "top200.csv"), "w", newline="") as fh:
     w = csv.writer(fh); w.writerow(cols)
     for i, a in enumerate(top, 1):
         t = a["top"]
-        w.writerow([i, a["segs"], a["name"], a["brokerage"], a["phone"], a["office_phone"], a["email"], a["email_type"], a["n"], t["property_address"], t["list_price"], t["days_on_market"], t["status"], t["opener"], a["others"], a["region"], t["source_url"], PRIOR.get(a["email"], ""), "", "", ""])
+        subj, body, txt = compose(a)
+        body = body.replace("{DEMO}", DEMO)
+        w.writerow([i, a["segs"], a["name"], a["brokerage"], a["phone"], a["office_phone"], a["email"], a["email_type"], a["n"], t["property_address"], t["list_price"], t["days_on_market"], t["status"], t["opener"], a["others"], a["region"], t["source_url"], PRIOR.get(a["email"], ""), subj, body, txt, "", "", ""])
 
 def sec(title, seg):
     out = [f"## {title}\n", "| # | Agent | Brokerage | Phone | Email | Property | Price | DOM | Listings |", "|---|---|---|---|---|---|---|---|---|"]
@@ -65,14 +112,14 @@ md = f"""# Top 200 agents to email or call
 Built from {len(rows)} new-construction listings and {len(agents)} reachable agents (PA, MD, DE, VA, WV). Ranked by: direct phone, personal email, number of new-construction listings, and how long their listing has sat.
 
 - **{n_ph}** have a direct/cell phone; **{n_em}** have a personal email (the rest have an office inbox or office line, so ask for the agent by name).
-- **{n_st}** have at least one finished-but-empty home (**STAGING, $150**); the rest are to-be-built / under construction (**TOURS, ~$1,000, 50% deposit, back next week**).
+- **{n_st}** have at least one finished-but-empty home (**STAGING, $150**); the rest are to-be-built / under construction (**TOURS, ~$1,000, 50% deposit, ready by Tuesday**).
 - **10 agents were emailed before** in the 3D-tour waves and never replied (marked "emailed before"). Mention that note when you reach out, and don't pitch them as strangers. Nobody on this list has replied to you before.
 - Full details, the ready-made opening line for each agent, and tracking columns are in `top200.csv`. Every listing is in `leads.csv`.
 - Days on market = Dec 10, 2026 minus the MLS list date (realtor.com blocks automated reads; spot-check on realtor.com before you call).
 - "Finished, empty" is judged from listing text — glance at the photos before sending the $150 staging pitch.
 
 {sec("STAGING — finished new builds, empty photos ($150, every room in 4K)", "STAGING")}
-{sec("TOURS — to-be-built / under construction (furnished 3D walkthrough, ~$1,000, 50% deposit, back next week)", "TOUR")}
+{sec("TOURS — to-be-built / under construction (furnished 3D walkthrough, ~$1,000, 50% deposit, ready by Tuesday)", "TOUR")}
 """
 open(os.path.join(HERE, "TOP200.md"), "w").write(md)
 print("agents reachable", len(agents), "top", len(top), "phone", n_ph, "agent email", n_em, "staging", n_st)
