@@ -1,14 +1,15 @@
-# New-Construction Interiors: Agent Outreach Playbook
+# New-Construction Outreach Playbook: two offers, two client groups
 
-**Offer:** We furnish every room of a new-construction listing for a flat **$100 per house**.
-- **Not built yet / under construction:** the listing shows one elevation render. We make photoreal furnished interiors of every room from the floor plan and spec sheet.
-- **Finished but empty:** we virtually stage every room from the listing photos.
+| Group | What their listing looks like | What we sell | Price |
+|---|---|---|---|
+| **STAGING** | New build that's **finished**, but the photos show **empty rooms** | Photoreal **4K virtual staging of every room**, so buyers see how livable it is | **$150 per house** |
+| **TOURS** | **To-be-built / pre-construction / under construction**: just an elevation render and a floor plan (or framing photos) | A **furnished 3D walkthrough tour** built from the floor plan, so buyers can walk a house that doesn't exist yet | **About $1,000**, ready **Monday** |
 
-**Who we're after:** listing agents and builder sales reps with new-construction listings in York, Lancaster, Harrisburg, Adams, Franklin and northern MD. Agents with 3+ new-construction listings come first, because one yes from them means repeat business.
+The angle for both, especially on listings that have sat 30+ days: *"this might be the push it needs to finally sell."*
 
-**Demo site (unbranded builder site):** https://claude.ai/artifact/LzitkVKu81dmd1Kiy12cag
-It's private right now. Before sending, open it on claude.ai, click Share, and turn on link sharing. Then open it in a private window to make sure it loads.
-The same files are in `new-construction-staging/demo/` if you'd rather host it on mellottmarketing.com, e.g. mellottmarketing.com/builder-demo. A domain you own looks better in a cold email.
+The `segment` column in `leads/leads.csv` tells you which pitch each lead gets. The `opener` column is a first line already written from their address, price and days on market.
+
+**Demo site:** https://claude.ai/artifact/LzitkVKu81dmd1Kiy12cag (it's private: open it on claude.ai, click Share, turn on link sharing, then test it in a private window). The before/after slider (`#staging`) is the proof for the STAGING group. The furnished plan gallery (`#inside`) is the proof for the TOURS group. For TOURS, also link a real walkable tour from mellottmarketing.com.
 
 ---
 
@@ -23,7 +24,7 @@ The same files are in `new-construction-staging/demo/` if you'd rather host it o
 5. **Send email touch 1** (template below), with the sample attached or linked. Send waves of about 20, morning, Tue–Thu.
 6. **Text the same day** if a mobile number is published (most agents' cards show their cell). Agents answer texts far faster than email.
 7. **Follow up:** touch 2 the next day as a reply in the same thread, touch 3 on day 4, and a close-out on day 10.
-8. **When someone says yes:** get the plan PDF or the listing photos, deliver all rooms within 24–48 hours, and invoice $100 (QuickBooks or a PayPal link). Then ask: "Want me to do the rest of your new-construction listings the same way?"
+8. **When someone says yes:** STAGING: pull the listing photos, stage every room in 4K, deliver within 48 hours, and invoice $150. TOURS: get the floor plan PDF, build the furnished walkthrough, deliver by Monday, and invoice about $1,000 (take a 50% deposit up front, and say clearly on the call that it is paid). Then ask: "Want me to do your other listings the same way?"
 9. **Track everything** in the `status` / `last_touch` / `notes` columns of `leads.csv`.
 
 ### Image prompts (what produced the demo images)
@@ -39,96 +40,75 @@ Bright MLS and most MLSs require virtually staged or rendered photos to be **dis
 
 ## Emails
 
-House rules carried over from the builder playbook: they should read like one person writing to another, name their actual listing in the subject and first line, stay short, and use clean raw links. No unsubscribe button, but every email carries your York, PA signature and a plain "just tell me" line, which keeps it personal and still CAN-SPAM friendly.
+These follow the same rules as the builder playbook: one person writing to another, their address in the subject and the first line, short, raw links, no unsubscribe button. Each email has a plain "just tell me" line and your York, PA signature.
 
-> Note on price: the builder playbook says not to put a price in writing. That rule came from $1k–$5k tour quotes. At $100 the price *is* the hook, since it's below what agents pay a stager for one room, so it goes in the email here.
-
-### Touch 1A: to-be-built / pre-construction listing (only an elevation render)
-**Subject:** Inside {street address}
-
-Hi {First name},
-
-I was looking at your listing at {address}. Right now buyers get one drawing of the front and have to guess at the inside.
-
-I make photoreal, furnished interiors for homes that aren't built yet: every room, from the floor plan, so buyers can actually picture living there. I mocked up the {great room} for {address} to show you (attached).
-
-I'll do the whole house for $100, every room, ready for the MLS within two days and labeled as renderings. Here's an example of a full plan done this way: {demo link}
-
-If you send me the floor plan or the builder's spec sheet, I'll get started. And if this isn't useful, just tell me and I won't bug you.
-
-Landon Mellott
-Mellott Marketing · York, PA · 717-884-5347
-
-### Touch 1B: under construction (framing / drywall photos, or no interior photos)
-**Subject:** {address} before it's finished
-
-Hi {First name},
-
-I saw {address} is under construction. Listings at this stage usually sell on an elevation drawing and a few framing shots, which makes it tough for buyers to commit early.
-
-I turn the floor plan into photoreal, furnished rooms so the listing looks like a finished home today. I did the {kitchen} for {address} as a sample (attached). The whole house is $100, every room, back to you in about two days and labeled as renderings for the MLS.
-
-Here's a full example: {demo link}
-
-Send me the plan and I'll get started. If it's not a fit, no worries, just let me know.
-
-Landon Mellott
-Mellott Marketing · York, PA · 717-884-5347
-
-### Touch 1C: finished, but photographed empty
+### STAGING, touch 1 (finished home, empty photos)
 **Subject:** {address}, furnished
 
 Hi {First name},
 
-Congrats on {address}. The house looks great, but empty rooms make it hard for buyers to judge size and layout online.
+{opener}
 
-I took one of your listing photos and virtually staged it so you can see the difference (attached, just for you, I haven't posted it anywhere). I'll do every room in the house for $100, delivered within two days and labeled "virtually staged" for the MLS.
+I do photoreal 4K virtual staging, every room in the house, for $150 total. Buyers scrolling online can finally see how the place lives: where the couch goes, how big the bedrooms really are. Every image is labeled "virtually staged" for the MLS, and you'd have them back within two days.
 
-Here's a before/after slider from a similar home: {demo link}#staging
+Here's a before/after from a similar new build (drag the slider): {demo link}#staging
 
-If you'd like the rest done, reply and I'll pull the photos from the listing. If not, no problem.
-
-Landon Mellott
-Mellott Marketing · York, PA · 717-884-5347
-
-### Touch 1D: agent with several new-construction listings / builder's sales rep
-**Subject:** Your new-construction listings, furnished inside
-
-Hi {First name},
-
-I noticed you're listing {N} new-construction homes, including {address 1} and {address 2}, and most of them show only the elevation.
-
-I make photoreal, furnished interiors from the floor plan for homes that aren't built yet, and I virtually stage the finished ones. Every room, $100 a house, two-day turnaround, labeled for the MLS. I did a sample room for {address 1} (attached), and here's a full plan done this way: {demo link}
-
-If it's useful, send me one plan and I'll do the whole house so you can see it on a real listing.
+If you want it, just reply and I'll pull the photos from the listing. If not, no worries, just let me know.
 
 Landon Mellott
 Mellott Marketing · York, PA · 717-884-5347
 
-### Touch 2: next day, reply in the same thread, no links
-Hi {First name}, just following up on {address}. If you send me the floor plan, I'll have every room done for you in a couple of days. Thanks, Landon
+**Make it hit harder:** stage ONE of their actual listing photos first (2 minutes in Higgsfield) and attach it with the line "I did your living room so you can see it on your actual house." Send it privately only, and don't post it anywhere.
 
-### Touch 3: day 4
+### TOURS, touch 1 (to-be-built / under construction)
+**Subject:** Walking through {address}
+
 Hi {First name},
 
-One more on {address}. Every room in the example below started as a flat floor plan and an elevation drawing, same as yours: {demo link}
+{opener}
 
-$100 for the whole house, back in two days. Happy to do it whenever a listing comes up that needs it.
+I build furnished 3D walkthrough tours from the floor plan, so a buyer can click room to room through a house that isn't built yet and actually picture living there. I'm doing these for a barndominium firm and nine other builders right now. Here's my work: mellottmarketing.com, and here's what a plan looks like furnished: {demo link}#inside
 
-Landon
+For {address} it's about $1,000 and I'd have it ready by Monday. If you send me the floor plan (or the builder's spec sheet), I'll get started. If it's not a fit, just tell me.
 
-### Touch 4: day 10, close-out
-Hi {First name}, I'll leave it here for now. If a new-construction listing ever comes up where you'd like buyers to see the inside, I'm around. Landon · 717-884-5347
+Landon Mellott
+Mellott Marketing · York, PA · 717-884-5347
+
+### TOURS, touch 1, agent or builder rep with several listings
+**Subject:** Your {N} new-construction listings
+
+Hi {First name},
+
+I noticed you have {N} new-construction listings, including {address 1} and {address 2}, and buyers only get an elevation and a floor plan on most of them.
+
+I build furnished 3D walkthrough tours from the floor plan, so buyers can walk the house before it's framed. Here's my work: mellottmarketing.com. One plan is about $1,000, ready by Monday, and if several listings share plans, the price per listing drops a lot.
+
+If you send me the plan you'd most like to see, and a time that works to talk, I'll have it ready to show you.
+
+Landon Mellott
+Mellott Marketing · York, PA · 717-884-5347
+
+### Follow-ups (both groups)
+- **Touch 2, next day, reply in the same thread, no links:** "Hi {Name}, just following up on {address}. If you send me the {photos / floor plan}, I'll have it done for you by Monday. Thanks, Landon"
+- **Touch 3, day 4:** a short line plus the demo link: "every room in this started as a flat floor plan / an empty room, same as yours."
+- **Touch 4, day 10:** "I'll leave it here for now. If a listing ever comes up where you'd like buyers to see the inside, I'm around. Landon · 717-884-5347"
 
 ---
 
-## Text message (same day as touch 1, only to a published cell number)
-> Hi {First name}, this is Landon Mellott in York. I saw your listing at {address}, which only shows the outside right now. I make furnished interior renders of every room from the floor plan, $100 for the whole house. I made a sample of the {room} for you, want me to send it over?
+## Phone / text (most agents publish a cell: call it, then text)
 
-Wait for their yes before sending the image. Asking first gets more replies and keeps it from looking like spam.
+**Call script, STAGING (about 30 seconds):**
+> "Hi {Name}, this is Landon Mellott, I'm local in York. Quick one: I was looking at your listing at {address}, it's a beautiful build but the photos are all empty rooms. I do 4K virtual staging of every room for $150 flat, and it helps buyers see how livable it is. It's been up about {DOM} days, and this might be the push it needs. Can I text you a before-and-after so you can see it?"
 
-## Facebook / Instagram DM (for agents who post "coming soon / to be built")
-> Hi {First name}! Saw your post about {address/community}. I make photoreal furnished interiors for homes that aren't built yet, every room, $100 for the house. I'd be happy to show you a sample of one room for this one if you want to see it.
+**Call script, TOURS:**
+> "Hi {Name}, Landon Mellott in York. I saw your to-be-built listing at {address}. Right now buyers just get the elevation and a floor plan. I build furnished 3D walkthroughs from the floor plan so they can actually walk the house before it's built. About a thousand dollars, ready by Monday. Can I text you a link to one I've done?"
+
+**Voicemail:** say your name, the address, "$150 to furnish every room in the photos" or "a walkable 3D tour of the floor plan", and "I'll text you an example." Then text it.
+
+**Text after the call or voicemail:**
+> "Hi {Name}, Landon Mellott here, re: {address}. Here's the example I mentioned: {demo link}. Happy to do yours, just send the {photos/floor plan}. 717-884-5347"
+
+**Daily rhythm to land 2–3 deals:** email 40–50 leads in the morning (Priority A first), call the A leads that have phones from 11–1 and 4–6, and text right after each voicemail. That's 200 leads in about 4–5 days, or in one long day if you push.
 
 ---
 
@@ -153,6 +133,6 @@ Wait for their yes before sending the image. Asking first gets more replies and 
 ---
 
 ## Economics
-- Image cost runs about 0.75 Higgsfield credits per room, so roughly 8–15 credits per house. Your time is about 20–30 minutes per house once you're quick.
-- $100 per house is an easy yes. The upsell is agents with several listings ("all 6 for $500") and builders ("every plan in your library").
-- Upsell after delivery: the walkable 3D tour of the same plan (mellottmarketing.com). The furnished renders are the doorway to the bigger job.
+- STAGING: about 0.75 Higgsfield credits per room image, then upscale to 4K. Roughly 15–25 credits and 20–30 minutes per house. $150 is an easy yes.
+- TOURS: about $1,000 per plan, ready by Monday. Agents with several listings on the same plan get the biggest return.
+- Upsell: a staging client who has a to-be-built listing becomes a tour client.
