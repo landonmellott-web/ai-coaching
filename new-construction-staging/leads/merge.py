@@ -53,6 +53,28 @@ for f in sorted(x for x in glob.glob(os.path.join(SRC, "*.json")) if "backup" no
             "source_url": get(r, "source_url"), "flag_inactive": "yes" if bad else "",
         })
 
+# contact enrichment (enrich_*.json): fill missing / office-only email + phone
+enr = {}
+for f in glob.glob(os.path.join(SRC, "enrich_*.json")):
+    try:
+        for e in json.load(open(f)):
+            if isinstance(e, dict) and e.get("agent_name"): enr[norm(e["agent_name"])] = e
+    except Exception as ex: print("skip", f, ex)
+for r in rows:
+    e = enr.get(norm(r["agent_name"]))
+    r["office_phone"] = ""
+    if not e: continue
+    em = (e.get("email") or "").strip()
+    if em and (not r["email"] or "office" in r["email"].lower()): r["email"] = em
+    if (e.get("phone") or "").strip() and not r["phone"]: r["phone"] = e["phone"].strip()
+    r["office_phone"] = (e.get("office_phone") or "").strip()
+
+# clean email: keep the address, record whether it's an office inbox
+for r in rows:
+    raw = r["email"]; m = re.search(r"[\w.+-]+@[\w-]+\.[\w.-]+", raw)
+    r["email_type"] = "office" if (re.search(r"office|team|sales@|info@", raw.lower())) else ("agent" if m else "")
+    r["email"] = m.group() if m else ""
+
 # agent listing counts
 cnt = {}
 for r in rows: cnt[norm(r["agent_name"])] = cnt.get(norm(r["agent_name"]), 0) + 1
@@ -80,7 +102,7 @@ def opener(r):
 for r in rows:
     n = cnt[norm(r["agent_name"])]
     r["agent_nc_listings_in_list"] = n
-    contact = r["email"] or r["phone"]
+    contact = r["email"] or r["phone"] or r.get("office_phone")
     dom = r["days_on_market"] or 0
     if r["flag_inactive"] or not contact: p = "C"
     elif dom >= 30 or n >= 3: p = "A"
@@ -92,7 +114,7 @@ for r in rows:
     r["status_outreach"] = ""; r["last_touch"] = ""; r["notes"] = ""
 
 rows.sort(key=lambda r: (r["priority"], -(r["agent_nc_listings_in_list"]), -(r["days_on_market"] or 0)))
-cols = ["priority","segment","offer","agent_name","brokerage","email","phone","property_address","property_type","list_price","days_on_market","dom_source",
+cols = ["priority","segment","offer","agent_name","brokerage","email","email_type","phone","office_phone","property_address","property_type","list_price","days_on_market","dom_source",
         "status","builder","photo_evidence","agent_nc_listings_in_list","region","opener","source_url","flag_inactive","status_outreach","last_touch","notes"]
 with open(os.path.join(OUT, "leads.csv"), "w", newline="") as fh:
     w = csv.DictWriter(fh, fieldnames=cols); w.writeheader(); [w.writerow({c: r.get(c, "") for c in cols}) for r in rows]
@@ -101,14 +123,14 @@ with open(os.path.join(OUT, "leads.csv"), "w", newline="") as fh:
 agents = {}
 for r in rows:
     k = norm(r["agent_name"])
-    a = agents.setdefault(k, {"agent_name": r["agent_name"], "brokerage": r["brokerage"], "email": "", "phone": "", "listings": [], "best_priority": r["priority"], "region": r["region"]})
+    a = agents.setdefault(k, {"agent_name": r["agent_name"], "brokerage": r["brokerage"], "email": "", "phone": "", "office_phone": r.get("office_phone",""), "segments": set(), "opener": r["opener"], "listings": [], "best_priority": r["priority"], "region": r["region"]})
     a["email"] = a["email"] or r["email"]; a["phone"] = a["phone"] or r["phone"]
     a["listings"].append(f"{r['property_address']} ({r['list_price'] or 'price n/a'}, {r['days_on_market'] if r['days_on_market'] is not None else '?'} DOM)")
-    a["best_priority"] = min(a["best_priority"], r["priority"])
+    a["best_priority"] = min(a["best_priority"], r["priority"]); a["segments"].add(r["segment"])
 with open(os.path.join(OUT, "agents.csv"), "w", newline="") as fh:
-    w = csv.writer(fh); w.writerow(["priority","agent_name","brokerage","email","phone","region","n_listings","listings"])
+    w = csv.writer(fh); w.writerow(["priority","segments","agent_name","brokerage","email","phone","office_phone","region","n_listings","opener_for_top_listing","listings","status_outreach","last_touch","notes"])
     for a in sorted(agents.values(), key=lambda a: (a["best_priority"], -len(a["listings"]))):
-        w.writerow([a["best_priority"], a["agent_name"], a["brokerage"], a["email"], a["phone"], a["region"], len(a["listings"]), " | ".join(a["listings"])])
+        w.writerow([a["best_priority"], "+".join(sorted(a["segments"])), a["agent_name"], a["brokerage"], a["email"], a["phone"], a["office_phone"], a["region"], len(a["listings"]), a["opener"], " | ".join(a["listings"]), "", "", ""])
 
 from collections import Counter
 print("listings:", len(rows), "agents:", len(agents))
