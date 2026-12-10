@@ -11,6 +11,16 @@ TODAY = date(2026, 12, 10)
 
 def norm(s): return re.sub(r"[^a-z0-9]", "", (s or "").lower())
 
+def akey(name):
+    # first + last name token, ignoring middle initials, suffixes and co-listers ("A & B", "A / B")
+    n = re.split(r"\s*(?:&|/|\band\b|,|\()\s*", (name or "").lower())[0]
+    t = [w for w in re.findall(r"[a-z']+", n) if len(w) > 1 and w not in ("jr", "sr", "ii", "iii", "iv")]
+    return (t[0] + t[-1]) if t else norm(name)
+
+def addrkey(a):
+    t = re.findall(r"[a-z0-9]+", (a or "").lower())
+    return "".join(t[:2])
+
 def get(r, *keys):
     for k in keys:
         v = r.get(k)
@@ -39,8 +49,15 @@ for f in sorted(x for x in glob.glob(os.path.join(SRC, "*.json")) if "backup" no
         agent = get(r, "agent_name")
         addr = get(r, "property_address", "listing_address_or_community")
         if not agent or not addr or re.search(r"not named|unknown|^n/?a$", agent.lower()): continue
-        key = (norm(agent), norm(addr)[:40])
-        if key in seen: continue
+        key = (akey(agent), addrkey(addr))
+        if key in seen:
+            # same listing from another source: fill in missing contact info
+            for x in rows:
+                if (akey(x["agent_name"]), addrkey(x["property_address"])) == key:
+                    if not x["phone"] and get(r, "phone"): x["phone"] = get(r, "phone")
+                    if (not x["email"] or "office" in x["email"].lower()) and get(r, "email") and "office" not in get(r, "email").lower(): x["email"] = get(r, "email")
+                    break
+            continue
         seen.add(key)
         ev = get(r, "photo_evidence", "evidence")
         blob = (ev + " " + get(r, "property_type") + " " + get(r, "notes", "remarks")).lower()
@@ -60,16 +77,27 @@ enr = {}
 for f in glob.glob(os.path.join(SRC, "enrich_*.json")):
     try:
         for e in json.load(open(f)):
-            if isinstance(e, dict) and e.get("agent_name"): enr[norm(e["agent_name"])] = e
+            if isinstance(e, dict) and e.get("agent_name"): enr[akey(e["agent_name"])] = e
     except Exception as ex: print("skip", f, ex)
 for r in rows:
-    e = enr.get(norm(r["agent_name"]))
+    e = enr.get(akey(r["agent_name"]))
     r["office_phone"] = ""
     if not e: continue
     em = (e.get("email") or "").strip()
     if em and (not r["email"] or "office" in r["email"].lower()): r["email"] = em
     if (e.get("phone") or "").strip() and not r["phone"]: r["phone"] = e["phone"].strip()
     r["office_phone"] = (e.get("office_phone") or "").strip()
+
+# share best contact across all of an agent's listings
+best = {}
+for r in rows:
+    b = best.setdefault(akey(r["agent_name"]), {"phone": "", "email": ""})
+    if r["phone"] and not b["phone"]: b["phone"] = r["phone"]
+    if r["email"] and (not b["email"] or ("office" in b["email"].lower() and "office" not in r["email"].lower())): b["email"] = r["email"]
+for r in rows:
+    b = best[akey(r["agent_name"])]
+    if not r["phone"]: r["phone"] = b["phone"]
+    if not r["email"] or ("office" in r["email"].lower() and b["email"] and "office" not in b["email"].lower()): r["email"] = b["email"]
 
 # clean email: keep the address, record whether it's an office inbox
 for r in rows:
@@ -79,7 +107,7 @@ for r in rows:
 
 # agent listing counts
 cnt = {}
-for r in rows: cnt[norm(r["agent_name"])] = cnt.get(norm(r["agent_name"]), 0) + 1
+for r in rows: cnt[akey(r["agent_name"])] = cnt.get(akey(r["agent_name"]), 0) + 1
 
 def segment(r):
     s = r["status"].lower()
@@ -102,7 +130,7 @@ def opener(r):
     return base + "."
 
 for r in rows:
-    n = cnt[norm(r["agent_name"])]
+    n = cnt[akey(r["agent_name"])]
     r["agent_nc_listings_in_list"] = n
     contact = r["email"] or r["phone"] or r.get("office_phone")
     dom = r["days_on_market"] or 0
@@ -124,7 +152,7 @@ with open(os.path.join(OUT, "leads.csv"), "w", newline="") as fh:
 # one row per agent (for the call/email sheet)
 agents = {}
 for r in rows:
-    k = norm(r["agent_name"])
+    k = akey(r["agent_name"])
     a = agents.setdefault(k, {"agent_name": r["agent_name"], "brokerage": r["brokerage"], "email": "", "phone": "", "office_phone": r.get("office_phone",""), "segments": set(), "opener": r["opener"], "listings": [], "best_priority": r["priority"], "region": r["region"]})
     a["email"] = a["email"] or r["email"]; a["phone"] = a["phone"] or r["phone"]
     a["listings"].append(f"{r['property_address']} ({r['list_price'] or 'price n/a'}, {r['days_on_market'] if r['days_on_market'] is not None else '?'} DOM)")
