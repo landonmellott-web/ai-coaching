@@ -79,6 +79,7 @@ def compose(a):
                 "Here's my work: mellottmarketing.com\n\n"
                 f"If you can send me the floor plan for {ad} and a time that works for a quick 15 minutes, I'll have it walkable by Tuesday so you can see it on your own listing."
                 + (f" And since you have {a['n']} new-construction listings, I'm happy to talk about doing several." if many else "")
+                + " If the builder handles the marketing, I'm happy to work with them directly."
                 + "\n\nIf it's not a fit, just tell me.\n\n" + SIG)
         text = (f"Hi {fn}, Landon Mellott in York. Your listing at {ad}"
                 + (f" has been on the market {d:,} days" if d else "") + ". I build furnished 3D walkthroughs from the floor plan, basically the Matterport of unfinished homes. Could I send you an example and get 15 minutes this week?")
