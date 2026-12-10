@@ -46,7 +46,9 @@ for f in sorted(x for x in glob.glob(os.path.join(SRC, "*.json")) if "backup" no
     if isinstance(data, dict): data = data.get("leads") or data.get("records") or []
     for r in data:
         if not isinstance(r, dict): continue
-        agent = get(r, "agent_name")
+        agent = re.sub(r"\s+", " ", re.sub(r"\d[\d,]*|\s*\(IDX[^)]*\)", "", get(r, "agent_name"))).strip()
+        if agent.isupper() or agent.islower():
+            agent = " ".join(w if (len(w) <= 3 and w.rstrip(".").upper() in ("II", "III", "IV", "JR", "SR")) else w.capitalize() for w in agent.split())
         addr = get(r, "property_address", "listing_address_or_community")
         if not agent or not addr or re.search(r"not named|unknown|^n/?a$", agent.lower()): continue
         key = (akey(agent), addrkey(addr))

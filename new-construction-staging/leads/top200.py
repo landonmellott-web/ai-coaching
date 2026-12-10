@@ -39,12 +39,15 @@ for k, ls in by.items():
 agents.sort(key=lambda a: -a["score"])
 top = agents[:200]
 
-cols = ["rank","segment","agent","brokerage","phone","office_phone","email","email_type","n_listings","property","price","days_on_market","status","opener","other_listings","region","source_url","contacted","reply","notes"]
+PRIOR = {e: "Emailed before (3D-tour outreach), no reply in Gmail: reference that note, don't pitch cold" for e in
+  ["newhomesales@sahomebuilder.com","gclymer@thegcteam.net","sales@aldenmanagement.net","amy.danz@cbrealty.com","aaltman@inchandco.com",
+   "csherbocker@inchandco.com","don@cbburkholderhomes.com","mikemuren@gmail.com","onlinesalesconsultant@eddyhomes.com","myteam@adamflinchbaugh.com"]}
+cols = ["rank","segment","agent","brokerage","phone","office_phone","email","email_type","n_listings","property","price","days_on_market","status","opener","other_listings","region","source_url","prior_contact","contacted","reply","notes"]
 with open(os.path.join(HERE, "top200.csv"), "w", newline="") as fh:
     w = csv.writer(fh); w.writerow(cols)
     for i, a in enumerate(top, 1):
         t = a["top"]
-        w.writerow([i, a["segs"], a["name"], a["brokerage"], a["phone"], a["office_phone"], a["email"], a["email_type"], a["n"], t["property_address"], t["list_price"], t["days_on_market"], t["status"], t["opener"], a["others"], a["region"], t["source_url"], "", "", ""])
+        w.writerow([i, a["segs"], a["name"], a["brokerage"], a["phone"], a["office_phone"], a["email"], a["email_type"], a["n"], t["property_address"], t["list_price"], t["days_on_market"], t["status"], t["opener"], a["others"], a["region"], t["source_url"], PRIOR.get(a["email"], ""), "", "", ""])
 
 def sec(title, seg):
     out = [f"## {title}\n", "| # | Agent | Brokerage | Phone | Email | Property | Price | DOM | Listings |", "|---|---|---|---|---|---|---|---|---|"]
@@ -53,7 +56,7 @@ def sec(title, seg):
         t = a["top"]
         ph = a["phone"] or (f"office {a['office_phone']}" if a["office_phone"] else "")
         em = a["email"] + (" (office)" if a["email_type"] == "office" else "")
-        out.append(f"| {i} | {a['name']} | {a['brokerage']} | {ph} | {em} | {t['property_address']} | {t['list_price']} | {t['days_on_market']} | {a['n']} |".replace("\n", " "))
+        out.append(f"| {i} | {a['name']}{' (emailed before)' if a['email'] in PRIOR else ''} | {a['brokerage']} | {ph} | {em} | {t['property_address']} | {t['list_price']} | {t['days_on_market']} | {a['n']} |".replace("\n", " "))
     return "\n".join(out) + "\n"
 
 n_ph = sum(1 for a in top if a["phone"]); n_em = sum(1 for a in top if a["email_type"] == "agent"); n_st = sum(1 for a in top if a["segs"] == "STAGING")
@@ -63,6 +66,7 @@ Built from {len(rows)} new-construction listings and {len(agents)} reachable age
 
 - **{n_ph}** have a direct/cell phone; **{n_em}** have a personal email (the rest have an office inbox or office line, so ask for the agent by name).
 - **{n_st}** have at least one finished-but-empty home (**STAGING, $150**); the rest are to-be-built / under construction (**TOURS, ~$1,000, ready Monday**).
+- **10 agents were emailed before** in the 3D-tour waves and never replied (marked "emailed before"). Mention that note when you reach out, and don't pitch them as strangers. Nobody on this list has replied to you before.
 - Full details, the ready-made opening line for each agent, and tracking columns are in `top200.csv`. Every listing is in `leads.csv`.
 - Days on market = Dec 10, 2026 minus the MLS list date (realtor.com blocks automated reads; spot-check on realtor.com before you call).
 - "Finished, empty" is judged from listing text — glance at the photos before sending the $150 staging pitch.

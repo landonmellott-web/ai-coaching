@@ -1,0 +1,622 @@
+[
+ {
+  "agent_name": "Paul E Zimmerman",
+  "brokerage": "Today's Realty (Landmark Homes)",
+  "email": "",
+  "phone": "",
+  "office_phone": "717-283-5790 (Landmark Homes main, Houzz)",
+  "website": "",
+  "contact_source_url": "https://www.houzz.in/professionals/pfvw-pf~469950773",
+  "note": "No direct contact found for agent; builder line only"
+ },
+ {
+  "agent_name": "Florence Ugokwe",
+  "brokerage": "New Home Star Pennsylvania LLC (Garman Builders sales)",
+  "email": "",
+  "phone": "",
+  "office_phone": "",
+  "website": "",
+  "contact_source_url": "",
+  "note": "Nothing found"
+ },
+ {
+  "agent_name": "Mark Leo McIntyre II",
+  "brokerage": "Joseph A Myers Real Estate, Inc. (JA Myers Homes)",
+  "email": "",
+  "phone": "",
+  "office_phone": "",
+  "website": "",
+  "contact_source_url": "",
+  "note": "Nothing found"
+ },
+ {
+  "agent_name": "Gregg Clymer (The Gregg Clymer Team)",
+  "brokerage": "Coldwell Banker Realty",
+  "email": "Gregg.Clymer@cbhomes.com; GClymer@theGCTeam.net (team)",
+  "phone": "(717) 968-5087 (mobile)",
+  "office_phone": "(717) 757-2717 (CB York)",
+  "website": "https://www.coldwellbankerhomes.com/pa/york/team/the-gregg-clymer-team/tid_1652/",
+  "contact_source_url": "https://www.coldwellbankerhomes.com/pa/york/agent/gregg-clymer/aid_88154/",
+  "note": "From CB agent + team pages"
+ },
+ {
+  "agent_name": "Brittany D. Newman",
+  "brokerage": "DRB Group Realty, LLC (DRB Homes in-house)",
+  "email": "bnewman@drbgroup.com (from input)",
+  "phone": "",
+  "office_phone": "888-704-1432 (DRB Prinland Heights sales center, Hanover); 888-928-2659 (Spring View Farms, Chambersburg)",
+  "website": "",
+  "contact_source_url": "https://www.newhomesource.com/community/pa/hanover/prinland-heights-single-family-homes-by-drb-homes/163990",
+  "note": "Community sales lines, not confirmed hers"
+ },
+ {
+  "agent_name": "Anthony J. Corrao",
+  "brokerage": "Long & Foster Real Estate, Inc.",
+  "email": "acorrao@lnf.com (from input)",
+  "phone": "",
+  "office_phone": "",
+  "website": "https://www.longandfoster.com/anthonycorrao",
+  "contact_source_url": "https://www.baltimoremagazine.com/directory/realtors/anthony-corrao/",
+  "note": "Anthony Corrao Group, L&F Columbia office, 10805 Hickory Ridge Rd, Columbia MD; L&F page blocked"
+ },
+ {
+  "agent_name": "Neil F Perate",
+  "brokerage": "RE/MAX Pinnacle",
+  "email": "",
+  "phone": "(717) 330-1494",
+  "office_phone": "",
+  "website": "https://www.remax.com/usa/en/real-estate-agents/neil-perate-lancaster-pa/100151993",
+  "contact_source_url": "https://www.remax.com/usa/en/real-estate-agents/neil-perate-lancaster-pa/100151993",
+  "note": "Phone from search snippet of his remax.com profile"
+ },
+ {
+  "agent_name": "Gregory A Shank",
+  "brokerage": "Berkshire Hathaway HomeServices Homesale Realty",
+  "email": "",
+  "phone": "(717) 682-3539 (cell)",
+  "office_phone": "(717) 367-3500",
+  "website": "https://gregshank.homesale.com/",
+  "contact_source_url": "https://gregshank.homesale.com/",
+  "note": "From search snippet of his agent site (site 403 on fetch). Bob Gruber/Greg Shank Team, Elizabethtown"
+ },
+ {
+  "agent_name": "Adam W Flinchbaugh (co-list Jason R Phillips)",
+  "brokerage": "Keller Williams Keystone Realty",
+  "email": "",
+  "phone": "(717) 577-8953 (mobile); (717) 505-3315",
+  "office_phone": "(717) 755-5599 (KW Keystone York, 2610 Course Rd)",
+  "website": "",
+  "contact_source_url": "https://loopnet.ca/commercial-real-estate-brokers/profile/adam-flinchbaugh/0lrzkf1b",
+  "note": "Mobile/phone from LoopNet profile search snippet (profile still shows RE/MAX Patriots - older affiliation; team now KW Keystone per HousingWire). Office line from locations.kw.com/location/810"
+ },
+ {
+  "agent_name": "John H Smith",
+  "brokerage": "Keller Williams Elite",
+  "email": "",
+  "phone": "",
+  "office_phone": "(717) 553-2500 (KW Elite, 5139 Main St, East Petersburg)",
+  "website": "",
+  "contact_source_url": "https://www.fastexpert.com/real-estate-company/keller-williams-elite-east-petersburg-pa-46295/",
+  "note": "No agent-specific contact found (common name)"
+ },
+ {
+  "agent_name": "Emma Blankenship; Jason Forry",
+  "brokerage": "Cummings & Co. Realtors",
+  "email": "eblankenshiprealtor@outlook.com (Emma, from input)",
+  "phone": "",
+  "office_phone": "",
+  "website": "https://cummingsrealtors.com/emma-blankenship/",
+  "contact_source_url": "https://cummingsrealtors.com/emma-blankenship/",
+  "note": "Emma: Cummings Hanover office. Jason Forry: Cummings agent (York/Adams). Cummings site blocks fetch; no phones captured"
+ },
+ {
+  "agent_name": "Jennifer C Gardner & Edward Evan Pirrung",
+  "brokerage": "Beiler-Campbell Realtors (Oxford / Kennett Square)",
+  "email": "jgardner@beiler-campbell.com; epirrung@beiler-campbell.com",
+  "phone": "Jennifer Gardner cell 667-215-3751; Evan Pirrung cell 484-356-5887",
+  "office_phone": "Oxford 610-932-1000; Longwood/Kennett Sq 610-444-7600",
+  "website": "https://www.beiler-campbell.com/realestate/agent/jennifer-gardner/",
+  "contact_source_url": "https://www.beiler-campbell.com/our-agents/",
+  "note": "From brokerage agent roster"
+ },
+ {
+  "agent_name": "Derek J. Greene",
+  "brokerage": "The Greene Realty Group",
+  "email": "office@thegreenerealtygroup.com (office)",
+  "phone": "",
+  "office_phone": "888-278-5840",
+  "website": "https://www.thegreenerealtygroup.com",
+  "contact_source_url": "https://www.thegreenerealtygroup.com",
+  "note": "Office only; site lists a Worcester MA address (multi-state brokerage)"
+ },
+ {
+  "agent_name": "Alice J Guy",
+  "brokerage": "Real Estate Innovations",
+  "email": "",
+  "phone": "",
+  "office_phone": "",
+  "website": "",
+  "contact_source_url": "",
+  "note": "reimove.com is a placeholder site; not found"
+ },
+ {
+  "agent_name": "Kira Cramer; Jeffrey Cassera",
+  "brokerage": "Iron Valley Real Estate of Central PA",
+  "email": "",
+  "phone": "",
+  "office_phone": "(223) 388-4806 (Iron Valley Central PA contact on a Shippensburg listing, homes.com snippet)",
+  "website": "",
+  "contact_source_url": "",
+  "note": "No agent-specific info found; Iron Valley site behind Cloudflare"
+ },
+ {
+  "agent_name": "Bill J Martin",
+  "brokerage": "Alden Realty",
+  "email": "",
+  "phone": "",
+  "office_phone": "",
+  "website": "",
+  "contact_source_url": "",
+  "note": "Not searched (time limit)"
+ },
+ {
+  "agent_name": "Joseph E Hawkins",
+  "brokerage": "Hawkins Real Estate Services",
+  "email": "joe@hawkinsrealty.com",
+  "phone": "(240) 793-2485",
+  "office_phone": "",
+  "website": "https://www.hawkinsrealty.com",
+  "contact_source_url": "https://www.hawkinsrealty.com",
+  "note": "From hawkinsrealty.com schema data (Call button); 240 area code is MD - verify it's same Joe Hawkins (email matches input)"
+ },
+ {
+  "agent_name": "Russell Canouse",
+  "brokerage": "Keller Williams Elite",
+  "email": "",
+  "phone": "",
+  "office_phone": "(717) 553-2500 (KW Elite East Petersburg)",
+  "website": "",
+  "contact_source_url": "https://www.homelight.com/agents/russell-canouse-pa-rs376729",
+  "note": "Founder of Next Move Central PA (KW Elite), Furner Realty Group; no direct contact found"
+ },
+ {
+  "agent_name": "Brittany Reaver",
+  "brokerage": "Real Estate Teams, LLC (now Charis Realty Group per her site)",
+  "email": "brittany@charisrealty.com; brittany@brittanyreaver.com (from input)",
+  "phone": "(410) 422-5826",
+  "office_phone": "",
+  "website": "https://www.breaver.charisrealtygroup.com/",
+  "contact_source_url": "https://www.breaver.charisrealtygroup.com/",
+  "note": "Her own agent site now under Charis Realty Group"
+ },
+ {
+  "agent_name": "Jeffrey Walton",
+  "brokerage": "Coldwell Banker Realty - Lancaster",
+  "email": "Jeff.Walton@cbhomes.com",
+  "phone": "(717) 475-0513 mobile; (717) 785-8900 direct",
+  "office_phone": "(717) 735-8400",
+  "website": "https://www.coldwellbankerhomes.com/pa/lancaster/agent/jeffrey-walton/aid_89016/",
+  "contact_source_url": "https://www.coldwellbankerhomes.com/pa/lancaster/agent/jeffrey-walton/aid_89016/",
+  "note": ""
+ },
+ {
+  "agent_name": "Doyle Bryant",
+  "brokerage": "Coldwell Banker Realty (Chambersburg)",
+  "email": "doyle.bryant@cbhomes.com",
+  "phone": "(717) 860-7826 mobile; (717) 709-4063 direct",
+  "office_phone": "(717) 264-7999",
+  "website": "https://www.coldwellbankerhomes.com/pa/chambersburg/agent/doyle-bryant/aid_88137/",
+  "contact_source_url": "https://www.coldwellbankerhomes.com/pa/chambersburg/agent/doyle-bryant/aid_88137/",
+  "note": ""
+ },
+ {
+  "agent_name": "Adam Druck Team",
+  "brokerage": "Coldwell Banker Realty (York office)",
+  "email": "adam.druck@cbrealty.com",
+  "phone": "(717) 487-2579 (Adam Druck mobile)",
+  "office_phone": "(717) 757-2717",
+  "website": "https://www.coldwellbankerhomes.com/pa/york/team/adam-druck-team/tid_4202/",
+  "contact_source_url": "https://www.coldwellbankerhomes.com/pa/york/agent/adam-druck/aid_295866/",
+  "note": ""
+ },
+ {
+  "agent_name": "Karen Hetrick",
+  "brokerage": "Coldwell Banker Realty (Greencastle)",
+  "email": "karen.hetrick@cbhomes.com",
+  "phone": "(717) 504-5974 mobile",
+  "office_phone": "(717) 597-3111",
+  "website": "https://www.coldwellbankerhomes.com/pa/greencastle/agent/karen-hetrick/aid_239761/",
+  "contact_source_url": "https://www.coldwellbankerhomes.com/pa/greencastle/agent/karen-hetrick/aid_239761/",
+  "note": ""
+ },
+ {
+  "agent_name": "Franziska 'Fran' Valerio",
+  "brokerage": "Coldwell Banker Realty (Camp Hill)",
+  "email": "fran.valerio@cbhomes.com",
+  "phone": "(717) 602-0551 mobile",
+  "office_phone": "(717) 761-4800",
+  "website": "https://www.coldwellbankerhomes.com/pa/camp-hill/agent/franziska-fran-valerio/aid_210553/",
+  "contact_source_url": "https://www.coldwellbankerhomes.com/pa/camp-hill/agent/franziska-fran-valerio/aid_210553/",
+  "note": ""
+ },
+ {
+  "agent_name": "Amy Danz & Lorena Miranda",
+  "brokerage": "Coldwell Banker Realty - Lancaster",
+  "email": "Amy: amy.danz@cbrealty.com, adanzrealtor@gmail.com; Lorena: lorena.miranda@cbrealty.com",
+  "phone": "Amy Danz (717) 314-7749; Lorena Miranda (717) 449-1011",
+  "office_phone": "(717) 735-8400",
+  "website": "https://www.coldwellbankerhomes.com/pa/lancaster/agent/amy-danz/aid_284260/",
+  "contact_source_url": "https://www.coldwellbankerhomes.com/pa/lancaster/agent/amy-danz/aid_284260/ ; https://www.coldwellbankerhomes.com/pa/lancaster/agent/lorena-miranda/aid_292305/",
+  "note": ""
+ },
+ {
+  "agent_name": "Robert V Argento (co-list Kim E Moyer)",
+  "brokerage": "Berkshire Hathaway HomeServices Homesale Realty",
+  "email": "bobbyargento@thesoldteam.com (from input); info@thesoldteam.com (team)",
+  "phone": "(717) 577-6076 (from sms: link on his homesale.com site, search snippet)",
+  "office_phone": "(717) 757-7811",
+  "website": "https://bobbyargento.homesale.com/ ; https://www.thesoldteam.com",
+  "contact_source_url": "https://bobbyargento.homesale.com/p/4158-Robinhood-Drive-York-PA-17408/dmgid_185339315/",
+  "note": "The Sold Team / Wheeler-Argento-Moyer Team, East York office 2600 Eastern Blvd"
+ },
+ {
+  "agent_name": "Robert L Gruber",
+  "brokerage": "Berkshire Hathaway HomeServices Homesale Realty",
+  "email": "",
+  "phone": "(717) 940-3687 (cell)",
+  "office_phone": "(717) 367-3500 (Elizabethtown); also (717) 367-9986 on some pages",
+  "website": "https://bob-gruber.homesale.com/",
+  "contact_source_url": "https://www.homesale.com/elizabethtown/agents",
+  "note": "From search snippet of homesale.com pages; Bob Gruber/Greg Shank Team"
+ },
+ {
+  "agent_name": "Mack Farquhar",
+  "brokerage": "Berkshire Hathaway HomeServices Homesale Realty",
+  "email": "",
+  "phone": "(717) 870-1942 (cell)",
+  "office_phone": "(717) 757-7811 (East York)",
+  "website": "",
+  "contact_source_url": "https://www.homesale.com/eastyork/agents",
+  "note": "From search snippet; Farquhar & Associates team"
+ },
+ {
+  "agent_name": "Roxanne C. Asper",
+  "brokerage": "Berkshire Hathaway HomeServices Homesale Realty",
+  "email": "",
+  "phone": "(717) 226-5189 (cell)",
+  "office_phone": "(717) 267-3222 (Chambersburg, 70 W King St)",
+  "website": "https://roxanneasper.homesale.com/",
+  "contact_source_url": "https://roxanneasper.homesale.com/",
+  "note": "From search snippet"
+ },
+ {
+  "agent_name": "Tim Forbes",
+  "brokerage": "Berkshire Hathaway HomeServices Homesale Realty",
+  "email": "",
+  "phone": "(717) 680-2353 (cell)",
+  "office_phone": "(717) 633-7300 (Hanover)",
+  "website": "https://timforbes.homesale.com/",
+  "contact_source_url": "https://timforbes.homesale.com/",
+  "note": "From search snippet; The Forbes Team"
+ },
+ {
+  "agent_name": "Gretchen T. Raad",
+  "brokerage": "Berkshire Hathaway HomeServices Homesale Realty",
+  "email": "gretchen@raadrealestate.com",
+  "phone": "(717) 629-8669 (cell)",
+  "office_phone": "(717) 393-0100 (Centerville/Lancaster)",
+  "website": "",
+  "contact_source_url": "https://www.homesale.com/centerville/agents",
+  "note": "From search snippets of homesale.com listing pages (email from structured data on a listing)"
+ },
+ {
+  "agent_name": "Debbie Glover",
+  "brokerage": "Keller Williams Realty",
+  "email": "",
+  "phone": "",
+  "office_phone": "",
+  "website": "https://debbiegloverhomes.kw.com/",
+  "contact_source_url": "https://debbiegloverhomes.kw.com/agent/debbie-glover/653125",
+  "note": "KW Harrisburg (530 N Lockwillow Ave); Glover & Miller Real Estate Team; site blocks fetch, no contact captured"
+ },
+ {
+  "agent_name": "Allison F Altman",
+  "brokerage": "Inch & Co. Real Estate, LLC",
+  "email": "",
+  "phone": "",
+  "office_phone": "717.755.1565 (Inch & Co main)",
+  "website": "",
+  "contact_source_url": "https://www.inchandco.com",
+  "note": "Director of Real Estate Strategy & Ops at Inch & Co; no direct contact"
+ },
+ {
+  "agent_name": "Chris Sherbocker; Amanda Scholly",
+  "brokerage": "Inch & Co. Real Estate, LLC",
+  "email": "",
+  "phone": "",
+  "office_phone": "717.755.1565 (Inch & Co main)",
+  "website": "",
+  "contact_source_url": "https://www.inchandco.com",
+  "note": "Office only"
+ },
+ {
+  "agent_name": "Thomas B Mongold",
+  "brokerage": "RE/MAX 1st Advantage",
+  "email": "",
+  "phone": "(717) 709-1414 (direct)",
+  "office_phone": "717-267-0011 (RE/MAX Realty Agency Chambersburg, prior office)",
+  "website": "https://www.remax.com/real-estate-agents/thomas-mongold-chambersburg-pa/100017540",
+  "contact_source_url": "https://www.remax.com/real-estate-agents/thomas-mongold-chambersburg-pa/100017540",
+  "note": "From search snippet of remax.com profile; affiliation moved from RE/MAX Realty Agency to RE/MAX 1st Advantage"
+ },
+ {
+  "agent_name": "Robert J Hickey",
+  "brokerage": "RE/MAX Realty Agency, Inc.",
+  "email": "",
+  "phone": "",
+  "office_phone": "717-267-0011 (RE/MAX Realty Agency Chambersburg, 434 Phoenix Dr)",
+  "website": "",
+  "contact_source_url": "https://www.ratemyagent.com/real-estate-agent/robert-hickey-oc264/sales",
+  "note": "No direct contact found"
+ },
+ {
+  "agent_name": "Jenny S. Stoner",
+  "brokerage": "RE/MAX Realty Agency, Inc.",
+  "email": "",
+  "phone": "(717) 830-7573",
+  "office_phone": "717-267-0011",
+  "website": "",
+  "contact_source_url": "https://loopnet.ca/commercial-real-estate-brokers/profile/jenny-stoner/4jnbk0hb",
+  "note": "Phone from LoopNet profile search snippet"
+ },
+ {
+  "agent_name": "Beverly Musser",
+  "brokerage": "RE/MAX Realty Agency, Inc.",
+  "email": "",
+  "phone": "",
+  "office_phone": "717-267-0011 (RE/MAX Realty Agency Chambersburg)",
+  "website": "",
+  "contact_source_url": "",
+  "note": "Nothing agent-specific found"
+ },
+ {
+  "agent_name": "Tom Chelednik",
+  "brokerage": "RE/MAX 1st Advantage",
+  "email": "",
+  "phone": "(717) 574-3988 (likely his; unlabeled)",
+  "office_phone": "(717) 591-5555 (RE/MAX 1st Advantage, 6375 Mercury Dr, Mechanicsburg)",
+  "website": "",
+  "contact_source_url": "https://global.remax.com/es/agentes/estados-unidos-de-america/mechanicsburg/thomas-a-chelednik/1013300128",
+  "note": "From search snippet of global.remax.com profile; 3 numbers shown (574-3988, 591-5555, 591-7272) - unlabeled"
+ },
+ {
+  "agent_name": "Stacy Dillon",
+  "brokerage": "ExecuHome Realty-Hanover",
+  "email": "",
+  "phone": "",
+  "office_phone": "443-632-3000 (ExecuHome, Columbia MD)",
+  "website": "https://execuhome.com",
+  "contact_source_url": "https://execuhome.com",
+  "note": "Office only"
+ },
+ {
+  "agent_name": "Christian A. Bors",
+  "brokerage": "Bors Realty Group, LLC",
+  "email": "",
+  "phone": "",
+  "office_phone": "",
+  "website": "https://www.biggerpockets.com/users/cbors",
+  "contact_source_url": "https://www.biggerpockets.com/users/cbors",
+  "note": "Mechanicsburg-based, investor-focused; reachable via BiggerPockets PM; no phone/email found"
+ },
+ {
+  "agent_name": "Joseph S. Bird",
+  "brokerage": "Red Cedar Real Estate, LLC",
+  "email": "",
+  "phone": "",
+  "office_phone": "(443) 708-2887 (Red Cedar, 9175 Guilford Rd, Columbia MD)",
+  "website": "",
+  "contact_source_url": "https://baltimoremagazine.com/directory/realtors/red-cedar-real-estate",
+  "note": "Lead of The Bird Team (Zillow). Baltimore Magazine also lists a Joseph Bird (Ellicott City) at (443) 538-3899 - may be same person, unconfirmed"
+ },
+ {
+  "agent_name": "Sarah Gemmell",
+  "brokerage": "Long & Foster Real Estate, Inc.",
+  "email": "",
+  "phone": "",
+  "office_phone": "",
+  "website": "",
+  "contact_source_url": "",
+  "note": "Nothing agent-specific found"
+ },
+ {
+  "agent_name": "Ronald R. Clever",
+  "brokerage": "Cedar Spring Realty",
+  "email": "info@cedarspringrealty.com (office)",
+  "phone": "",
+  "office_phone": "717-789-7900",
+  "website": "https://cedarspringrealty.squarespace.com/about",
+  "contact_source_url": "https://cedarspringrealty.squarespace.com/about",
+  "note": "Listed as Broker on brokerage About page; small firm so office line likely reaches him"
+ },
+ {
+  "agent_name": "Robin Turner",
+  "brokerage": "Howard Hanna Real Estate Services",
+  "email": "",
+  "phone": "",
+  "office_phone": "(717) 846-6500 (Howard Hanna York office, from another agent's page)",
+  "website": "https://www.howardhanna.com/Agent/Detail/Robin-Turner/66953",
+  "contact_source_url": "https://www.howardhanna.com/Agent/Detail/Robin-Turner/66953",
+  "note": "Howard Hanna Shrewsbury per RateMyAgent; HH page blocked"
+ },
+ {
+  "agent_name": "Joshua R. Mummert",
+  "brokerage": "Iron Valley Real Estate of Waynesboro",
+  "email": "",
+  "phone": "(717) 729-3151 ext 102",
+  "office_phone": "(717) 723-3351 (200 N Franklin St Ste A, Waynesboro)",
+  "website": "",
+  "contact_source_url": "https://loopnet.ca/commercial-real-estate-brokers/profile/joshua-mummert/zetssszb",
+  "note": "Broker/Owner; from LoopNet search snippet"
+ },
+ {
+  "agent_name": "Beth Niedrowski",
+  "brokerage": "Berks Homes Realty, LLC",
+  "email": "bhrealty@berkshomes.com (office, from input)",
+  "phone": "",
+  "office_phone": "(484) 772-2693 (Berks Homes main)",
+  "website": "",
+  "contact_source_url": "https://www.berkshomes.com",
+  "note": "Office only"
+ },
+ {
+  "agent_name": "Kristyn B. Martin",
+  "brokerage": "Kandor Real Estate",
+  "email": "pahomes717@gmail.com (from input; listed as office email but gmail - may be hers)",
+  "phone": "",
+  "office_phone": "",
+  "website": "",
+  "contact_source_url": "https://localnews1.org/kandor-real-estate-new-company-same-community-focus/",
+  "note": "Kandor office 410 N Grant St, Waynesboro; no direct phone found"
+ },
+ {
+  "agent_name": "Brittany Newman",
+  "brokerage": "DRB Group Realty, LLC (DRB Homes in-house)",
+  "email": "bnewman@drbgroup.com (from input)",
+  "phone": "",
+  "office_phone": "888-704-1432 (DRB Prinland Heights sales center)",
+  "website": "",
+  "contact_source_url": "https://www.newhomesource.com/community/pa/hanover/prinland-heights-single-family-homes-by-drb-homes/163990",
+  "note": "Duplicate of Brittany D. Newman"
+ },
+ {
+  "agent_name": "Jared Abell",
+  "brokerage": "Iron Valley Real Estate of Central PA",
+  "email": "",
+  "phone": "",
+  "office_phone": "(717) 745-2929 (Iron Valley Central PA, directory listing)",
+  "website": "",
+  "contact_source_url": "https://prospeo.io/c/ironvalleyrealestateofcentralpa-revenue",
+  "note": "Office only; Iron Valley site behind Cloudflare"
+ },
+ {
+  "agent_name": "Emilie Benuck",
+  "brokerage": "Iron Valley Real Estate of Central PA",
+  "email": "",
+  "phone": "",
+  "office_phone": "(717) 745-2929 (Iron Valley Central PA, directory listing)",
+  "website": "",
+  "contact_source_url": "",
+  "note": "Office only"
+ },
+ {
+  "agent_name": "Melinda Weikert-Kauffman; Walter Wensel Jr.",
+  "brokerage": "Iron Valley Real Estate of Central PA",
+  "email": "",
+  "phone": "",
+  "office_phone": "(717) 745-2929 (Iron Valley Central PA, directory listing)",
+  "website": "",
+  "contact_source_url": "",
+  "note": "Office only (not searched individually)"
+ },
+ {
+  "agent_name": "Dana M Crum",
+  "brokerage": "Keller Williams Keystone Realty",
+  "email": "",
+  "phone": "",
+  "office_phone": "(717) 755-5599 (KW Keystone York main)",
+  "website": "",
+  "contact_source_url": "",
+  "note": "No agent-specific contact found"
+ },
+ {
+  "agent_name": "Jeffrey D Dieffenbach",
+  "brokerage": "RE/MAX Evolved",
+  "email": "",
+  "phone": "",
+  "office_phone": "",
+  "website": "https://www.remax.com/real-estate-agents/jeffrey-dieffenbach-lancaster-pa/100047312",
+  "contact_source_url": "",
+  "note": "remax.com profile blocks fetch; no contact in snippets"
+ },
+ {
+  "agent_name": "Heather Fremont",
+  "brokerage": "Millfield Realty",
+  "email": "heather@millfield.com (her named address, from input + millfield.com)",
+  "phone": "",
+  "office_phone": "(717) 293-9232 / (717) 278-0366 (numbers on millfield.com, unlabeled)",
+  "website": "https://www.millfield.com",
+  "contact_source_url": "https://www.millfield.com",
+  "note": "Email is personal-named, likely reaches her directly"
+ },
+ {
+  "agent_name": "Lee F Wolff",
+  "brokerage": "Heroes Real Estate",
+  "email": "lee@heroesrealestate.com (personal-named, from input)",
+  "phone": "",
+  "office_phone": "717-394-7283",
+  "website": "https://www.heroesrealestate.com",
+  "contact_source_url": "https://www.heroesrealestate.com",
+  "note": ""
+ },
+ {
+  "agent_name": "Glenn Yoder",
+  "brokerage": "Hometowne Realty Professionals LLC",
+  "email": "gyoder.homes@gmail.com (from input; personal-looking)",
+  "phone": "",
+  "office_phone": "",
+  "website": "",
+  "contact_source_url": "https://homes.com/real-estate-agents/glenn-yoder/c0nwcye/",
+  "note": "Leola PA; PA REALTORS leadership member; no phone found"
+ },
+ {
+  "agent_name": "Jamie S Clinton & Scott A Clinton",
+  "brokerage": "Keller Williams Elite",
+  "email": "",
+  "phone": "",
+  "office_phone": "(717) 553-2500 (KW Elite East Petersburg)",
+  "website": "",
+  "contact_source_url": "https://www.realtrends.com/team-profile/the-clinton-team-pennsylvania-keller-williams/",
+  "note": "The Clinton Team; no direct contact found"
+ },
+ {
+  "agent_name": "Thomas N Hesselbein Jr.",
+  "brokerage": "Joseph A Myers Real Estate, Inc.",
+  "email": "",
+  "phone": "",
+  "office_phone": "",
+  "website": "",
+  "contact_source_url": "",
+  "note": "Nothing found"
+ },
+ {
+  "agent_name": "Benjamin Rutt",
+  "brokerage": "Patriot Realty, LLC",
+  "email": "info@keystonecustomhome.com (builder, from input)",
+  "phone": "",
+  "office_phone": "",
+  "website": "",
+  "contact_source_url": "https://www.keystonecustomhome.com",
+  "note": "Ben Rutt is a Keystone Custom Homes executive (son of founder Jeff Rutt); no direct contact"
+ },
+ {
+  "agent_name": "Nicole Trautman Enck",
+  "brokerage": "True Point Realty LLC",
+  "email": "",
+  "phone": "",
+  "office_phone": "",
+  "website": "",
+  "contact_source_url": "",
+  "note": "Nothing found"
+ },
+ {
+  "agent_name": "Jeffrey A. Stough",
+  "brokerage": "Jaguar Commercial Real Estate",
+  "email": "",
+  "phone": "",
+  "office_phone": "",
+  "website": "",
+  "contact_source_url": "https://homes.com/real-estate-agents/jeffrey-stough/3ne6rme",
+  "note": "Littlestown PA office; no contact in snippet"
+ }
+]
