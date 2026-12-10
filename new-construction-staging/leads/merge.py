@@ -38,7 +38,7 @@ for f in sorted(x for x in glob.glob(os.path.join(SRC, "*.json")) if "backup" no
         if not isinstance(r, dict): continue
         agent = get(r, "agent_name")
         addr = get(r, "property_address", "listing_address_or_community")
-        if not agent or not addr: continue
+        if not agent or not addr or re.search(r"not named|unknown|^n/?a$", agent.lower()): continue
         key = (norm(agent), norm(addr)[:40])
         if key in seen: continue
         seen.add(key)
