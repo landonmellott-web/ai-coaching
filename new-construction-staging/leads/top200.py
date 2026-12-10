@@ -65,14 +65,14 @@ md = f"""# Top 200 agents to email or call
 Built from {len(rows)} new-construction listings and {len(agents)} reachable agents (PA, MD, DE, VA, WV). Ranked by: direct phone, personal email, number of new-construction listings, and how long their listing has sat.
 
 - **{n_ph}** have a direct/cell phone; **{n_em}** have a personal email (the rest have an office inbox or office line, so ask for the agent by name).
-- **{n_st}** have at least one finished-but-empty home (**STAGING, $150**); the rest are to-be-built / under construction (**TOURS, ~$1,000, ready Monday**).
+- **{n_st}** have at least one finished-but-empty home (**STAGING, $150**); the rest are to-be-built / under construction (**TOURS, ~$1,000, 50% deposit, back next week**).
 - **10 agents were emailed before** in the 3D-tour waves and never replied (marked "emailed before"). Mention that note when you reach out, and don't pitch them as strangers. Nobody on this list has replied to you before.
 - Full details, the ready-made opening line for each agent, and tracking columns are in `top200.csv`. Every listing is in `leads.csv`.
 - Days on market = Dec 10, 2026 minus the MLS list date (realtor.com blocks automated reads; spot-check on realtor.com before you call).
 - "Finished, empty" is judged from listing text — glance at the photos before sending the $150 staging pitch.
 
 {sec("STAGING — finished new builds, empty photos ($150, every room in 4K)", "STAGING")}
-{sec("TOURS — to-be-built / under construction (furnished 3D walkthrough, ~$1,000, ready Monday)", "TOUR")}
+{sec("TOURS — to-be-built / under construction (furnished 3D walkthrough, ~$1,000, 50% deposit, back next week)", "TOUR")}
 """
 open(os.path.join(HERE, "TOP200.md"), "w").write(md)
 print("agents reachable", len(agents), "top", len(top), "phone", n_ph, "agent email", n_em, "staging", n_st)

@@ -142,7 +142,7 @@ for r in rows:
     else: p = "B"
     r["priority"] = p
     r["segment"] = segment(r)
-    r["offer"] = "$150 4K staging, every room" if r["segment"]=="STAGING" else "Furnished 3D walkthrough tour, ~$1,000, ready Monday"
+    r["offer"] = "$150 4K staging, every room" if r["segment"]=="STAGING" else "Furnished 3D walkthrough tour, ~$1,000, 50% deposit, back next week"
     r["opener"] = opener(r)
     r["status_outreach"] = ""; r["last_touch"] = ""; r["notes"] = ""
 

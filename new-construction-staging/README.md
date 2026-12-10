@@ -5,7 +5,7 @@ Two offers, two groups of agents:
 | Group | Listing looks like | Offer |
 |---|---|---|
 | **STAGING** | Finished new build, photos show empty rooms | 4K virtual staging of every room, **$150** |
-| **TOURS** | To-be-built / under construction: just an elevation + floor plan | Furnished 3D walkthrough tour, **about $1,000, ready Monday** |
+| **TOURS** | To-be-built / under construction: just an elevation + floor plan | Furnished 3D walkthrough tour, **about $1,000, 50% deposit, tour back next week** |
 
 ## What's here
 
@@ -26,12 +26,14 @@ Two offers, two groups of agents:
 3. **Before each contact, check Gmail** for that name (skip anyone you've already talked to), and click the `source_url` to eyeball the listing photos:
    - STAGING: make sure the rooms really are empty.
    - TOURS: make sure it's still only an elevation or floor plan.
-4. **Call first** (all 200 have a direct number). Use the call script in `PLAYBOOK.md`. No answer: leave the short voicemail, then **text** the demo link right away.
-5. **Email the same day**: paste the `opener` column into the matching template (STAGING or TOURS) in `PLAYBOOK.md`. Send in waves of about 20.
+4. **Text or email first, something they can see.** STAGING: one room from their own listing, staged. TOURS: the demo link plus a short note asking for 15 minutes. Paste the `opener` column into the matching template in `PLAYBOOK.md`. Send in waves of about 20.
+5. **Call the same afternoon** (all 200 have a direct number): "Did you get a chance to look at what I sent?" No answer: leave a short voicemail.
+   - STAGING closes by reply: they say yes, you invoice $150.
+   - TOURS closes in a 15-minute meeting: in person if local, Zoom otherwise. Give the price, 50% deposit, and "back next week" on the call.
 6. **Mark `contacted` / `reply`** in the sheet. Follow up next day (reply in thread), then day 4, then the day-10 close-out.
 7. **When someone says yes:**
    - STAGING: pull the listing photos, stage every room in 4K, deliver within 48h, invoice $150.
-   - TOURS: get the floor plan, build the furnished walkthrough, deliver Monday, invoice about $1,000 (50% deposit up front, and say clearly on the call that it's paid).
+   - TOURS: get the floor plan, take a 50% deposit (about $500), build the furnished walkthrough, deliver next week, collect the balance.
 8. **Ask every yes:** "Want me to do your other new-construction listings the same way?" Many of these agents have 5–40 listings.
 
 ## Notes on the data
