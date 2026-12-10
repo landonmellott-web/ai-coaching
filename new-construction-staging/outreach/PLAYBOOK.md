@@ -40,6 +40,8 @@ Bright MLS and most MLSs require virtually staged or rendered photos to be **dis
 
 ---
 
+**Who not to pitch:** land-only listings (a lot with no house plan shown, "bring your own builder", raw acreage) aren't tour leads; skip them. Already-built homes are staging leads, not tour leads.
+
 ## Emails
 
 These follow the same rules as the builder playbook: one person writing to another, their address in the subject and the first line, short, raw links, no unsubscribe button. Each email has a plain "just tell me" line and your York, PA signature.
