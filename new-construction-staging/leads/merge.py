@@ -43,6 +43,8 @@ for f in sorted(x for x in glob.glob(os.path.join(SRC, "*.json")) if "backup" no
         if key in seen: continue
         seen.add(key)
         ev = get(r, "photo_evidence", "evidence")
+        blob = (ev + " " + get(r, "property_type") + " " + get(r, "notes", "remarks")).lower()
+        if re.search(r"manufactured|mobile home|modular home park|land lease", blob): continue
         status = get(r, "status")
         bad = re.search(r"\b(pending|under contract|sold|off[- ]market|closed|withdrawn|expired)\b", (ev + " " + status).lower())
         rows.append({
