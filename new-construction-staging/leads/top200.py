@@ -75,7 +75,7 @@ def compose(a):
         body = (f"Hi {fn},\n\n{lead_in}I saw your listing at {ad}{price}. "
                 + (f"{dtxt}, and right now buyers only get the elevation and a floor plan. " if dtxt else "Right now buyers only get the elevation and a floor plan. ")
                 + "A walkthrough they can actually click through might be the push it needs to finally sell.\n\n"
-                "I build furnished 3D walkthrough tours from the floor plan. It's literally the Matterport of unfinished homes: buyers walk room to room through a house that isn't built yet. "
+                "I build furnished 3D walkthrough tours from the floor plan. It's literally the Matterport of unfinished homes: buyers walk room to room through a house that isn't built yet. Nothing gets filmed or scanned; I build it straight from the plan. "
                 "Here's my work: mellottmarketing.com\n\n"
                 f"If you can send me the floor plan for {ad} and a time that works for a quick 15 minutes, I'll have it walkable by Tuesday so you can see it on your own listing."
                 + (f" And since you have {a['n']} new-construction listings, I'm happy to talk about doing several." if many else "")
