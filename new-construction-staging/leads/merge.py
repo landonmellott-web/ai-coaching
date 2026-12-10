@@ -111,6 +111,7 @@ for r in rows: cnt[akey(r["agent_name"])] = cnt.get(akey(r["agent_name"]), 0) + 
 
 def segment(r):
     s = r["status"].lower()
+    if re.search(r"\bmodel\b|#[a-z]{3,}|\bplan\b|\btbd\b|\blot\b", r["property_address"].lower()): return "TOUR"
     return "STAGING" if ("unfurnished" in s or "completed" in s) else "TOUR"
 
 def opener(r):
@@ -120,12 +121,12 @@ def opener(r):
     stale = dom and dom >= 30
     if r["segment"] == "STAGING":
         base = f"I saw {a}{price} is finished, but the photos show empty rooms"
-        if stale: base += f". It's been on the market about {dom} days, and furnished 4K photos of every room might be the push it needs to finally sell"
+        if stale: base += f". It's been on the market {'over a year' if dom >= 365 else f'about {dom} days'}, and furnished 4K photos of every room might be the push it needs to finally sell"
         else: base += ", and furnished 4K photos of every room let buyers see how livable it is"
     else:
         what = "is under construction" if "under" in r["status"].lower() else "is a to-be-built listing"
         base = f"I saw {a}{price} {what}, and buyers only get the elevation and a floor plan right now"
-        if stale: base += f". It's been on the market about {dom} days, and a furnished 3D walkthrough might be the push it needs to finally sell"
+        if stale: base += f". It's been on the market {'over a year' if dom >= 365 else f'about {dom} days'}, and a furnished 3D walkthrough might be the push it needs to finally sell"
         else: base += ", so they can't actually walk through it yet"
     return base + "."
 
