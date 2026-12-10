@@ -51,14 +51,16 @@ Hi {First name},
 
 {opener}
 
-I do photoreal 4K virtual staging, every room in the house, for $150 total. Buyers scrolling online can finally see how the place lives: where the couch goes, how big the bedrooms really are. Every image is labeled "virtually staged" for the MLS, and you'd have them back within two days.
+I build furnished 3D tours for homes that don't even exist yet, from nothing but a floor plan. Here's some of that work: mellottmarketing.com
+
+Putting furniture into a house that's already built is the easy part. I can do every room at {address} in photoreal 4K for $150 total, labeled "virtually staged" for the MLS, back to you within two days.
 
 Here's a before/after from a similar new build (drag the slider): {demo link}#staging
 
 If you want it, just reply and I'll pull the photos from the listing. If not, no worries, just let me know.
 
 Landon Mellott
-Mellott Marketing · York, PA · 717-884-5347
+Mellott Marketing · York, PA · 717-430-1030
 
 **Make it hit harder:** stage ONE of their actual listing photos first (2 minutes in Higgsfield) and attach it with the line "I did your living room so you can see it on your actual house." Send it privately only, and don't post it anywhere.
 
@@ -71,10 +73,12 @@ Hi {First name},
 
 I build furnished 3D walkthrough tours from the floor plan. It's literally the Matterport of unfinished homes: buyers walk room to room through a house that isn't built yet. I'm doing these for a barndominium firm and nine other builders right now. Here's my work: mellottmarketing.com, and here's what a plan looks like furnished: {demo link}#inside
 
-I'd be happy to build one for {address} for $1,000. With a 50% deposit, I'll have it ready for you by Tuesday. If you send me the floor plan (or the builder's spec sheet), I'll get started. If it's not a fit, just tell me.
+If you can send me the floor plan for {address} and a time that works for a quick 15 minutes, I'll have it walkable by Tuesday so you can see it on your own listing. If it's not a fit, just tell me.
+
+**No price in the first TOURS email.** Every builder who got a written price went quiet; the ones held to "let's talk" booked meetings. Give the price on the call: **$1,000, 50% deposit, ready by Tuesday.** Say plainly that it's paid, so nobody thinks the first one is free. Staging keeps its $150 in writing because that's an easy yes.
 
 Landon Mellott
-Mellott Marketing · York, PA · 717-884-5347
+Mellott Marketing · York, PA · 717-430-1030
 
 ### TOURS, touch 1, agent or builder rep with several listings
 **Subject:** Your {N} new-construction listings
@@ -83,17 +87,17 @@ Hi {First name},
 
 I noticed you have {N} new-construction listings, including {address 1} and {address 2}, and buyers only get an elevation and a floor plan on most of them.
 
-I build furnished 3D walkthrough tours from the floor plan. It's literally the Matterport of unfinished homes: buyers walk the house before it's framed. Here's my work: mellottmarketing.com. One plan is $1,000, ready by Tuesday with a 50% deposit, and if several listings share plans, the price per listing drops a lot.
+I build furnished 3D walkthrough tours from the floor plan. It's literally the Matterport of unfinished homes: buyers walk the house before it's framed. Here's my work: mellottmarketing.com. If several listings share plans, doing them together costs a lot less per listing.
 
 If you send me the plan you'd most like to see, and a time that works to talk, I'll have it ready to show you.
 
 Landon Mellott
-Mellott Marketing · York, PA · 717-884-5347
+Mellott Marketing · York, PA · 717-430-1030
 
 ### Follow-ups (both groups)
 - **Touch 2, next day, reply in the same thread, no links:** "Hi {Name}, just following up on {address}. If you send me the {photos / floor plan}, I'll have it ready for you by Tuesday. Thanks, Landon"
 - **Touch 3, day 4:** a short line plus the demo link: "every room in this started as a flat floor plan / an empty room, same as yours."
-- **Touch 4, day 10:** "I'll leave it here for now. If a listing ever comes up where you'd like buyers to see the inside, I'm around. Landon · 717-884-5347"
+- **Touch 4, day 10:** "I'll leave it here for now. If a listing ever comes up where you'd like buyers to see the inside, I'm around. Landon · 717-430-1030"
 
 ---
 
@@ -108,7 +112,7 @@ Mellott Marketing · York, PA · 717-884-5347
 **Voicemail:** say your name, the address, "$150 to furnish every room in the photos" or "a walkable 3D tour of the floor plan", and "I'll text you an example." Then text it.
 
 **Text after the call or voicemail:**
-> "Hi {Name}, Landon Mellott here, re: {address}. Here's the example I mentioned: {demo link}. Happy to do yours, just send the {photos/floor plan}. 717-884-5347"
+> "Hi {Name}, Landon Mellott here, re: {address}. Here's the example I mentioned: {demo link}. Happy to do yours, just send the {photos/floor plan}. 717-430-1030"
 
 **Daily rhythm to land 2–3 deals:** email 40–50 leads in the morning (Priority A first), call the A leads that have phones from 11–1 and 4–6, and text right after each voicemail. That's 200 leads in about 4–5 days, or in one long day if you push.
 

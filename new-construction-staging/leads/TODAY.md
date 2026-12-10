@@ -2,7 +2,7 @@
 
 Checked live against the MLS listing on 2026-12-10: status Active, no Virtual Tour / video link, no tour mentioned in the remarks, and the email is the agent's own (not an office inbox). Gmail checked: nobody here has ever replied to you.
 
-Send one batch, wait 45-60 min, then the next. Paste `email_subject` / `email_body` from `today_send.csv`. Mark `sent` as you go.
+Send one batch, wait 45-60 min, then the next. Paste `email_subject` / `email_body` from `today_send.csv`. TOURS emails leave the price out and ask for the floor plan + 15 minutes; give $1,000 / 50% deposit / ready Tuesday on the call. STAGING emails say $150. Mark `sent` as you go.
 
 ## Batch 1
 

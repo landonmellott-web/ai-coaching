@@ -5,7 +5,7 @@ Two offers, two groups of agents:
 | Group | Listing looks like | Offer |
 |---|---|---|
 | **STAGING** | Finished new build, photos show empty rooms | 4K virtual staging of every room, **$150** |
-| **TOURS** | To-be-built / under construction: just an elevation + floor plan | Furnished 3D walkthrough tour, **$1,000, 50% deposit, ready by Tuesday with a 50% deposit** |
+| **TOURS** | To-be-built / under construction: just an elevation + floor plan | Furnished 3D walkthrough tour, **$1,000, 50% deposit, ready by Tuesday** (price given on the call, not in the first email) |
 
 ## What's here
 
@@ -40,6 +40,6 @@ Two offers, two groups of agents:
 
 - **Coverage:** PA (York, Lancaster, Lebanon, Harrisburg, Adams, Franklin, Berks, Lehigh, Chester, Montgomery, Bucks, central/NE, western), MD, DE, northern VA and the WV panhandle. Pending, sold, manufactured-home and unnamed-agent listings are excluded.
 - **Contacts** come from MLS listing pages (Bright MLS via changevirginia.com, Coldwell Banker listing pages) or agent/brokerage profile pages. Nothing was guessed. `email_type = office` means it's an office inbox: ask for the agent by name.
-- **Days on market** = Dec 10, 2026 minus the MLS list date. realtor.com, Zillow and Redfin block automated reading, so spot-check realtor.com before you quote a number on a call. Builder "plan" listings (addresses like "#Savannah" or "Lot 12") can show 1,000+ days because the plan is relisted for years; the opener just says "over a year".
+- **Days on market** = Dec 10, 2026 minus the MLS list date. realtor.com, Zillow and Redfin block automated reading, so spot-check realtor.com before you quote a number on a call. Builder "plan" listings (addresses like "#Savannah" or "Lot 12") can show 1,000+ days because the plan is relisted for years; the email states the exact count.
 - **STAGING vs TOURS** comes from the MLS "construction completed" flag and the listing text. Glance at the photos before pitching staging.
 - **Builders' in-house agents** (D.R. Horton, NVR/Ryan, Lennar, Toll, DRB and similar) are ranked lower. National builders usually do their own marketing.

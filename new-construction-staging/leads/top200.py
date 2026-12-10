@@ -42,7 +42,7 @@ top = agents[:200]
 PRIOR = {e: "Emailed before (3D-tour outreach), no reply in Gmail: reference that note, don't pitch cold" for e in
   ["newhomesales@sahomebuilder.com","gclymer@thegcteam.net","sales@aldenmanagement.net","amy.danz@cbrealty.com","aaltman@inchandco.com",
    "csherbocker@inchandco.com","don@cbburkholderhomes.com","mikemuren@gmail.com","onlinesalesconsultant@eddyhomes.com","myteam@adamflinchbaugh.com"]}
-SIG = "Landon Mellott\nMellott Marketing · York, PA · 717-884-5347"
+SIG = "Landon Mellott\nMellott Marketing · York, PA · 717-430-1030"
 
 def first_names(name):
     parts = re.split(r"\s*(?:&|/|\band\b)\s*", name)
@@ -63,12 +63,12 @@ def compose(a):
         body = (f"Hi {fn},\n\n{lead_in}I was looking at your listing at {ad}{price}. "
                 + (f"{dtxt}, and the photos show empty rooms. " if dtxt else "The photos show empty rooms. ")
                 + "Furnished photos might be the push it needs to finally sell.\n\n"
-                "I do photoreal 4K virtual staging of every room in the house for $150 total, so buyers scrolling online can see how livable it actually is. "
-                "Every image is labeled \"virtually staged\" for the MLS, and you'd have them back within two days.\n\n"
-                "Here's a before/after from a similar new build: {DEMO}#staging\n\n"
-                "If you want it, just reply and I'll pull the photos from the listing. If not, no worries, just let me know.\n\n" + SIG)
+                "I build furnished 3D tours for homes that don't even exist yet, from nothing but a floor plan. Here's some of that work: mellottmarketing.com\n\n"
+                f"Putting furniture into a house that's already built is the easy part. I can do every room at {ad} in photoreal 4K for $150 total, "
+                "labeled \"virtually staged\" for the MLS, back to you within two days. Here's a before/after: {DEMO}#staging\n\n"
+                "If you want it, just reply and I'll pull the photos from the listing. If not, no worries.\n\n" + SIG)
         text = (f"Hi {fn}, this is Landon Mellott in York. I saw {ad}"
-                + (f" has been on the market {d:,} days" if d else "") + " and the photos are all empty rooms. I do 4K virtual staging of every room for $150 total. Want me to send you a before/after?")
+                + (f" has been on the market {d:,} days" if d else "") + " and the photos are all empty rooms. I build 3D tours for homes that aren't built yet, and I can furnish every room of yours in 4K for $150. Want me to send you a before/after?")
     else:
         many = a["n"] >= 3
         subj = f"Walking through {ad}"
@@ -77,12 +77,11 @@ def compose(a):
                 + "A walkthrough they can actually click through might be the push it needs to finally sell.\n\n"
                 "I build furnished 3D walkthrough tours from the floor plan. It's literally the Matterport of unfinished homes: buyers walk room to room through a house that isn't built yet. "
                 "Here's my work: mellottmarketing.com\n\n"
-                f"I'd be happy to build one for {ad} for $1,000. With a 50% deposit, I'll have it ready for you by Tuesday. "
-                "Just send me the floor plan or the builder's spec sheet and I'll get started."
+                f"If you can send me the floor plan for {ad} and a time that works for a quick 15 minutes, I'll have it walkable by Tuesday so you can see it on your own listing."
                 + (f" And since you have {a['n']} new-construction listings, I'm happy to talk about doing several." if many else "")
                 + "\n\nIf it's not a fit, just tell me.\n\n" + SIG)
         text = (f"Hi {fn}, Landon Mellott in York. Your listing at {ad}"
-                + (f" has been on the market {d:,} days" if d else "") + ". I build furnished 3D walkthroughs from the floor plan, basically the Matterport of unfinished homes. $1,000, 50% down, ready by Tuesday. Can I send you an example?")
+                + (f" has been on the market {d:,} days" if d else "") + ". I build furnished 3D walkthroughs from the floor plan, basically the Matterport of unfinished homes. Could I send you an example and get 15 minutes this week?")
     return subj, body, text
 
 DEMO = "https://claude.ai/artifact/LzitkVKu81dmd1Kiy12cag"
