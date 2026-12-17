@@ -1,0 +1,96 @@
+date,company,city,segment,email,status,thread_id,next_step
+2026-12-17,Mattingly & Associates,Timonium MD,CPA,scott@mattingly-cpa.com,sent touch 1,1a283fd1e184e542,touch 2 ~Dec 19
+2026-12-17,Karen L. Simons CPA,Carlisle PA,CPA,ksimons@ksimonscpa.com,sent touch 1,1a283fd215a42cee,touch 2 ~Dec 19
+2026-12-17,Smith & Company CPAs,Hanover PA,CPA,dwain@smithandcompanycpas.com,sent touch 1,1a283fd239ef7f75,touch 2 ~Dec 19
+2026-12-17,RMF,Gettysburg PA,CPA,john@rmfcpallc.com,sent touch 1,1a283fd25969d930,touch 2 ~Dec 19
+2026-12-17,Hostetter & Hostetter,Quarryville PA,CPA,info@hostettercpa.com,sent touch 1,1a283fd26423ebd4,touch 2 ~Dec 19
+2026-12-17,Sturgill & Associates,Westminster MD,CPA,info@sturgillcpa.com,sent touch 1,1a283fd29f0fb1e9,touch 2 ~Dec 19
+2026-12-17,Walz Group,Lititz PA,CPA,contactwg@walzgroupcpa.com,sent touch 1,1a283fd2bcb350f1,touch 2 ~Dec 19
+2026-12-17,Gray Pilgrim & Associates,Chambersburg PA,CPA,office@gpallc.net,sent touch 1,1a283fd2d97cf913,touch 2 ~Dec 19
+2026-12-17,Rottmund Cheek Hyle,Lancaster PA,CPA,info@rch-cpa.com,sent touch 1,1a283fd2e07fdc35,touch 2 ~Dec 19
+2026-12-17,Quinn Flags,Hanover PA,distributor,info@quinnflags.com,draft - needs demo link shared,1a283ffeb758f23c,send after link shared
+2026-12-17,Yeager Supply,Reading PA,distributor,sales@yeagersupply.com,draft - needs demo link shared,1a283ffebc7a5047,send after link shared
+2026-12-17,Precision Cut Industries,Hanover PA,manufacturer,info@pcilasercut.com,draft - needs demo link shared,1a283ffecba39af9,send after link shared
+2026-12-17,Kegel's Produce,Lancaster PA,distributor,customerservice@kegels.com,draft - needs demo link shared,1a283ffee19ea614,send after link shared
+2026-12-17,Colony Packaging,York PA,distributor,dcallahan@colonypackaging.com,draft - needs demo link shared,1a283fff033b9441,send after link shared
+2026-12-17,Hyspeco,Wichita KS,distributor,quotes@hyspeco.com,draft - needs demo link shared,1a283fd481cebdfc,send after link shared
+2026-12-17,"Colliflower, Inc.",requestaquote@colliflower.com,Orders and quotes sent to requestaquote@,MD-distributor,DRAFTED (not sent) - has demo link
+2026-12-17,"Prima Foods, Inc.",info@primafoodsinc.com,Orders that come in to info@,MD-distributor,DRAFTED (not sent) - has demo link
+2026-12-17,"J.J. McDonnell & Co., Inc.",sales@jjmcdonnell.com,Orders coming in before the midnight cutoff,MD-distributor,DRAFTED (not sent) - has demo link
+2026-12-17,"Mann-Pak, Inc.",smanning@mannpak.com,RFQs for custom printed packaging,MD-distributor,DRAFTED (not sent) - has demo link
+2026-12-17,Columbia Container,csaumell@columbiacontainer.net,Box quotes coming in to quotes@,MD-distributor,DRAFTED (not sent) - has demo link
+2026-12-17,Zeskind's Hardware & Millwork,info@zeskinds.com,Contractor quotes on Agility,MD-distributor,DRAFTED (not sent) - has demo link
+2026-12-17,Atlas Container,info@atlascontainer.com,Custom box quote requests,MD-distributor,DRAFTED (not sent) - has demo link
+2026-12-17,"Chesapeake Machining & Fabrication, Inc.",jsedlak@chesapeakemachine.com,The RFPs with drawings,MD-distributor,DRAFTED (not sent) - has demo link
+2026-12-17,"Danko Arlington, Inc.",sales@dankoarlington.com,Casting and machining quote requests,MD-distributor,DRAFTED (not sent) - has demo link
+2026-12-17,DWE (D. Wheatley Enterprises),info@dweplastics.com,RFQs for custom molding,MD-distributor,DRAFTED (not sent) - has demo link
+2026-12-17,"Better Engineering Mfg., Inc.",info@betterengineering.com,Quote requests for custom parts washers,MD-distributor,DRAFTED (not sent) - has demo link
+2026-12-17,Wagner Foodservice (H & M Wagner & Sons),info@hmwagner.com,Restaurant orders at Wagner,MD-distributor,DRAFTED (not sent) - has demo link
+2026-12-17,Belair Produce Inc.,management@belairproduce.com,Orders that come in outside the portal,MD-distributor,DRAFTED (not sent) - has demo link
+2026-12-17,"Ram Supply Company, Inc.",info@ramsupply.com,Orders from the Place Your Order button,MD-distributor,DRAFTED (not sent) - has demo link
+2026-12-17,Mt. Royal Printing & Communications,office@mtroyalprinting.com,Estimate requests across three locations,MD-distributor,DRAFTED (not sent) - has demo link
+2026-12-17,Strategic Factory,info@strategicfactory.com,Quotes and reorders in your shared inbox,MD-distributor,DRAFTED (not sent) - has demo link
+2026-12-17,"IndustriCorp, Inc.",hello@industricorp.com,Fast pricing at IndustriCorp,MD-distributor,DRAFTED (not sent) - has demo link
+2026-12-17,"Baltimore Hydraulics, Inc.",info@balhyd.com,Emails about hard-to-find items,MD-distributor,DRAFTED (not sent) - has demo link
+2026-12-17,The Warner Graham Company,info@warnergraham.com,Orders and paperwork at Warner Graham,MD-distributor,DRAFTED (not sent) - has demo link
+2026-12-17,F.W. Haxel,sales@fwhaxel.com,Free-quote requests at Haxel,MD-distributor,DRAFTED (not sent) - has demo link
+2026-12-17,Tilley Distribution,sales@tilleydistribution.com,One sales@ inbox for three legacy businesses,MD-distributor,DRAFTED (not sent) - has demo link
+2026-12-17,"B Speer CPA, LLC",info@bspeercpa.com,Tax season intake at B Speer CPA,MD-CPA,DRAFTED (not sent)
+2026-12-17,"Kupstas & Kupstas, LLC",info@kupstascpa.com,Tax season intake at Kupstas & Kupstas,MD-CPA,DRAFTED (not sent)
+2026-12-17,Emerald Tax & Accounting (Emerald Financial Partners),Info@EmeraldTax.com,Your admin assistant opening,MD-CPA,DRAFTED (not sent)
+2026-12-17,"Lombardo Ayers & Co. (formerly Lombardo, Wagner, Stitcher & Co.)",rdeangler@lombardoayers.com,Client uploads across Annapolis and Prince Frederick,MD-CPA,DRAFTED (not sent)
+2026-12-17,"David C. Bryant, CPA",taxinfo@davidcbryantcpa.com,The email clients send to taxinfo@,MD-CPA,DRAFTED (not sent)
+2026-12-17,Diepold & Associates,beaud@diepoldcpa.com,Tax season intake at Diepold & Associates,MD-CPA,DRAFTED (not sent)
+2026-12-17,"Linton Shafer Warfield & Garrett, P.A. (LSWG)",advantage@LSWG.cpa,Client intake across Frederick and Rockville,MD-CPA,DRAFTED (not sent)
+2026-12-17,SNA Accounting Services (Easibook Tax Service),slemons@snaaccounting.com,The SNA File Drop,MD-CPA,DRAFTED (not sent)
+2026-12-17,"Staines, Wiley & Schutz, LLC",chris@swscpa.com,Big-firm process without big-firm staff,MD-CPA,DRAFTED (not sent)
+2026-12-17,"Anderson, Davis & Associates, CPA",mikedavis@andersondaviscpa.com,Your ShareFile portal this season,MD-CPA,DRAFTED (not sent)
+2026-12-17,Hamm & Glasbrenner CPAs,steven@reginahamm.com,A growing client book this season,MD-CPA,DRAFTED (not sent)
+2026-12-17,"Turnbull, Hoover & Kahl, P.A.",dturnbull@thkcpas.com,Document intake across Cumberland and Oakland,MD-CPA,DRAFTED (not sent)
+2026-12-17,"Friedman & Associates, P.A.",marc@friedmancpa.com,Two portals for your clients,MD-CPA,DRAFTED (not sent)
+2026-12-17,LGE Advisory Services,info@lgeadvisory.com,Tax season intake at LGE Advisory,MD-CPA,DRAFTED (not sent)
+2026-12-17,"Charles Krengel, P.A.",chuck@krengelcpas.com,Notice-and-document chasing,MD-CPA,DRAFTED (not sent)
+2026-12-17,"Thomas C. Jones, CPA",tomjonescpa@gmail.com,Tax season at your front desk,MD-CPA,DRAFTED (not sent)
+2026-12-17,Mercer Flanagan CPAs,admin@mercerflanagan.com,Paper and portal clients in the same season,MD-CPA,DRAFTED (not sent)
+2026-12-17,"KVP CPAs, LLC (KV&A CPAs)",info@kvacpa.com,Tax season intake at KVP,MD-CPA,DRAFTED (not sent)
+2026-12-17,"Butler, Lavanceau & Sober, LLC",info@BLScpafirm.com,You already scan everything,MD-CPA,DRAFTED (not sent)
+2026-12-17,"Kenneth J. Watter, CPA, P.A. (Watter CPA)",info@wattercpa.com,Document collection for World Bank clients,MD-CPA,DRAFTED (not sent)
+2026-12-17,Frederick Tax Advisory (Cromwell CPA),scromwell@cromwellcpa.com,Tax season intake at Frederick Tax Advisory,MD-CPA,DRAFTED (not sent)
+2026-12-17,"Seling & Associates, Inc. (A Better Payroll Service, Inc.)",chris@selingandassociates.com,Taking some stress off your team,MD-CPA,DRAFTED (not sent)
+2026-12-17,Thackston & Associates LLC,office@thackstoncpa.com,Two upload tools at Thackston,MD-CPA,DRAFTED (not sent)
+2026-12-17,"Saunders Tax & Accounting, Inc.",mailbox@saunderstax.com,Return season at Saunders Tax,MD-CPA,DRAFTED (not sent)
+2026-12-17,Wealth Builders CPA's and Consultants,info@wealthbuilderscpa.com,Tax documents and advisory clients at Wealth Builders,MD-CPA,DRAFTED (not sent)
+2026-12-17,"Shore Distributors, Inc.",rrobinson@shoredist.com,Branch orders across Delmarva,MD-distributor,DRAFTED (not sent) - has demo link
+2026-12-17,E.D. Supply Co.,customerservice@edsupply.com,Orders for the early-morning routes,MD-distributor,DRAFTED (not sent) - has demo link
+2026-12-17,Holt Paper & Chemical Co.,sales@holtpaper.com,Orders from your Place an Order page,MD-distributor,DRAFTED (not sent) - has demo link
+2026-12-17,Handy Seafood Inc.,sales@handyseafood.com,Congratulations on the new role,MD-distributor,DRAFTED (not sent) - has demo link
+2026-12-17,"Tim Plastics, Inc.",Info@timplastics.com,Stock and custom container orders,MD-distributor,DRAFTED (not sent) - has demo link
+2026-12-17,"Arrow Electrical Supply Co., Inc.",Info@ArrowElectricalSupply.com,Counter and email orders at Arrow,MD-distributor,DRAFTED (not sent) - has demo link
+2026-12-17,"Shore Paper Box, Inc.",info@shorepaperbox.com,Custom box quote requests,MD-distributor,DRAFTED (not sent) - has demo link
+2026-12-17,"Askey, Askey & Associates, CPA, LLC",admin@aaacpa.com,Tax season intake across your two offices,MD-CPA,DRAFTED (not sent)
+2026-12-17,"John D. Salan CPA, P.C.",jsalan@salancpa.com,After clients upload,MD-CPA,DRAFTED (not sent)
+2026-12-17,"Jennifer A. Lynch, PC",jennifer@jenniferlynchcpa.com,Tax season at a lean shop,MD-CPA,DRAFTED (not sent)
+2026-12-17,"Bevard Accounting Services, PC",info@bevardaccounting.com,The Send A File page,MD-CPA,DRAFTED (not sent)
+2026-12-17,Susan L. Allen CPA PA,admin@susanallencpa.com,The Upload Documents link,MD-CPA,DRAFTED (not sent)
+2026-12-17,"Accounting Strategies Group, LLC",janet@asg-cpas.com,Organizers and chasing at ASG,MD-CPA,DRAFTED (not sent)
+2026-12-17,"Kullman CPA, LLC",info@kullmancpa.com,Uploads across three offices,MD-CPA,DRAFTED (not sent)
+2026-12-17,Marine Air Supply,sales@marineairsupply.com,Emailed RFQs by part number,MD-distributor,DRAFTED (not sent) - has demo link
+2026-12-17,Linemark,sbearden@linemark.com,Getting custom quotes out faster,MD-distributor,DRAFTED (not sent) - has demo link
+2026-12-17,Frisco Woodline,info@friscowoodline.com,Contractor material lists by email,MD-distributor,DRAFTED (not sent) - has demo link
+2026-12-17,Strouse,info@strouse.com,Die-cut project requests,MD-distributor,DRAFTED (not sent) - has demo link
+2026-12-17,Jamison Door,info@jamisondoor.com,Parts quote requests,MD-distributor,DRAFTED (not sent) - has demo link
+2026-12-17,Hub Labels,info@hublabels.com,Custom label quote requests,MD-distributor,DRAFTED (not sent) - has demo link
+2026-12-17,FJB Engineering,sales@fjbengineering.com,RFQs into sales@,MD-distributor,DRAFTED (not sent) - has demo link
+2026-12-17,Summit Anchor,sales@summitanchor.com,Design Assist requests,MD-distributor,DRAFTED (not sent) - has demo link
+2026-12-17,De Perini Metal Fabricators,contact@deperini.com,Prototype and production RFQs,MD-distributor,DRAFTED (not sent) - has demo link
+2026-12-17,Federal Stone,Sales@federalstone.com,Coping orders with radius and color specs,MD-distributor,DRAFTED (not sent) - has demo link
+2026-12-17,Structural Building Solutions,SalesInfo@structuralbuildingsolutions.com,"One inbox for trusses, panels and lumber",MD-distributor,DRAFTED (not sent) - has demo link
+2026-12-17,Tri-State Printing,info@tristateprinting.net,Print quote requests,MD-distributor,DRAFTED (not sent) - has demo link
+2026-12-17,Kiosk Group,hardware-sales@kioskgroup.com,Kiosk configuration quotes,MD-distributor,DRAFTED (not sent) - has demo link
+2026-12-17,Galaxy Control Systems,cs@galaxysys.com,Dealer POs into cs@,MD-distributor,DRAFTED (not sent) - has demo link
+2026-12-17,McCormick Paints,info@mccormickpaints.com,Contractor orders across your stores,MD-distributor,DRAFTED (not sent) - has demo link
+2026-12-17,Wantz Distributors,eric.riser@wantzdistributors.com,Orders after the wine and spirits expansion,MD-distributor,DRAFTED (not sent) - has demo link
+2026-12-17,McCutcheon's Apple Products,info@mccutcheons.com,Wholesale and private-label orders,MD-distributor,DRAFTED (not sent) - has demo link
+2026-12-17,Frederick Supply,info@fredericksupply.com,Orders without an online checkout,MD-distributor,DRAFTED (not sent) - has demo link
+2026-12-17,Kojak Graphic Communications,info@kojakgraphics.com,Quotes from a few hundred to a few million,MD-distributor,DRAFTED (not sent) - has demo link
+2026-12-17,First Response Custom Sewing,info@frcsewing.com,Spec-driven quote requests,MD-distributor,DRAFTED (not sent) - has demo link

@@ -1,0 +1,482 @@
+[
+ {
+  "i": 0,
+  "company": "Colliflower, Inc.",
+  "to": "requestaquote@colliflower.com",
+  "subject": "Orders and quotes sent to requestaquote@",
+  "body": "Hi there,\n\nMy name is Landon Mellott. I'm just up the road in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nI was on your quote page. It tells customers to request a quote or place an order by email at requestaquote@, so every RFQ and PO lands in an inbox and somebody keys it in by hand.\n\nI build a tool that reads those emails and attachments, matches the customer's part numbers to yours, checks pricing, and stages the order or quote for your team to approve. Nothing goes into your system without a person signing off. Here's a 2-minute demo with a sample order: https://claude.ai/artifact/PsiyAifbA1YRzQrr8DWsWG\n\nIf you send me last month's emailed orders, I'll run them through it for free and show you the accuracy and hours saved, in your own numbers. Do you have 15 minutes in early January?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "distributor"
+ },
+ {
+  "i": 1,
+  "company": "Prima Foods, Inc.",
+  "to": "info@primafoodsinc.com",
+  "subject": "Orders that come in to info@",
+  "body": "Hi there,\n\nMy name is Landon Mellott. I'm just up the road in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nI saw on your contact page that restaurants place orders by emailing info@ or calling, so every order shows up as free text that somebody on your team has to retype.\n\nI build a tool that reads those emails and attachments, matches the customer's part numbers to yours, checks pricing, and stages the order or quote for your team to approve. Nothing goes into your system without a person signing off. Here's a 2-minute demo with a sample order: https://claude.ai/artifact/PsiyAifbA1YRzQrr8DWsWG\n\nIf you send me last month's emailed orders, I'll run them through it for free and show you the accuracy and hours saved, in your own numbers. Do you have 15 minutes in early January?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "distributor"
+ },
+ {
+  "i": 2,
+  "company": "J.J. McDonnell & Co., Inc.",
+  "to": "sales@jjmcdonnell.com",
+  "subject": "Orders coming in before the midnight cutoff",
+  "body": "Hi George,\n\nMy name is Landon Mellott. I'm just up the road in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nYou deliver six days a week with a midnight cutoff for next-day orders, so chef orders pile up overnight and your team has to get them all entered before the trucks load.\n\nI build a tool that reads those emails and attachments, matches the customer's part numbers to yours, checks pricing, and stages the order or quote for your team to approve. Nothing goes into your system without a person signing off. Here's a 2-minute demo with a sample order: https://claude.ai/artifact/PsiyAifbA1YRzQrr8DWsWG\n\nIf you send me last month's emailed orders, I'll run them through it for free and show you the accuracy and hours saved, in your own numbers. Do you have 15 minutes in early January?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "distributor"
+ },
+ {
+  "i": 3,
+  "company": "Mann-Pak, Inc.",
+  "to": "smanning@mannpak.com",
+  "subject": "RFQs for custom printed packaging",
+  "body": "Hi Scott,\n\nMy name is Landon Mellott. I'm just up the road in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nI saw the RFQ form on your site and that your team includes a Customer Service Manager and a Sales Administrator working those requests. Custom printed packaging means a lot of specs to read before anyone can quote.\n\nI build a tool that reads those emails and attachments, matches the customer's part numbers to yours, checks pricing, and stages the order or quote for your team to approve. Nothing goes into your system without a person signing off. Here's a 2-minute demo with a sample order: https://claude.ai/artifact/PsiyAifbA1YRzQrr8DWsWG\n\nIf you send me last month's emailed orders, I'll run them through it for free and show you the accuracy and hours saved, in your own numbers. Do you have 15 minutes in early January?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "distributor"
+ },
+ {
+  "i": 4,
+  "company": "Columbia Container",
+  "to": "csaumell@columbiacontainer.net",
+  "subject": "Box quotes coming in to quotes@",
+  "body": "Hi Chris,\n\nMy name is Landon Mellott. I'm just up the road in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nI saw you publish quotes@ next to the artwork upload and customer profile forms, so custom box quotes start as emails your reps work up by hand.\n\nI build a tool that reads those emails and attachments, matches the customer's part numbers to yours, checks pricing, and stages the order or quote for your team to approve. Nothing goes into your system without a person signing off. Here's a 2-minute demo with a sample order: https://claude.ai/artifact/PsiyAifbA1YRzQrr8DWsWG\n\nIf you send me last month's emailed orders, I'll run them through it for free and show you the accuracy and hours saved, in your own numbers. Do you have 15 minutes in early January?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "distributor"
+ },
+ {
+  "i": 5,
+  "company": "Zeskind's Hardware & Millwork",
+  "to": "info@zeskinds.com",
+  "subject": "Contractor quotes on Agility",
+  "body": "Hi Rick,\n\nMy name is Landon Mellott. I'm just up the road in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nI read about the Lamar & Wallace and Clement Hardware acquisitions and that you run Agility. More locations means more contractor quote requests and takeoffs landing on the same team.\n\nI build a tool that reads those emails and attachments, matches the customer's part numbers to yours, checks pricing, and stages the order or quote for your team to approve. Nothing goes into your system without a person signing off. Here's a 2-minute demo with a sample order: https://claude.ai/artifact/PsiyAifbA1YRzQrr8DWsWG\n\nIf you send me last month's emailed orders, I'll run them through it for free and show you the accuracy and hours saved, in your own numbers. Do you have 15 minutes in early January?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "distributor"
+ },
+ {
+  "i": 6,
+  "company": "Atlas Container",
+  "to": "info@atlascontainer.com",
+  "subject": "Custom box quote requests",
+  "body": "Hi there,\n\nMy name is Landon Mellott. I'm just up the road in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\n\"Get a Custom Box Quote\" is the first thing on your site, and you serve York, Baltimore, DC, Northern Virginia, NJ and Delaware. That's a lot of quote requests full of specs coming in from all over.\n\nI build a tool that reads those emails and attachments, matches the customer's part numbers to yours, checks pricing, and stages the order or quote for your team to approve. Nothing goes into your system without a person signing off. Here's a 2-minute demo with a sample order: https://claude.ai/artifact/PsiyAifbA1YRzQrr8DWsWG\n\nIf you send me last month's emailed orders, I'll run them through it for free and show you the accuracy and hours saved, in your own numbers. Do you have 15 minutes in early January?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "distributor"
+ },
+ {
+  "i": 7,
+  "company": "Chesapeake Machining & Fabrication, Inc.",
+  "to": "jsedlak@chesapeakemachine.com",
+  "subject": "The RFPs with drawings",
+  "body": "Hi Joe,\n\nMy name is Landon Mellott. I'm just up the road in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nI saw the RFP option with drawing uploads on your contact page. Every job starts with somebody reading prints and building a quote by hand.\n\nI build a tool that reads those emails and attachments, matches the customer's part numbers to yours, checks pricing, and stages the order or quote for your team to approve. Nothing goes into your system without a person signing off. Here's a 2-minute demo with a sample order: https://claude.ai/artifact/PsiyAifbA1YRzQrr8DWsWG\n\nIf you send me last month's emailed orders, I'll run them through it for free and show you the accuracy and hours saved, in your own numbers. Do you have 15 minutes in early January?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "distributor"
+ },
+ {
+  "i": 8,
+  "company": "Danko Arlington, Inc.",
+  "to": "sales@dankoarlington.com",
+  "subject": "Casting and machining quote requests",
+  "body": "Hi there,\n\nMy name is Landon Mellott. I'm just up the road in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nYour site invites buyers to request a quote for castings, patterns and CNC work, and each one needs tooling, casting and machining priced before you can reply.\n\nI build a tool that reads those emails and attachments, matches the customer's part numbers to yours, checks pricing, and stages the order or quote for your team to approve. Nothing goes into your system without a person signing off. Here's a 2-minute demo with a sample order: https://claude.ai/artifact/PsiyAifbA1YRzQrr8DWsWG\n\nIf you send me last month's emailed orders, I'll run them through it for free and show you the accuracy and hours saved, in your own numbers. Do you have 15 minutes in early January?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "distributor"
+ },
+ {
+  "i": 9,
+  "company": "DWE (D. Wheatley Enterprises)",
+  "to": "info@dweplastics.com",
+  "subject": "RFQs for custom molding",
+  "body": "Hi there,\n\nMy name is Landon Mellott. I'm just up the road in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nI saw the RFQ form for contract and custom molding, the work you say the competition usually won't take on. That means a lot of custom quoting for your engineering team.\n\nI build a tool that reads those emails and attachments, matches the customer's part numbers to yours, checks pricing, and stages the order or quote for your team to approve. Nothing goes into your system without a person signing off. Here's a 2-minute demo with a sample order: https://claude.ai/artifact/PsiyAifbA1YRzQrr8DWsWG\n\nIf you send me last month's emailed orders, I'll run them through it for free and show you the accuracy and hours saved, in your own numbers. Do you have 15 minutes in early January?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "distributor"
+ },
+ {
+  "i": 10,
+  "company": "Better Engineering Mfg., Inc.",
+  "to": "info@betterengineering.com",
+  "subject": "Quote requests for custom parts washers",
+  "body": "Hi Keith,\n\nMy name is Landon Mellott. I'm just up the road in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nI saw the Browse & Quote and Request a Quote pages, and how often you post new custom builds. Custom quoting at that pace never really stops.\n\nI build a tool that reads those emails and attachments, matches the customer's part numbers to yours, checks pricing, and stages the order or quote for your team to approve. Nothing goes into your system without a person signing off. Here's a 2-minute demo with a sample order: https://claude.ai/artifact/PsiyAifbA1YRzQrr8DWsWG\n\nIf you send me last month's emailed orders, I'll run them through it for free and show you the accuracy and hours saved, in your own numbers. Do you have 15 minutes in early January?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "distributor"
+ },
+ {
+  "i": 11,
+  "company": "Wagner Foodservice (H & M Wagner & Sons)",
+  "to": "info@hmwagner.com",
+  "subject": "Restaurant orders at Wagner",
+  "body": "Hi there,\n\nMy name is Landon Mellott. I'm just up the road in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nSixty-three years as a family-owned broadline distributor is a real run. In foodservice, getting restaurant orders entered every day is usually where the time goes.\n\nI build a tool that reads those emails and attachments, matches the customer's part numbers to yours, checks pricing, and stages the order or quote for your team to approve. Nothing goes into your system without a person signing off. Here's a 2-minute demo with a sample order: https://claude.ai/artifact/PsiyAifbA1YRzQrr8DWsWG\n\nIf you send me last month's emailed orders, I'll run them through it for free and show you the accuracy and hours saved, in your own numbers. Do you have 15 minutes in early January?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "distributor"
+ },
+ {
+  "i": 12,
+  "company": "Belair Produce Inc.",
+  "to": "management@belairproduce.com",
+  "subject": "Orders that come in outside the portal",
+  "body": "Hi there,\n\nMy name is Landon Mellott. I'm just up the road in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nYou already have an online order portal, which puts you ahead of most produce houses. The orders that still come in by email and phone are the ones your team has to retype.\n\nI build a tool that reads those emails and attachments, matches the customer's part numbers to yours, checks pricing, and stages the order or quote for your team to approve. Nothing goes into your system without a person signing off. Here's a 2-minute demo with a sample order: https://claude.ai/artifact/PsiyAifbA1YRzQrr8DWsWG\n\nIf you send me last month's emailed orders, I'll run them through it for free and show you the accuracy and hours saved, in your own numbers. Do you have 15 minutes in early January?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "distributor"
+ },
+ {
+  "i": 13,
+  "company": "Ram Supply Company, Inc.",
+  "to": "info@ramsupply.com",
+  "subject": "Orders from the Place Your Order button",
+  "body": "Hi there,\n\nMy name is Landon Mellott. I'm just up the road in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nThe Place Your Order button on your site leads to a form and info@, so orders reach your team as free text that has to be keyed in.\n\nI build a tool that reads those emails and attachments, matches the customer's part numbers to yours, checks pricing, and stages the order or quote for your team to approve. Nothing goes into your system without a person signing off. Here's a 2-minute demo with a sample order: https://claude.ai/artifact/PsiyAifbA1YRzQrr8DWsWG\n\nIf you send me last month's emailed orders, I'll run them through it for free and show you the accuracy and hours saved, in your own numbers. Do you have 15 minutes in early January?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "distributor"
+ },
+ {
+  "i": 14,
+  "company": "Mt. Royal Printing & Communications",
+  "to": "office@mtroyalprinting.com",
+  "subject": "Estimate requests across three locations",
+  "body": "Hi there,\n\nMy name is Landon Mellott. I'm just up the road in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nYour site's main ask is \"Request an Estimate,\" and with Baltimore, Alexandria and the plant in East Petersburg, every print spec gets quoted across three locations.\n\nI build a tool that reads those emails and attachments, matches the customer's part numbers to yours, checks pricing, and stages the order or quote for your team to approve. Nothing goes into your system without a person signing off. Here's a 2-minute demo with a sample order: https://claude.ai/artifact/PsiyAifbA1YRzQrr8DWsWG\n\nIf you send me last month's emailed orders, I'll run them through it for free and show you the accuracy and hours saved, in your own numbers. Do you have 15 minutes in early January?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "distributor"
+ },
+ {
+  "i": 15,
+  "company": "Strategic Factory",
+  "to": "info@strategicfactory.com",
+  "subject": "Quotes and reorders in your shared inbox",
+  "body": "Hi Keith,\n\nMy name is Landon Mellott. I'm just up the road in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nYour contact form asks for a job or quote number, and bigger files go to info@, so quotes and reorders run through one shared inbox.\n\nI build a tool that reads those emails and attachments, matches the customer's part numbers to yours, checks pricing, and stages the order or quote for your team to approve. Nothing goes into your system without a person signing off. Here's a 2-minute demo with a sample order: https://claude.ai/artifact/PsiyAifbA1YRzQrr8DWsWG\n\nIf you send me last month's emailed orders, I'll run them through it for free and show you the accuracy and hours saved, in your own numbers. Do you have 15 minutes in early January?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "distributor"
+ },
+ {
+  "i": 16,
+  "company": "IndustriCorp, Inc.",
+  "to": "hello@industricorp.com",
+  "subject": "Fast pricing at IndustriCorp",
+  "body": "Hi there,\n\nMy name is Landon Mellott. I'm just up the road in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\n\"Call us for fast pricing and deliveries\" is on your homepage, and your customers say the same thing about how fast you turn quotes. Fast quoting is part of what you sell.\n\nI build a tool that reads those emails and attachments, matches the customer's part numbers to yours, checks pricing, and stages the order or quote for your team to approve. Nothing goes into your system without a person signing off. Here's a 2-minute demo with a sample order: https://claude.ai/artifact/PsiyAifbA1YRzQrr8DWsWG\n\nIf you send me last month's emailed orders, I'll run them through it for free and show you the accuracy and hours saved, in your own numbers. Do you have 15 minutes in early January?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "distributor"
+ },
+ {
+  "i": 17,
+  "company": "Baltimore Hydraulics, Inc.",
+  "to": "info@balhyd.com",
+  "subject": "Emails about hard-to-find items",
+  "body": "Hi Chris,\n\nMy name is Landon Mellott. I'm just up the road in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nYour site tells customers to email info@ for the hard-to-find item, so part-number lookups and quotes start in an inbox.\n\nI build a tool that reads those emails and attachments, matches the customer's part numbers to yours, checks pricing, and stages the order or quote for your team to approve. Nothing goes into your system without a person signing off. Here's a 2-minute demo with a sample order: https://claude.ai/artifact/PsiyAifbA1YRzQrr8DWsWG\n\nIf you send me last month's emailed orders, I'll run them through it for free and show you the accuracy and hours saved, in your own numbers. Do you have 15 minutes in early January?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "distributor"
+ },
+ {
+  "i": 18,
+  "company": "The Warner Graham Company",
+  "to": "info@warnergraham.com",
+  "subject": "Orders and paperwork at Warner Graham",
+  "body": "Hi there,\n\nMy name is Landon Mellott. I'm just up the road in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nYour site tells buyers to call or email, and since you sell ethanol and solvent blends, every order comes with compliance paperwork attached.\n\nI build a tool that reads those emails and attachments, matches the customer's part numbers to yours, checks pricing, and stages the order or quote for your team to approve. Nothing goes into your system without a person signing off. Here's a 2-minute demo with a sample order: https://claude.ai/artifact/PsiyAifbA1YRzQrr8DWsWG\n\nIf you send me last month's emailed orders, I'll run them through it for free and show you the accuracy and hours saved, in your own numbers. Do you have 15 minutes in early January?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "distributor"
+ },
+ {
+  "i": 19,
+  "company": "F.W. Haxel",
+  "to": "sales@fwhaxel.com",
+  "subject": "Free-quote requests at Haxel",
+  "body": "Hi Justin,\n\nMy name is Landon Mellott. I'm just up the road in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nI saw the free-quote form asking which services each customer wants, and that your team coordinates artwork, installs and shipping on top of that.\n\nI build a tool that reads those emails and attachments, matches the customer's part numbers to yours, checks pricing, and stages the order or quote for your team to approve. Nothing goes into your system without a person signing off. Here's a 2-minute demo with a sample order: https://claude.ai/artifact/PsiyAifbA1YRzQrr8DWsWG\n\nIf you send me last month's emailed orders, I'll run them through it for free and show you the accuracy and hours saved, in your own numbers. Do you have 15 minutes in early January?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "distributor"
+ },
+ {
+  "i": 20,
+  "company": "Tilley Distribution",
+  "to": "sales@tilleydistribution.com",
+  "subject": "One sales@ inbox for three legacy businesses",
+  "body": "Hi there,\n\nMy name is Landon Mellott. I'm just up the road in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nSince Ingredients Solutions, Phoenix Aromas and Callahan Chemical came together as Tilley, orders from three customer bases all come in to one sales@ inbox.\n\nI build a tool that reads those emails and attachments, matches the customer's part numbers to yours, checks pricing, and stages the order or quote for your team to approve. Nothing goes into your system without a person signing off. Here's a 2-minute demo with a sample order: https://claude.ai/artifact/PsiyAifbA1YRzQrr8DWsWG\n\nIf you send me last month's emailed orders, I'll run them through it for free and show you the accuracy and hours saved, in your own numbers. Do you have 15 minutes in early January?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "distributor"
+ },
+ {
+  "i": 21,
+  "company": "B Speer CPA, LLC",
+  "to": "info@bspeercpa.com",
+  "subject": "Tax season intake at B Speer CPA",
+  "body": "Hi Burt,\n\nMy name is Landon Mellott. I'm just over the line in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nI saw you spent about five years as CFO of a tech start-up, so I'll skip the long setup.\n\nHere's what I'd set up on the portal you already use: AI reads each client upload, names and files it, checks it against what that client sent last year, and drafts the \"here's what we still need\" email. Nobody gets an email until your team approves it. It takes about two weeks to set up, so it's running before February.\n\nIf you have 15 minutes before the holidays or the first week of January, I'd like to walk you through it. What day works for you?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "CPA"
+ },
+ {
+  "i": 22,
+  "company": "Kupstas & Kupstas, LLC",
+  "to": "info@kupstascpa.com",
+  "subject": "Tax season intake at Kupstas & Kupstas",
+  "body": "Hi Christopher,\n\nMy name is Landon Mellott. I'm just over the line in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nBeing a third-generation tax firm is rare. It usually means the client base is loyal and the way you collect documents hasn't changed in a while.\n\nHere's what I'd set up on the portal you already use: AI reads each client upload, names and files it, checks it against what that client sent last year, and drafts the \"here's what we still need\" email. Nobody gets an email until your team approves it. It takes about two weeks to set up, so it's running before February.\n\nIf you have 15 minutes before the holidays or the first week of January, I'd like to walk you through it. What day works for you?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "CPA"
+ },
+ {
+  "i": 23,
+  "company": "Emerald Tax & Accounting (Emerald Financial Partners)",
+  "to": "Info@EmeraldTax.com",
+  "subject": "Your admin assistant opening",
+  "body": "Hi Valerie,\n\nMy name is Landon Mellott. I'm just over the line in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nI saw the Administrative Assistant opening on your Join Our Team page, where answering phones comes first. A lot of those calls in season are \"did you get my documents?\"\n\nHere's what I'd set up on the portal you already use: AI reads each client upload, names and files it, checks it against what that client sent last year, and drafts the \"here's what we still need\" email. Nobody gets an email until your team approves it. It takes about two weeks to set up, so it's running before February.\n\nIf you have 15 minutes before the holidays or the first week of January, I'd like to walk you through it. What day works for you?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "CPA"
+ },
+ {
+  "i": 24,
+  "company": "Lombardo Ayers & Co. (formerly Lombardo, Wagner, Stitcher & Co.)",
+  "to": "rdeangler@lombardoayers.com",
+  "subject": "Client uploads across Annapolis and Prince Frederick",
+  "body": "Hi Ryan,\n\nMy name is Landon Mellott. I'm just over the line in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nWith offices in Annapolis and Prince Frederick, client uploads and follow-ups get split between two locations every season.\n\nHere's what I'd set up on the portal you already use: AI reads each client upload, names and files it, checks it against what that client sent last year, and drafts the \"here's what we still need\" email. Nobody gets an email until your team approves it. It takes about two weeks to set up, so it's running before February.\n\nIf you have 15 minutes before the holidays or the first week of January, I'd like to walk you through it. What day works for you?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "CPA"
+ },
+ {
+  "i": 25,
+  "company": "David C. Bryant, CPA",
+  "to": "taxinfo@davidcbryantcpa.com",
+  "subject": "The email clients send to taxinfo@",
+  "body": "Hi David,\n\nMy name is Landon Mellott. I'm just over the line in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nYour portal page tells clients a return won't go in the queue until they've emailed taxinfo@ to say everything is uploaded. That completeness check is exactly what AI can now do for you.\n\nHere's what I'd set up on the portal you already use: AI reads each client upload, names and files it, checks it against what that client sent last year, and drafts the \"here's what we still need\" email. Nobody gets an email until your team approves it. It takes about two weeks to set up, so it's running before February.\n\nIf you have 15 minutes before the holidays or the first week of January, I'd like to walk you through it. What day works for you?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "CPA"
+ },
+ {
+  "i": 26,
+  "company": "Diepold & Associates",
+  "to": "beaud@diepoldcpa.com",
+  "subject": "Tax season intake at Diepold & Associates",
+  "body": "Hi Beau,\n\nMy name is Landon Mellott. I'm just over the line in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nWith the focus on Harford County tax work, February is probably when your team spends the most time chasing documents instead of preparing returns.\n\nHere's what I'd set up on the portal you already use: AI reads each client upload, names and files it, checks it against what that client sent last year, and drafts the \"here's what we still need\" email. Nobody gets an email until your team approves it. It takes about two weeks to set up, so it's running before February.\n\nIf you have 15 minutes before the holidays or the first week of January, I'd like to walk you through it. What day works for you?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "CPA"
+ },
+ {
+  "i": 27,
+  "company": "Linton Shafer Warfield & Garrett, P.A. (LSWG)",
+  "to": "advantage@LSWG.cpa",
+  "subject": "Client intake across Frederick and Rockville",
+  "body": "Hi Jon,\n\nMy name is Landon Mellott. I'm just over the line in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nAfter bringing in WN CPAs and Scott Blackburn & Associates, you're running two offices and combined client lists. Intake is usually where those mergers get messy.\n\nHere's what I'd set up on the portal you already use: AI reads each client upload, names and files it, checks it against what that client sent last year, and drafts the \"here's what we still need\" email. Nobody gets an email until your team approves it. It takes about two weeks to set up, so it's running before February.\n\nIf you have 15 minutes before the holidays or the first week of January, I'd like to walk you through it. What day works for you?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "CPA"
+ },
+ {
+  "i": 28,
+  "company": "SNA Accounting Services (Easibook Tax Service)",
+  "to": "slemons@snaaccounting.com",
+  "subject": "The SNA File Drop",
+  "body": "Hi Suprina,\n\nMy name is Landon Mellott. I'm just over the line in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nThe SNA File Drop in your menu goes straight to ShareFile, so your clients already upload there. That's exactly where this plugs in.\n\nHere's what I'd set up on the portal you already use: AI reads each client upload, names and files it, checks it against what that client sent last year, and drafts the \"here's what we still need\" email. Nobody gets an email until your team approves it. It takes about two weeks to set up, so it's running before February.\n\nIf you have 15 minutes before the holidays or the first week of January, I'd like to walk you through it. What day works for you?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "CPA"
+ },
+ {
+  "i": 29,
+  "company": "Staines, Wiley & Schutz, LLC",
+  "to": "chris@swscpa.com",
+  "subject": "Big-firm process without big-firm staff",
+  "body": "Hi Chris,\n\nMy name is Landon Mellott. I'm just over the line in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nComing out of Wolpoff, you know what big-firm intake looks like. Running a smaller shop means doing it without the admin staff behind it.\n\nHere's what I'd set up on the portal you already use: AI reads each client upload, names and files it, checks it against what that client sent last year, and drafts the \"here's what we still need\" email. Nobody gets an email until your team approves it. It takes about two weeks to set up, so it's running before February.\n\nIf you have 15 minutes before the holidays or the first week of January, I'd like to walk you through it. What day works for you?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "CPA"
+ },
+ {
+  "i": 30,
+  "company": "Anderson, Davis & Associates, CPA",
+  "to": "mikedavis@andersondaviscpa.com",
+  "subject": "Your ShareFile portal this season",
+  "body": "Hi Mike,\n\nMy name is Landon Mellott. I'm just over the line in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nI saw your File Portal button goes to ShareFile, and that Jim is now listed as a Legacy Partner. That's more client load on the partners still in the office.\n\nHere's what I'd set up on the portal you already use: AI reads each client upload, names and files it, checks it against what that client sent last year, and drafts the \"here's what we still need\" email. Nobody gets an email until your team approves it. It takes about two weeks to set up, so it's running before February.\n\nIf you have 15 minutes before the holidays or the first week of January, I'd like to walk you through it. What day works for you?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "CPA"
+ },
+ {
+  "i": 31,
+  "company": "Hamm & Glasbrenner CPAs",
+  "to": "steven@reginahamm.com",
+  "subject": "A growing client book this season",
+  "body": "Hi Steven,\n\nMy name is Landon Mellott. I'm just over the line in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nWith Stacy joining in 2024 and Regina now retired, I imagine you're carrying a bigger client book than ever going into season.\n\nHere's what I'd set up on the portal you already use: AI reads each client upload, names and files it, checks it against what that client sent last year, and drafts the \"here's what we still need\" email. Nobody gets an email until your team approves it. It takes about two weeks to set up, so it's running before February.\n\nIf you have 15 minutes before the holidays or the first week of January, I'd like to walk you through it. What day works for you?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "CPA"
+ },
+ {
+  "i": 32,
+  "company": "Turnbull, Hoover & Kahl, P.A.",
+  "to": "dturnbull@thkcpas.com",
+  "subject": "Document intake across Cumberland and Oakland",
+  "body": "Hi David,\n\nMy name is Landon Mellott. I'm just over the line in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nWith offices in Cumberland and Oakland on one NetLink portal, document intake is split across locations every season.\n\nHere's what I'd set up on the portal you already use: AI reads each client upload, names and files it, checks it against what that client sent last year, and drafts the \"here's what we still need\" email. Nobody gets an email until your team approves it. It takes about two weeks to set up, so it's running before February.\n\nIf you have 15 minutes before the holidays or the first week of January, I'd like to walk you through it. What day works for you?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "CPA"
+ },
+ {
+  "i": 33,
+  "company": "Friedman & Associates, P.A.",
+  "to": "marc@friedmancpa.com",
+  "subject": "Two portals for your clients",
+  "body": "Hi Marc,\n\nMy name is Landon Mellott. I'm just over the line in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nI noticed your site links clients to two different portals, which means uploads end up in two places for your team to check.\n\nHere's what I'd set up on the portal you already use: AI reads each client upload, names and files it, checks it against what that client sent last year, and drafts the \"here's what we still need\" email. Nobody gets an email until your team approves it. It takes about two weeks to set up, so it's running before February.\n\nIf you have 15 minutes before the holidays or the first week of January, I'd like to walk you through it. What day works for you?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "CPA"
+ },
+ {
+  "i": 34,
+  "company": "LGE Advisory Services",
+  "to": "info@lgeadvisory.com",
+  "subject": "Tax season intake at LGE Advisory",
+  "body": "Hi there,\n\nMy name is Landon Mellott. I'm just over the line in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nWith a Director of Operations and a project manager, LGE is clearly set up to run on process. That makes it a good fit for automating document intake.\n\nHere's what I'd set up on the portal you already use: AI reads each client upload, names and files it, checks it against what that client sent last year, and drafts the \"here's what we still need\" email. Nobody gets an email until your team approves it. It takes about two weeks to set up, so it's running before February.\n\nIf you have 15 minutes before the holidays or the first week of January, I'd like to walk you through it. What day works for you?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "CPA"
+ },
+ {
+  "i": 35,
+  "company": "Charles Krengel, P.A.",
+  "to": "chuck@krengelcpas.com",
+  "subject": "Notice-and-document chasing",
+  "body": "Hi Chuck,\n\nMy name is Landon Mellott. I'm just over the line in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nTax controversy work means a lot of chasing notices and documents, on top of regular return season.\n\nHere's what I'd set up on the portal you already use: AI reads each client upload, names and files it, checks it against what that client sent last year, and drafts the \"here's what we still need\" email. Nobody gets an email until your team approves it. It takes about two weeks to set up, so it's running before February.\n\nIf you have 15 minutes before the holidays or the first week of January, I'd like to walk you through it. What day works for you?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "CPA"
+ },
+ {
+  "i": 36,
+  "company": "Thomas C. Jones, CPA",
+  "to": "tomjonescpa@gmail.com",
+  "subject": "Tax season at your front desk",
+  "body": "Hi Tom,\n\nMy name is Landon Mellott. I'm just over the line in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nYour team page says Theresa runs the front desk and also prepares returns, so in season the same person is answering \"did you get my W-2?\" and doing the actual work.\n\nHere's what I'd set up on the portal you already use: AI reads each client upload, names and files it, checks it against what that client sent last year, and drafts the \"here's what we still need\" email. Nobody gets an email until your team approves it. It takes about two weeks to set up, so it's running before February.\n\nIf you have 15 minutes before the holidays or the first week of January, I'd like to walk you through it. What day works for you?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "CPA"
+ },
+ {
+  "i": 37,
+  "company": "Mercer Flanagan CPAs",
+  "to": "admin@mercerflanagan.com",
+  "subject": "Paper and portal clients in the same season",
+  "body": "Hi there,\n\nMy name is Landon Mellott. I'm just over the line in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nI saw your FAQ says clients don't have to use TaxDome, so your team is handling paper and portal clients in the same season.\n\nHere's what I'd set up on the portal you already use: AI reads each client upload, names and files it, checks it against what that client sent last year, and drafts the \"here's what we still need\" email. Nobody gets an email until your team approves it. It takes about two weeks to set up, so it's running before February.\n\nIf you have 15 minutes before the holidays or the first week of January, I'd like to walk you through it. What day works for you?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "CPA"
+ },
+ {
+  "i": 38,
+  "company": "KVP CPAs, LLC (KV&A CPAs)",
+  "to": "info@kvacpa.com",
+  "subject": "Tax season intake at KVP",
+  "body": "Hi Thomas,\n\nMy name is Landon Mellott. I'm just over the line in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nGoing from the bookkeeping department to managing partner is a great story. Taking over from the founders is also a natural time to tighten up how documents come in.\n\nHere's what I'd set up on the portal you already use: AI reads each client upload, names and files it, checks it against what that client sent last year, and drafts the \"here's what we still need\" email. Nobody gets an email until your team approves it. It takes about two weeks to set up, so it's running before February.\n\nIf you have 15 minutes before the holidays or the first week of January, I'd like to walk you through it. What day works for you?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "CPA"
+ },
+ {
+  "i": 39,
+  "company": "Butler, Lavanceau & Sober, LLC",
+  "to": "info@BLScpafirm.com",
+  "subject": "You already scan everything",
+  "body": "Hi Colette,\n\nMy name is Landon Mellott. I'm just over the line in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nYour homepage says you scan every return and document and give each client an encrypted portal. Your documents are already digital, so AI sorting is the next step.\n\nHere's what I'd set up on the portal you already use: AI reads each client upload, names and files it, checks it against what that client sent last year, and drafts the \"here's what we still need\" email. Nobody gets an email until your team approves it. It takes about two weeks to set up, so it's running before February.\n\nIf you have 15 minutes before the holidays or the first week of January, I'd like to walk you through it. What day works for you?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "CPA"
+ },
+ {
+  "i": 40,
+  "company": "Kenneth J. Watter, CPA, P.A. (Watter CPA)",
+  "to": "info@wattercpa.com",
+  "subject": "Document collection for World Bank clients",
+  "body": "Hi Ken,\n\nMy name is Landon Mellott. I'm just over the line in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nYour World Bank employee practice is a niche with heavy, repeat document collection every year. That's the kind of chasing that's easiest to automate.\n\nHere's what I'd set up on the portal you already use: AI reads each client upload, names and files it, checks it against what that client sent last year, and drafts the \"here's what we still need\" email. Nobody gets an email until your team approves it. It takes about two weeks to set up, so it's running before February.\n\nIf you have 15 minutes before the holidays or the first week of January, I'd like to walk you through it. What day works for you?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "CPA"
+ },
+ {
+  "i": 41,
+  "company": "Frederick Tax Advisory (Cromwell CPA)",
+  "to": "scromwell@cromwellcpa.com",
+  "subject": "Tax season intake at Frederick Tax Advisory",
+  "body": "Hi Stephen,\n\nMy name is Landon Mellott. I'm just over the line in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nWith Richie on board as entity specialist and Jim's practice folded in, you're growing into a combined tax, audit and wealth shop. Intake is usually the first thing to strain.\n\nHere's what I'd set up on the portal you already use: AI reads each client upload, names and files it, checks it against what that client sent last year, and drafts the \"here's what we still need\" email. Nobody gets an email until your team approves it. It takes about two weeks to set up, so it's running before February.\n\nIf you have 15 minutes before the holidays or the first week of January, I'd like to walk you through it. What day works for you?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "CPA"
+ },
+ {
+  "i": 42,
+  "company": "Seling & Associates, Inc. (A Better Payroll Service, Inc.)",
+  "to": "chris@selingandassociates.com",
+  "subject": "Taking some stress off your team",
+  "body": "Hi Chris,\n\nMy name is Landon Mellott. I'm just over the line in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nI'll admit the Director of Emotional Support on your team page made me laugh. I'd like to help with some of the stress behind that job title.\n\nHere's what I'd set up on the portal you already use: AI reads each client upload, names and files it, checks it against what that client sent last year, and drafts the \"here's what we still need\" email. Nobody gets an email until your team approves it. It takes about two weeks to set up, so it's running before February.\n\nIf you have 15 minutes before the holidays or the first week of January, I'd like to walk you through it. What day works for you?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "CPA"
+ },
+ {
+  "i": 43,
+  "company": "Thackston & Associates LLC",
+  "to": "office@thackstoncpa.com",
+  "subject": "Two upload tools at Thackston",
+  "body": "Hi Tim,\n\nMy name is Landon Mellott. I'm just over the line in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nI saw you took over the practice your parents started and wanted to improve it. Right now the site sends clients to two upload tools, TaxDome and Verifyle.\n\nHere's what I'd set up on the portal you already use: AI reads each client upload, names and files it, checks it against what that client sent last year, and drafts the \"here's what we still need\" email. Nobody gets an email until your team approves it. It takes about two weeks to set up, so it's running before February.\n\nIf you have 15 minutes before the holidays or the first week of January, I'd like to walk you through it. What day works for you?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "CPA"
+ },
+ {
+  "i": 44,
+  "company": "Saunders Tax & Accounting, Inc.",
+  "to": "mailbox@saunderstax.com",
+  "subject": "Return season at Saunders Tax",
+  "body": "Hi Steven,\n\nMy name is Landon Mellott. I'm just over the line in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nBetween the DeTAXify book, the tax course and a full return load, your team has plenty going on before February.\n\nHere's what I'd set up on the portal you already use: AI reads each client upload, names and files it, checks it against what that client sent last year, and drafts the \"here's what we still need\" email. Nobody gets an email until your team approves it. It takes about two weeks to set up, so it's running before February.\n\nIf you have 15 minutes before the holidays or the first week of January, I'd like to walk you through it. What day works for you?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "CPA"
+ },
+ {
+  "i": 45,
+  "company": "Wealth Builders CPA's and Consultants",
+  "to": "info@wealthbuilderscpa.com",
+  "subject": "Tax documents and advisory clients at Wealth Builders",
+  "body": "Hi Greg,\n\nMy name is Landon Mellott. I'm just over the line in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nWith SmartVault on the tax side and Wealth Builders Financial Group in the same office, one team is handling tax documents and advisory clients.\n\nHere's what I'd set up on the portal you already use: AI reads each client upload, names and files it, checks it against what that client sent last year, and drafts the \"here's what we still need\" email. Nobody gets an email until your team approves it. It takes about two weeks to set up, so it's running before February.\n\nIf you have 15 minutes before the holidays or the first week of January, I'd like to walk you through it. What day works for you?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "CPA"
+ },
+ {
+  "i": 46,
+  "company": "Shore Distributors, Inc.",
+  "to": "rrobinson@shoredist.com",
+  "subject": "Branch orders across Delmarva",
+  "body": "Hi Ryan,\n\nMy name is Landon Mellott. I'm just up the road in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nWith eleven branches across Delmarva, every branch counter is taking contractor orders by email and phone, and somebody keys each one in.\n\nI build a tool that reads those emails and attachments, matches the customer's part numbers to yours, checks pricing, and stages the order or quote for your team to approve. Nothing goes into your system without a person signing off. Here's a 2-minute demo with a sample order: https://claude.ai/artifact/PsiyAifbA1YRzQrr8DWsWG\n\nIf you send me last month's emailed orders, I'll run them through it for free and show you the accuracy and hours saved, in your own numbers. Do you have 15 minutes in early January?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "distributor"
+ },
+ {
+  "i": 47,
+  "company": "E.D. Supply Co.",
+  "to": "customerservice@edsupply.com",
+  "subject": "Orders for the early-morning routes",
+  "body": "Hi there,\n\nMy name is Landon Mellott. I'm just up the road in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\n8,000+ items in stock and six early-morning delivery routes means a lot of contractor orders coming in before dawn.\n\nI build a tool that reads those emails and attachments, matches the customer's part numbers to yours, checks pricing, and stages the order or quote for your team to approve. Nothing goes into your system without a person signing off. Here's a 2-minute demo with a sample order: https://claude.ai/artifact/PsiyAifbA1YRzQrr8DWsWG\n\nIf you send me last month's emailed orders, I'll run them through it for free and show you the accuracy and hours saved, in your own numbers. Do you have 15 minutes in early January?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "distributor"
+ },
+ {
+  "i": 48,
+  "company": "Holt Paper & Chemical Co.",
+  "to": "sales@holtpaper.com",
+  "subject": "Orders from your Place an Order page",
+  "body": "Hi there,\n\nMy name is Landon Mellott. I'm just up the road in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nSixty years as a family business is impressive. Your Place an Order page means orders come in as messages your team has to key in, plus checks like the polystyrene rules for MD and DE.\n\nI build a tool that reads those emails and attachments, matches the customer's part numbers to yours, checks pricing, and stages the order or quote for your team to approve. Nothing goes into your system without a person signing off. Here's a 2-minute demo with a sample order: https://claude.ai/artifact/PsiyAifbA1YRzQrr8DWsWG\n\nIf you send me last month's emailed orders, I'll run them through it for free and show you the accuracy and hours saved, in your own numbers. Do you have 15 minutes in early January?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "distributor"
+ },
+ {
+  "i": 49,
+  "company": "Handy Seafood Inc.",
+  "to": "sales@handyseafood.com",
+  "subject": "Congratulations on the new role",
+  "body": "Hi Doug,\n\nMy name is Landon Mellott. I'm just up the road in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nCongratulations on stepping up to President in July. With retail, club and foodservice customers all sending POs, order entry is a quick place to win back time.\n\nI build a tool that reads those emails and attachments, matches the customer's part numbers to yours, checks pricing, and stages the order or quote for your team to approve. Nothing goes into your system without a person signing off. Here's a 2-minute demo with a sample order: https://claude.ai/artifact/PsiyAifbA1YRzQrr8DWsWG\n\nIf you send me last month's emailed orders, I'll run them through it for free and show you the accuracy and hours saved, in your own numbers. Do you have 15 minutes in early January?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "distributor"
+ },
+ {
+  "i": 50,
+  "company": "Tim Plastics, Inc.",
+  "to": "Info@timplastics.com",
+  "subject": "Stock and custom container orders",
+  "body": "Hi Sandy,\n\nMy name is Landon Mellott. I'm just up the road in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nThree plants and millions of containers in stock means a steady stream of stock and custom orders coming in by email.\n\nI build a tool that reads those emails and attachments, matches the customer's part numbers to yours, checks pricing, and stages the order or quote for your team to approve. Nothing goes into your system without a person signing off. Here's a 2-minute demo with a sample order: https://claude.ai/artifact/PsiyAifbA1YRzQrr8DWsWG\n\nIf you send me last month's emailed orders, I'll run them through it for free and show you the accuracy and hours saved, in your own numbers. Do you have 15 minutes in early January?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "distributor"
+ },
+ {
+  "i": 51,
+  "company": "Arrow Electrical Supply Co., Inc.",
+  "to": "Info@ArrowElectricalSupply.com",
+  "subject": "Counter and email orders at Arrow",
+  "body": "Hi there,\n\nMy name is Landon Mellott. I'm just up the road in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nFamily owned since 1973 with three branches. Electrical counters get a lot of contractor orders by email and phone that somebody has to key in.\n\nI build a tool that reads those emails and attachments, matches the customer's part numbers to yours, checks pricing, and stages the order or quote for your team to approve. Nothing goes into your system without a person signing off. Here's a 2-minute demo with a sample order: https://claude.ai/artifact/PsiyAifbA1YRzQrr8DWsWG\n\nIf you send me last month's emailed orders, I'll run them through it for free and show you the accuracy and hours saved, in your own numbers. Do you have 15 minutes in early January?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "distributor"
+ },
+ {
+  "i": 52,
+  "company": "Shore Paper Box, Inc.",
+  "to": "info@shorepaperbox.com",
+  "subject": "Custom box quote requests",
+  "body": "Hi there,\n\nMy name is Landon Mellott. I'm just up the road in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nEvery job you do is a custom spec, from crab boxes to hot-stamped set-up boxes, so each quote request means reading through the details by hand.\n\nI build a tool that reads those emails and attachments, matches the customer's part numbers to yours, checks pricing, and stages the order or quote for your team to approve. Nothing goes into your system without a person signing off. Here's a 2-minute demo with a sample order: https://claude.ai/artifact/PsiyAifbA1YRzQrr8DWsWG\n\nIf you send me last month's emailed orders, I'll run them through it for free and show you the accuracy and hours saved, in your own numbers. Do you have 15 minutes in early January?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "distributor"
+ },
+ {
+  "i": 53,
+  "company": "Askey, Askey & Associates, CPA, LLC",
+  "to": "admin@aaacpa.com",
+  "subject": "Tax season intake across your two offices",
+  "body": "Hi Bob,\n\nMy name is Landon Mellott. I'm just over the line in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nYou already use a client portal and SafeSend Organizers across Leonardtown and La Plata. The gap is usually what happens after the uploads come in.\n\nHere's what I'd set up on the portal you already use: AI reads each client upload, names and files it, checks it against what that client sent last year, and drafts the \"here's what we still need\" email. Nobody gets an email until your team approves it. It takes about two weeks to set up, so it's running before February.\n\nIf you have 15 minutes before the holidays or the first week of January, I'd like to walk you through it. What day works for you?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "CPA"
+ },
+ {
+  "i": 54,
+  "company": "John D. Salan CPA, P.C.",
+  "to": "jsalan@salancpa.com",
+  "subject": "After clients upload",
+  "body": "Hi John,\n\nMy name is Landon Mellott. I'm just over the line in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nYour clients already send files through SecureSend and your portal. The gap is sorting those uploads and chasing what's missing.\n\nHere's what I'd set up on the portal you already use: AI reads each client upload, names and files it, checks it against what that client sent last year, and drafts the \"here's what we still need\" email. Nobody gets an email until your team approves it. It takes about two weeks to set up, so it's running before February.\n\nIf you have 15 minutes before the holidays or the first week of January, I'd like to walk you through it. What day works for you?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "CPA"
+ },
+ {
+  "i": 55,
+  "company": "Jennifer A. Lynch, PC",
+  "to": "jennifer@jenniferlynchcpa.com",
+  "subject": "Tax season at a lean shop",
+  "body": "Hi Jennifer,\n\nMy name is Landon Mellott. I'm just over the line in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nWith tax, bookkeeping and multistate payroll all on a small team, February doesn't leave much room for chasing documents.\n\nHere's what I'd set up on the portal you already use: AI reads each client upload, names and files it, checks it against what that client sent last year, and drafts the \"here's what we still need\" email. Nobody gets an email until your team approves it. It takes about two weeks to set up, so it's running before February.\n\nIf you have 15 minutes before the holidays or the first week of January, I'd like to walk you through it. What day works for you?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "CPA"
+ },
+ {
+  "i": 56,
+  "company": "Bevard Accounting Services, PC",
+  "to": "info@bevardaccounting.com",
+  "subject": "The Send A File page",
+  "body": "Hi Paul,\n\nMy name is Landon Mellott. I'm just over the line in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nYour clients already send documents digitally through Send A File and the portal, so the raw material for automation is already there.\n\nHere's what I'd set up on the portal you already use: AI reads each client upload, names and files it, checks it against what that client sent last year, and drafts the \"here's what we still need\" email. Nobody gets an email until your team approves it. It takes about two weeks to set up, so it's running before February.\n\nIf you have 15 minutes before the holidays or the first week of January, I'd like to walk you through it. What day works for you?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "CPA"
+ },
+ {
+  "i": 57,
+  "company": "Susan L. Allen CPA PA",
+  "to": "admin@susanallencpa.com",
+  "subject": "The Upload Documents link",
+  "body": "Hi Susan,\n\nMy name is Landon Mellott. I'm just over the line in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nThousands of individual returns a year from a small Calvert County office is a lot of documents. Your Upload Documents link is exactly where this plugs in.\n\nHere's what I'd set up on the portal you already use: AI reads each client upload, names and files it, checks it against what that client sent last year, and drafts the \"here's what we still need\" email. Nobody gets an email until your team approves it. It takes about two weeks to set up, so it's running before February.\n\nIf you have 15 minutes before the holidays or the first week of January, I'd like to walk you through it. What day works for you?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "CPA"
+ },
+ {
+  "i": 58,
+  "company": "Accounting Strategies Group, LLC",
+  "to": "janet@asg-cpas.com",
+  "subject": "Organizers and chasing at ASG",
+  "body": "Hi Chuck,\n\nMy name is Landon Mellott. I'm just over the line in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nYour Request an Organizer form and year-end client letter mean you run an organizer-and-chase routine every season, which is the part AI handles best now.\n\nHere's what I'd set up on the portal you already use: AI reads each client upload, names and files it, checks it against what that client sent last year, and drafts the \"here's what we still need\" email. Nobody gets an email until your team approves it. It takes about two weeks to set up, so it's running before February.\n\nIf you have 15 minutes before the holidays or the first week of January, I'd like to walk you through it. What day works for you?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "CPA"
+ },
+ {
+  "i": 59,
+  "company": "Kullman CPA, LLC",
+  "to": "info@kullmancpa.com",
+  "subject": "Uploads across three offices",
+  "body": "Hi there,\n\nMy name is Landon Mellott. I'm just over the line in York, PA, and I build AI automations for local businesses in Maryland and south-central PA.\n\nWith Easton, Annapolis and Arlington all taking uploads through one Secure Document Upload button, every file has to get routed to the right office and preparer.\n\nHere's what I'd set up on the portal you already use: AI reads each client upload, names and files it, checks it against what that client sent last year, and drafts the \"here's what we still need\" email. Nobody gets an email until your team approves it. It takes about two weeks to set up, so it's running before February.\n\nIf you have 15 minutes before the holidays or the first week of January, I'd like to walk you through it. What day works for you?\n\nLandon Mellott\nMellott Marketing \u00b7 York, PA \u00b7 717-884-5347",
+  "segment": "CPA"
+ }
+]
