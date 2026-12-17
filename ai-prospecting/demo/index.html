@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inbox-to-Order demo</title>
+<meta name="claude:search" content="Interactive demo of an AI order-entry assistant: a customer purchase order email is read by AI and turned into a checked order ready to approve and import. Includes a calculator for the yearly cost of typing orders by hand. Engineering datasheet look in cobalt and white.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b1020,#e8ecff);--mut:light-dark(#4a5170,#a3abd0);--zone:light-dark(#eef2ff,#131a33);--line:light-dark(#cfd8ff,#26305a);--co:#1240e0;--ok:light-dark(#0b7a43,#4ade80);--warn:light-dark(#a35a00,#fbbf24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.05;margin:0}
+.strip{background:var(--co);color:#fff;padding:28px 20px 30px}
+.w{max-width:1240px;margin:0 auto}
+.strip h1{font-size:clamp(32px,5vw,50px);max-width:18ch}
+.strip p{margin:12px 0 0;max-width:62ch;color:#dbe3ff}
+.by{font-size:14px;color:#b9c7ff;margin-bottom:14px}
+main{padding:24px 20px}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--zone);border:1px solid var(--line);border-radius:10px;padding:18px}
+.panel h2{font-size:20px;margin-bottom:12px}
+.mail .hd{font-size:14px;color:var(--mut);border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:10px}
+.mail .hd b{color:var(--ink);font-weight:600}
+.mail pre{white-space:pre-wrap;font:14px/1.5 ui-monospace,Menlo,monospace;margin:0;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px}
+.att{display:inline-block;margin-top:10px;font-size:14px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:0;background:var(--co);color:#fff;cursor:pointer}
+button.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid #7aa0ff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.steps{display:grid;gap:6px;margin:12px 0;font-size:14px}
+.steps div{display:flex;gap:8px;align-items:center;color:var(--mut)}
+.steps div.on{color:var(--ink)}.steps div.on::before{content:"✓";color:var(--ok);font-weight:700}
+.steps div:not(.on)::before{content:"○"}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--bg)}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:600;color:var(--mut)}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.flag{color:var(--warn);font-weight:600}.good{color:var(--ok);font-weight:600}
+.note{font-size:14px;color:var(--mut);margin-top:10px}
+.done{margin-top:12px;padding:12px;border-radius:8px;background:var(--bg);border:1px solid var(--ok);display:none}
+.roi{margin-top:24px}
+.roi .f{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:12px 0}
+label{font-size:14px;color:var(--mut);display:grid;gap:4px}
+input{font:16px Inter,sans-serif;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.big div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:14px}
+.big b{display:block;font:700 34px "Space Grotesk",sans-serif;color:var(--co)}
+:root[data-theme=dark] .big b{color:#8fa9ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .big b{color:#8fa9ff}}
+footer{padding:24px 20px 40px;color:var(--mut);font-size:14px}
+</style></head><body>
+<div class="strip"><div class="w">
+<div class="by">Mellott Marketing · AI automation · York, PA</div>
+<h1>Emailed purchase orders, entered in seconds instead of minutes</h1>
+<p>A customer emails a PO. AI reads it, matches their part numbers to yours, checks the prices and stages the order. Your rep reviews it and clicks approve. Nothing goes into your system without a person signing off.</p>
+</div></div>
+<main><div class="w">
+<div class="grid">
+<section class="panel mail"><h2>1 · The email that comes in</h2>
+<div class="hd"><b>From:</b> purchasing@sample-customer.example<br><b>To:</b> orders@yourcompany.example<br><b>Subject:</b> PO 48211 – please confirm ship date</div>
+<pre>Hi team,
+
+Please enter the attached PO 48211.
+Need the 3/4" ball valves by the 9th if you can.
+Same pricing as last time.
+
+Bill to acct 10442, ship to our
+Red Lion warehouse, dock 2.
+
+Thanks,
+Dana – Purchasing</pre>
+<span class="att">📎 PO-48211.pdf · 5 line items</span>
+<div class="row" style="margin-top:14px"><button id="run">Run the AI on this order</button><button id="reset" class="alt">Reset</button></div>
+<div class="steps" id="steps"></div>
+</section>
+<section class="panel"><h2>2 · What your rep sees</h2>
+<div class="scroll"><table><thead><tr><th>#</th><th>Their part #</th><th>Your SKU</th><th>Description</th><th>Qty</th><th>Price</th><th>Check</th></tr></thead><tbody id="rows"><tr><td colspan="7" style="color:var(--mut);white-space:normal">Press "Run the AI" to read the PO.</td></tr></tbody></table></div>
+<div class="note" id="sum"></div>
+<div class="row" style="margin-top:12px"><button id="ok" disabled>Approve and send to order system</button></div>
+<div class="done" id="done"></div>
+</section>
+</div>
+<p class="note">Sample order with made-up companies and parts, for illustration.</p>
+
+<section class="panel roi"><h2>What hand-typing orders costs you now</h2>
+<div class="f">
+<label>Emailed orders per day<input id="o" type="number" min="1" value="40"></label>
+<label>Minutes to key one order<input id="m" type="number" min="1" value="10"></label>
+<label>Rep cost per hour, with overhead ($)<input id="r" type="number" min="1" value="28"></label>
+<label>Working days per year<input id="d" type="number" min="1" value="250"></label>
+</div>
+<div class="big"><div>Hours spent typing a year<b id="h">0</b></div><div>Cost a year<b id="c">$0</b></div><div>Time back with AI review (~1 min an order)<b id="s">0 hrs</b></div></div>
+<p class="note">Your own numbers matter more than ours. Change the fields to match your shop.</p>
+</section>
+</div></main>
+<footer><div class="w">Built by Landon Mellott · Mellott Marketing · York, PA · 717-884-5347 · mellottmarketing.com</div></footer>
+<script>
+{
+const L=[["SC-BV075","VLV-BAL-075-BR","3/4\" brass ball valve, full port",120,"14.85","ok"],
+["SC-ELB-1","FIT-ELB90-100-CU","1\" copper 90° elbow",300,"2.10","ok"],
+["SC-TAPE","TAPE-PTFE-050","1/2\" PTFE thread tape",48,"0.95","ok"],
+["SC-BV100","VLV-BAL-100-BR","1\" brass ball valve, full port",60,"21.40","price"],
+["SC-UN075","FIT-UNI-075-BR","3/4\" brass union",80,"6.35","ok"]];
+const S=["Opened the email and the PDF","Read 5 line items, ship-to and account 10442","Matched their part numbers to your SKUs","Checked prices against the customer's price list","Drafted the order and a confirmation reply"];
+const $=i=>document.getElementById(i);let t=[];
+function reset(){t.forEach(clearTimeout);t=[];$("steps").innerHTML=S.map(s=>`<div>${s}</div>`).join("");$("rows").innerHTML='<tr><td colspan="7" style="color:var(--mut);white-space:normal">Press "Run the AI" to read the PO.</td></tr>';$("sum").textContent="";$("ok").disabled=true;$("run").disabled=false;$("done").style.display="none"}
+function run(){$("run").disabled=true;$("rows").innerHTML="";const st=$("steps").children;
+S.forEach((_,i)=>t.push(setTimeout(()=>st[i].classList.add("on"),450*(i+1))));
+L.forEach((l,i)=>t.push(setTimeout(()=>{$("rows").insertAdjacentHTML("beforeend",`<tr><td>${i+1}</td><td>${l[0]}</td><td>${l[1]}</td><td>${l[2]}</td><td class="n">${l[3]}</td><td class="n">$${l[4]}</td><td>${l[5]=="ok"?'<span class="good">OK</span>':'<span class="flag">$1.15 over list</span>'}</td></tr>`)},900+i*350)));
+t.push(setTimeout(()=>{$("sum").textContent="Read in 4 seconds. 4 of 5 lines clean. 1 flagged for a person to look at. Ship-to: Red Lion warehouse, dock 2. Requested by the 9th.";$("ok").disabled=false},900+L.length*350+300))}
+$("run").addEventListener("click",run);$("reset").addEventListener("click",reset);
+$("ok").addEventListener("click",()=>{$("ok").disabled=true;const d=$("done");d.style.display="block";d.textContent="Approved. Order created for account 10442 and exported to your order system. Confirmation email drafted to Dana with the ship date, ready to send."});
+function roi(){const o=+$("o").value||0,m=+$("m").value||0,r=+$("r").value||0,d=+$("d").value||0;const h=o*m*d/60,saved=o*Math.max(m-1,0)*d/60;$("h").textContent=Math.round(h).toLocaleString();$("c").textContent="$"+Math.round(h*r).toLocaleString();$("s").textContent=Math.round(saved).toLocaleString()+" hrs"}
+["o","m","r","d"].forEach(i=>$(i).addEventListener("input",roi));reset();roi();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>
