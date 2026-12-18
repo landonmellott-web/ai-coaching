@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Front Desk: live example</title>
+<style>
+  :root{--ink:#1c2230;--mute:#5d6676;--line:#e3e6ec;--bg:#f6f7f9;--card:#fff;--accent:#1f6feb;--ok:#1a7f4b;--warn:#b35c00}
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+  header h1{font-size:28px;margin:0 0 6px}
+  header p{margin:0;color:var(--mute);max-width:720px}
+  .note{font-size:13px;color:var(--mute);margin-top:8px}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 16px}
+  .tabs button{border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:999px;cursor:pointer;font:inherit;font-size:14px;color:var(--ink)}
+  .tabs button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .grid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
+  @media(max-width:860px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .card h2{font-size:15px;margin:0 0 12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+  .callbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:14px;color:var(--mute)}
+  .run{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer}
+  .run:disabled{opacity:.5;cursor:default}
+  .log{min-height:340px;max-height:460px;overflow:auto;display:flex;flex-direction:column;gap:8px}
+  .msg{max-width:85%;padding:9px 12px;border-radius:12px;font-size:15px;opacity:0;transform:translateY(4px);transition:.25s}
+  .msg.show{opacity:1;transform:none}
+  .ai{background:#eef3fd;align-self:flex-start;border-bottom-left-radius:4px}
+  .caller{background:#f1f1f3;align-self:flex-end;border-bottom-right-radius:4px}
+  .who{display:block;font-size:11px;color:var(--mute);margin-bottom:2px;text-transform:uppercase;letter-spacing:.05em}
+  .sys{align-self:center;font-size:12px;color:var(--mute)}
+  .out{display:flex;flex-direction:column;gap:14px}
+  .sms{background:#0b0d12;color:#e9edf5;border-radius:14px;padding:14px;font-size:14px;white-space:pre-line;opacity:.25;transition:.4s}
+  .sms.on,.booked.on{opacity:1}
+  .booked{border:1px dashed var(--line);border-radius:10px;padding:12px;font-size:14px;opacity:.25;transition:.4s}
+  .tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:#e8f5ee;color:var(--ok);font-weight:600}
+  .tag.warn{background:#fff3e6;color:var(--warn)}
+  .calc{margin-top:18px}
+  .calc .row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media(max-width:700px){.calc .row{grid-template-columns:1fr 1fr}}
+  label{font-size:13px;color:var(--mute);display:block}
+  input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;margin-top:4px}
+  .big{font-size:32px;font-weight:700;margin:14px 0 2px}
+  .sub{color:var(--mute);font-size:14px}
+  footer{margin-top:28px;font-size:13px;color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>The call you'd normally miss, handled</h1>
+    <p>It's after hours or your team is slammed. Instead of voicemail, an AI front desk answers in your company's name, works out what the caller needs, books the job, and texts you a summary. Anything urgent goes straight to your phone.</p>
+    <div class="note">Sample businesses and callers. This shows how it works, not a real customer.</div>
+  </header>
+
+  <div class="tabs" role="group" aria-label="Pick an industry">
+    <button data-k="hvac" aria-pressed="true">HVAC / plumbing</button>
+    <button data-k="law">Law firm intake</button>
+    <button data-k="pm">Property management</button>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <h2>The call</h2>
+      <div class="callbar"><span id="when"></span><button class="run" id="run">▶ Play the call</button></div>
+      <div id="aud" style="margin-bottom:12px"><div class="sub" style="margin-bottom:4px">🔊 Hear this call (70 sec sample recording)</div><audio controls preload="none" src="sample-call-hvac.mp3" style="width:100%"></audio></div>
+      <div class="log" id="log" aria-live="polite"></div>
+    </section>
+    <section class="out">
+      <div class="card">
+        <h2>Text to the owner, seconds after hanging up</h2>
+        <div class="sms" id="sms"></div>
+      </div>
+      <div class="card">
+        <h2>What got booked</h2>
+        <div class="booked" id="booked"></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="card calc">
+    <h2>What missed calls cost you</h2>
+    <div class="row">
+      <label>Calls missed per week<input id="m" type="number" value="8" min="0"></label>
+      <label>Share that would have booked (%)<input id="c" type="number" value="40" min="0" max="100"></label>
+      <label>Average job / client value ($)<input id="v" type="number" value="350" min="0"></label>
+      <label>Share who call a competitor instead (%)<input id="l" type="number" value="70" min="0" max="100"></label>
+    </div>
+    <div class="big" id="lost">$0</div>
+    <div class="sub" id="lostsub"></div>
+  </section>
+
+  <footer>Built by Mellott Marketing · York, PA · 717-430-1030. Every call opens with an AI and recording disclosure, as Pennsylvania and Maryland require. Anything urgent or unclear goes to a person.</footer>
+</div>
+
+<script>
+const S={
+ hvac:{when:"Tuesday 9:47 PM · after hours",calc:[8,40,350,70],
+  t:[["ai","Thanks for calling Example Heating & Air. I'm the after-hours assistant, and this call may be recorded. How can I help?"],
+     ["caller","Hi, our furnace stopped and it's blowing cold air. It's 58 in the house and I have a baby."],
+     ["ai","I'm sorry, that's stressful. Is the thermostat set to heat, and do you smell gas at all?"],
+     ["caller","It's on heat, no gas smell."],
+     ["ai","Okay. With an infant and the house at 58, I'm flagging this as urgent. I can get the on-call tech's first slot tomorrow at 7:30 AM, and I'm texting him now in case he can come tonight. What's the address?"],
+     ["caller","412 Maple Ave, Red Lion."],
+     ["ai","Got it. You're booked for 7:30 AM at 412 Maple Ave, Red Lion. The tech will text you directly. If it gets colder or you smell gas, leave the house and call 911. Anything else?"],
+     ["caller","No, thank you so much."]],
+  sms:"🔴 URGENT · after-hours call 9:47 PM\nJenna R. · (717) 555-0142\nFurnace blowing cold, house 58°F, infant at home. No gas smell.\n412 Maple Ave, Red Lion\nBooked 7:30 AM tomorrow · asked if on-call can come tonight\nReply CALL to ring her back now.",
+  book:'<span class="tag warn">Urgent</span> No-heat call · <b>Wed 7:30 AM</b><br>412 Maple Ave, Red Lion · first slot, on-call tech notified<br><span class="sub">Added to the dispatch calendar. Confirmation text sent to the customer.</span>'},
+ law:{when:"Saturday 11:12 AM · office closed",calc:[6,25,4000,60],
+  t:[["ai","Thank you for calling Example Law Group. I'm the firm's intake assistant, and this call may be recorded. What happened?"],
+     ["caller","I was rear-ended on Route 30 Thursday. My neck is killing me and the other driver's insurance keeps calling me."],
+     ["ai","I'm sorry you're dealing with that. Have you seen a doctor yet, and was a police report made?"],
+     ["caller","Urgent care yesterday, and yes, the police came."],
+     ["ai","Thank you. An attorney will go over next steps with you, including how to handle the insurance calls. I have Monday at 9:00 or 1:30 for a free consultation. Which works?"],
+     ["caller","9:00."],
+     ["ai","You're set for Monday at 9:00. I'm texting you a link to upload the police report number and photos. An attorney will review it before you come in."]],
+  sms:"New PI intake · Sat 11:12 AM\nMark T. · (443) 555-0187\nRear-ended on Rt 30 Thursday. Neck pain, urgent care Fri, police report made.\nOther driver's insurer is calling him. Wants guidance before he talks to them.\nConsult booked Mon 9:00 AM · upload link sent.",
+  book:'<span class="tag">New matter</span> Free consultation · <b>Mon 9:00 AM</b><br>Auto accident, possible soft-tissue injury · conflict check queued<br><span class="sub">Intake form pre-filled. Documents requested by text.</span>'},
+ pm:{when:"Sunday 2:05 AM · after hours",calc:[15,30,250,50],
+  t:[["ai","Example Property Management maintenance line. I'm the after-hours assistant, and this call may be recorded. What's going on?"],
+     ["caller","Water is coming through my kitchen ceiling from the unit upstairs."],
+     ["ai","Okay, that's an emergency. Can you find the shutoff under your sink or near the water heater? And which building and unit are you in?"],
+     ["caller","Oak Ridge building B, unit 204. I can't find a shutoff."],
+     ["ai","I'm calling the on-call plumber now and alerting your property manager. Move valuables away from the water and put a pot under the drip. The plumber will call you within 30 minutes."]],
+  sms:"🔴 EMERGENCY · 2:05 AM\nOak Ridge Bldg B #204 · tenant Ana P. · (410) 555-0119\nActive leak through kitchen ceiling from unit above (likely #304).\nOn-call plumber dispatched 2:07 AM · tenant told: callback within 30 min.\nWork order #4471 created.",
+  book:'<span class="tag warn">Emergency</span> Work order #4471 · plumber dispatched <b>2:07 AM</b><br>Unit 304 flagged for inspection<br><span class="sub">Non-urgent requests (like a dripping faucet) get a weekday slot automatically.</span>'}
+};
+let k="hvac",timer=[];
+const $=id=>document.getElementById(id);
+function reset(){$("aud").style.display=k=="hvac"?"block":"none";timer.forEach(clearTimeout);timer=[];const s=S[k];$("when").textContent=s.when;$("log").innerHTML='<div class="sys">Press play to hear how the call goes</div>';
+ $("sms").textContent=s.sms;$("sms").classList.remove("on");$("booked").innerHTML=s.book;$("booked").classList.remove("on");$("run").disabled=false;
+ ["m","c","v","l"].forEach((id,i)=>$(id).value=s.calc[i]);calc();}
+function play(){const s=S[k];$("run").disabled=true;$("log").innerHTML='<div class="sys">📞 Call answered on the first ring</div>';
+ s.t.forEach(([w,txt],i)=>timer.push(setTimeout(()=>{const d=document.createElement("div");d.className="msg "+w;
+  d.innerHTML='<span class="who">'+(w=="ai"?"AI front desk":"Caller")+'</span>'+txt;$("log").appendChild(d);requestAnimationFrame(()=>d.classList.add("show"));$("log").scrollTop=1e6;},900+i*1700)));
+ const end=900+s.t.length*1700;
+ timer.push(setTimeout(()=>{$("log").insertAdjacentHTML("beforeend",'<div class="sys">Call ended · summary sent</div>');$("sms").classList.add("on");},end));
+ timer.push(setTimeout(()=>{$("booked").classList.add("on");$("run").disabled=false;$("run").textContent="↻ Play again";},end+700));}
+function calc(){const m=+$("m").value,c=+$("c").value/100,v=+$("v").value,l=+$("l").value/100;const yr=m*52*c*l*v;
+ $("lost").textContent="$"+Math.round(yr).toLocaleString()+" a year";
+ $("lostsub").textContent="≈ $"+Math.round(yr/12).toLocaleString()+" a month in work that goes to whoever answered first. For reference, 69% of missed calls get no callback within 48 hours (Quo, 16.7M calls).";}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-pressed",x===b));k=b.dataset.k;$("run").textContent="▶ Play the call";reset();});
+$("run").onclick=play;["m","c","v","l"].forEach(id=>$(id).oninput=calc);reset();
+</script>
+</body>
+</html>
