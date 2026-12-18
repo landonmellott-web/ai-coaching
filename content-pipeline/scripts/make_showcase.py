@@ -27,6 +27,21 @@ for c in caps:
     m["_name"], m["_dir"], m["_slug"] = name, c, os.path.basename(c.rstrip("/"))
     if m["rooms"]:
         tours.append(m)
+import subprocess, statistics
+def detail(m, r):
+    f = os.path.join(m["_dir"], r["clips"].get("push") or r["clips"]["pan"])
+    raw = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-ss", "0.3", "-i", f, "-frames:v", "1",
+                          "-vf", "scale=48:86,format=gray", "-f", "rawvideo", "-"], capture_output=True).stdout
+    if len(raw) < 100: return 0.0
+    px = list(raw); w = 48
+    edges = [abs(px[i] - px[i + 1]) for i in range(len(px) - 1) if (i + 1) % w] + [abs(px[i] - px[i + w]) for i in range(len(px) - w)]
+    return statistics.pstdev(px) * 0.5 + statistics.mean(edges) * 4
+KEY = ("kitchen", "living", "great", "front", "exterior", "primary", "master", "owner")
+for m in tours:  # drop the dullest quarter of rooms (blank-wall views), never the key rooms
+    if len(m["rooms"]) > 3:
+        sc = {r["id"]: detail(m, r) for r in m["rooms"]}
+        cut = sorted(sc.values())[len(sc) // 4]
+        m["rooms"] = [r for r in m["rooms"] if sc[r["id"]] > cut * 0.999 or any(k in (r["id"] + r["name"]).lower() for k in KEY)]
 if feature:
     tours.sort(key=lambda m: 0 if feature in m["_slug"] else 1)
 
@@ -59,7 +74,7 @@ def add(slug, hook, segs, cta, cta2, caption, pad_from=None):
         if k in r["clips"] and P(m, r["clips"][k]) not in used:
             segs.append(seg(m, r, k, 1.6, label=r["name"] if pad_from else m["_name"])); used.add(P(m, r["clips"][k]))
     # close on the lead tour's best room, slow push-in, under the CTA
-    segs.append(seg(lead, best(lead), "push", 2.4, start=0.0))
+    segs.append(seg(lead, room(lead, "living", "great") or best(lead), "push", 2.4, start=0.0))
     reels.append(dict(slug=slug, hook=hook, segments=segs, cta=cta, cta2=cta2, caption=caption))
 
 lead = tours[0]
