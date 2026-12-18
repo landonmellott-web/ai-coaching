@@ -16,7 +16,7 @@ date,company,city,segment,email,status,thread_id,next_step
 2026-12-17,Hyspeco,Wichita KS,distributor,quotes@hyspeco.com,"sent touch 1 (2026-12-18, no demo link)",1a283fd481cebdfc,no follow-ups unless Landon asks
 2026-12-17,"Colliflower, Inc.",MD,distributor,requestaquote@colliflower.com,"sent touch 1 (2026-12-18, no demo link)",,no follow-ups unless Landon asks
 2026-12-17,"Prima Foods, Inc.",MD,distributor,info@primafoodsinc.com,"sent touch 1 (2026-12-18, no demo link)",,no follow-ups unless Landon asks
-2026-12-17,"J.J. McDonnell & Co., Inc.",MD,distributor,sales@jjmcdonnell.com,"sent touch 1 (2026-12-18, no demo link)",,no follow-ups unless Landon asks
+2026-12-17,"J.J. McDonnell & Co., Inc.",MD,distributor,sales@jjmcdonnell.com,BOUNCED (dead mailbox) -> call owner George McManus III 410-799-4000,,no follow-ups unless Landon asks
 2026-12-17,"Mann-Pak, Inc.",MD,distributor,smanning@mannpak.com,"sent touch 1 (2026-12-18, no demo link)",,no follow-ups unless Landon asks
 2026-12-17,Columbia Container,MD,distributor,csaumell@columbiacontainer.net,"sent touch 1 (2026-12-18, no demo link)",,no follow-ups unless Landon asks
 2026-12-17,Zeskind's Hardware & Millwork,MD,distributor,info@zeskinds.com,"sent touch 1 (2026-12-18, no demo link)",,no follow-ups unless Landon asks
@@ -45,7 +45,7 @@ date,company,city,segment,email,status,thread_id,next_step
 2026-12-17,SNA Accounting Services (Easibook Tax Service),MD,CPA,slemons@snaaccounting.com,"sent touch 1 (2026-12-18, no demo link)",,no follow-ups unless Landon asks
 2026-12-17,"Staines, Wiley & Schutz, LLC",MD,CPA,chris@swscpa.com,"sent touch 1 (2026-12-18, no demo link)",,no follow-ups unless Landon asks
 2026-12-17,"Anderson, Davis & Associates, CPA",MD,CPA,mikedavis@andersondaviscpa.com,"sent touch 1 (2026-12-18, no demo link)",,no follow-ups unless Landon asks
-2026-12-17,Hamm & Glasbrenner CPAs,MD,CPA,steven@reginahamm.com,"sent touch 1 (2026-12-18, no demo link)",,no follow-ups unless Landon asks
+2026-12-17,Hamm & Glasbrenner CPAs,MD,CPA,steven@reginahamm.com,RISK: domain has no mail server (no MX); likely undelivered -> call,,no follow-ups unless Landon asks
 2026-12-17,"Turnbull, Hoover & Kahl, P.A.",MD,CPA,dturnbull@thkcpas.com,"sent touch 1 (2026-12-18, no demo link)",,no follow-ups unless Landon asks
 2026-12-17,"Friedman & Associates, P.A.",MD,CPA,marc@friedmancpa.com,"sent touch 1 (2026-12-18, no demo link)",,no follow-ups unless Landon asks
 2026-12-17,LGE Advisory Services,MD,CPA,info@lgeadvisory.com,"sent touch 1 (2026-12-18, no demo link)",,no follow-ups unless Landon asks
@@ -59,14 +59,14 @@ date,company,city,segment,email,status,thread_id,next_step
 2026-12-17,"Seling & Associates, Inc. (A Better Payroll Service, Inc.)",MD,CPA,chris@selingandassociates.com,"sent touch 1 (2026-12-18, no demo link)",,no follow-ups unless Landon asks
 2026-12-17,Thackston & Associates LLC,MD,CPA,office@thackstoncpa.com,"sent touch 1 (2026-12-18, no demo link)",,no follow-ups unless Landon asks
 2026-12-17,"Saunders Tax & Accounting, Inc.",MD,CPA,mailbox@saunderstax.com,"sent touch 1 (2026-12-18, no demo link)",,no follow-ups unless Landon asks
-2026-12-17,Wealth Builders CPA's and Consultants,MD,CPA,info@wealthbuilderscpa.com,"sent touch 1 (2026-12-18, no demo link)",,no follow-ups unless Landon asks
+2026-12-17,Wealth Builders CPA's and Consultants,MD,CPA,info@wealthbuilderscpa.com,BOUNCED -> resent to greg@wealthbuilderscpa.com 2026-12-18,,no follow-ups unless Landon asks
 2026-12-17,"Shore Distributors, Inc.",MD,distributor,rrobinson@shoredist.com,"sent touch 1 (2026-12-18, no demo link)",,no follow-ups unless Landon asks
 2026-12-17,E.D. Supply Co.,MD,distributor,customerservice@edsupply.com,"sent touch 1 (2026-12-18, no demo link)",,no follow-ups unless Landon asks
 2026-12-17,Holt Paper & Chemical Co.,MD,distributor,sales@holtpaper.com,"sent touch 1 (2026-12-18, no demo link)",,no follow-ups unless Landon asks
 2026-12-17,Handy Seafood Inc.,MD,distributor,sales@handyseafood.com,"sent touch 1 (2026-12-18, no demo link)",,no follow-ups unless Landon asks
 2026-12-17,"Tim Plastics, Inc.",MD,distributor,Info@timplastics.com,"sent touch 1 (2026-12-18, no demo link)",,no follow-ups unless Landon asks
 2026-12-17,"Arrow Electrical Supply Co., Inc.",MD,distributor,Info@ArrowElectricalSupply.com,"sent touch 1 (2026-12-18, no demo link)",,no follow-ups unless Landon asks
-2026-12-17,"Shore Paper Box, Inc.",MD,distributor,info@shorepaperbox.com,"sent touch 1 (2026-12-18, no demo link)",,no follow-ups unless Landon asks
+2026-12-17,"Shore Paper Box, Inc.",MD,distributor,info@shorepaperbox.com,BOUNCED -> resent to quotes@shorepaperbox.com 2026-12-18,,no follow-ups unless Landon asks
 2026-12-17,"Askey, Askey & Associates, CPA, LLC",MD,CPA,admin@aaacpa.com,"sent touch 1 (2026-12-18, no demo link)",,no follow-ups unless Landon asks
 2026-12-17,"John D. Salan CPA, P.C.",MD,CPA,jsalan@salancpa.com,"sent touch 1 (2026-12-18, no demo link)",,no follow-ups unless Landon asks
 2026-12-17,"Jennifer A. Lynch, PC",MD,CPA,jennifer@jenniferlynchcpa.com,"sent touch 1 (2026-12-18, no demo link)",,no follow-ups unless Landon asks
@@ -80,7 +80,7 @@ date,company,city,segment,email,status,thread_id,next_step
 2026-12-17,Strouse,MD,distributor,info@strouse.com,"sent touch 1 (2026-12-18, no demo link)",,no follow-ups unless Landon asks
 2026-12-17,Jamison Door,MD,distributor,info@jamisondoor.com,"sent touch 1 (2026-12-18, no demo link)",,no follow-ups unless Landon asks
 2026-12-17,Hub Labels,MD,distributor,info@hublabels.com,"sent touch 1 (2026-12-18, no demo link)",,no follow-ups unless Landon asks
-2026-12-17,FJB Engineering,MD,distributor,sales@fjbengineering.com,"sent touch 1 (2026-12-18, no demo link)",,no follow-ups unless Landon asks
+2026-12-17,FJB Engineering,MD,distributor,sales@fjbengineering.com,BOUNCED (dead mailbox) -> call 301-424-2509,,no follow-ups unless Landon asks
 2026-12-17,Summit Anchor,MD,distributor,sales@summitanchor.com,"sent touch 1 (2026-12-18, no demo link)",,no follow-ups unless Landon asks
 2026-12-17,De Perini Metal Fabricators,MD,distributor,contact@deperini.com,"sent touch 1 (2026-12-18, no demo link)",,no follow-ups unless Landon asks
 2026-12-17,Federal Stone,MD,distributor,Sales@federalstone.com,"sent touch 1 (2026-12-18, no demo link)",,no follow-ups unless Landon asks
@@ -93,4 +93,4 @@ date,company,city,segment,email,status,thread_id,next_step
 2026-12-17,McCutcheon's Apple Products,MD,distributor,info@mccutcheons.com,"sent touch 1 (2026-12-18, no demo link)",,no follow-ups unless Landon asks
 2026-12-17,Frederick Supply,MD,distributor,info@fredericksupply.com,"sent touch 1 (2026-12-18, no demo link)",,no follow-ups unless Landon asks
 2026-12-17,Kojak Graphic Communications,MD,distributor,info@kojakgraphics.com,"sent touch 1 (2026-12-18, no demo link)",,no follow-ups unless Landon asks
-2026-12-17,First Response Custom Sewing,MD,distributor,info@frcsewing.com,"sent touch 1 (2026-12-18, no demo link)",,no follow-ups unless Landon asks
+2026-12-17,First Response Custom Sewing,MD,distributor,info@frcsewing.com,BOUNCED (dead mailbox) -> call 301-694-8656,,no follow-ups unless Landon asks
