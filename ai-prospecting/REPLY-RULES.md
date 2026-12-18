@@ -28,3 +28,4 @@ All 5 bounces were addresses still printed on the company's own site, so "publis
 - Also prior contact: Ken Adams Mechanical, Lancaster Door Service, C.F. Acri & Son, Williams Service Co (research list).
 - Also prior contact: Strickler Insurance, Hinkle Insurance (May–Jun 2026 AI pitches); Murray, Cornerstone Agency, Gift CPAs, James Hess CPA, Rehm, RS Bortner, Mahoney, Capstone Land Transfer (Oct prospect lists).
 - Also prior/listed: Buzgon Davis, Zullinger-Davis-Trinh, Henry & Beaver (law); Groff's, Snyder's, W.F. Naugle, JB Plumbing (trades).
+- Weiss Burkett (weissburkett.com) and Miller Carlisle Insurance (carlisleins.net): pitched from landon.mellott@gmail.com Jul 16 2026. Excluded.
