@@ -94,3 +94,24 @@ date,company,city,segment,email,status,thread_id,next_step
 2026-12-17,Frederick Supply,MD,distributor,info@fredericksupply.com,"sent touch 1 (2026-12-18, no demo link)",,no follow-ups unless Landon asks
 2026-12-17,Kojak Graphic Communications,MD,distributor,info@kojakgraphics.com,"sent touch 1 (2026-12-18, no demo link)",,no follow-ups unless Landon asks
 2026-12-17,First Response Custom Sewing,MD,distributor,info@frcsewing.com,BOUNCED (dead mailbox) -> call 301-694-8656,,no follow-ups unless Landon asks
+2026-12-18,Annapolis Property Services,Annapolis MD,property management,Peter@annapolispropertyservices.com,sent touch 1 (wave 3),1a289f183d98dabe,watch for reply
+2026-12-18,"Chesapeake Property Management, Inc.",Baltimore MD,property management,wayne@chesapeakepropertymanagement.com,sent touch 1 (wave 3),1a289f1847fa16d7,watch for reply
+2026-12-18,Canton Management Company,Baltimore MD,property management,patweaver@cantonmanagement.com,sent touch 1 (wave 3),1a289f187079cce5,watch for reply
+2026-12-18,Wallace H. Campbell & Co.,Baltimore MD,property management,ccampbell@whcampbell.com,sent touch 1 (wave 3),1a289f18964af0ca,watch for reply
+2026-12-18,Warrior Plumbing & Heating,Baltimore MD,home services,Collin@WarriorPlumbing.com,sent touch 1 (wave 3),1a289f18b7e55823,watch for reply
+2026-12-18,McCool Insurance Agency,Elkton MD,insurance agency,bill@mccoolinsurance.com,sent touch 1 (wave 3),1a289f18dad948e7,watch for reply
+2026-12-18,"Lebherz Insurance Agency, Inc.",Frederick MD,insurance agency,frank@lebherzinsurance.com,sent touch 1 (wave 3),1a289f18fd574773,watch for reply
+2026-12-18,Valley Agency Company,Chambersburg PA,insurance agency,andrewmackey@valley-agency.com,sent touch 1 (wave 3),1a289f1d4db2499e,watch for reply
+2026-12-18,Bagnall Shaw Insurance,Lancaster PA,insurance agency,aalder@bagnallshaw.com,sent touch 1 (wave 3),1a289f1d6f8052ca,watch for reply
+2026-12-18,"Good Apple Insurance, Inc.",Dover PA,insurance agency,enza@goodappleinsurance.com,sent touch 1 (wave 3),1a289f1d8760d293,watch for reply
+2026-12-18,Eckenroth Insurance Agency,Lebanon PA,insurance agency,Bill@eckenrothinsuranceagency.com,sent touch 1 (wave 3),1a289f1dafe5b087,watch for reply
+2026-12-18,Hoaster Gebhard & Co.,Lebanon PA,insurance agency,peterehrgood@hoastergebhard.com,sent touch 1 (wave 3),1a289f1dc1397622,watch for reply
+2026-12-18,Delaware Metals,Newport DE,manufacturer RFQ,katerina.dodbiba@delawaremetals.com,sent touch 1 (wave 3),1a289f1df6ad8768,watch for reply
+2026-12-18,D.L. Martin Co.,Mercersburg PA,manufacturer RFQ,tmusso@dlmartin.com,sent touch 1 (wave 3),1a289f1e0501a77f,watch for reply
+2026-12-18,Smucker Laser Cutting & Metal Fabrication,Lancaster PA,manufacturer RFQ,smiller@smuckerlaser.com,sent touch 1 (wave 3),1a289f22f822ba35,watch for reply
+2026-12-18,"First State Fabrication, LLC",Seaford DE,manufacturer RFQ,Scottcalloway@firststatefab.com,sent touch 1 (wave 3),1a289f231063a2df,watch for reply
+2026-12-18,Motive Machine Works LLC,Lancaster PA,manufacturer RFQ,david@motivemachineworks.com,sent touch 1 (wave 3),1a289f233f7491be,watch for reply
+2026-12-18,"Abbottstown Industries, Inc.",Abbottstown PA,manufacturer RFQ,jeff@abbind.com,sent touch 1 (wave 3),1a289f23486a2b6f,watch for reply
+2026-12-18,"Van Industries, Inc.",Birdsboro PA,manufacturer RFQ,doug@vanindustriesinc.com,sent touch 1 (wave 3),1a289f2378d1c195,watch for reply
+2026-12-18,De Castroverde Law Group,Las Vegas NV,hiring for AI,orlando@dlgteam.com,sent touch 1 (wave 3),1a289f2392d66595,watch for reply
+2026-12-18,"Gosalia Concrete Constructors, Inc.",Tampa FL,hiring for AI,jgosalia@gosaliaco.com,sent touch 1 (wave 3),1a289f23b67abe63,watch for reply

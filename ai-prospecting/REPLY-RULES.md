@@ -20,3 +20,11 @@ All 5 bounces were addresses still printed on the company's own site, so "publis
 4. Generic sales@/info@ only when no named decision-maker address is published; flag as higher risk.
 5. Send in waves of ~20 and check for mailer-daemon bounces after each wave; pull the rest of a wave if bounces exceed 1-2.
 6. A real mailbox check needs a verifier service (Hunter/NeverBounce); Landon declined adding a key for now. Port 25 is blocked here, so no direct SMTP probing.
+
+## Prior-contact exclusions found Dec 18 (AI research wave)
+- Landon's earlier "AI Coaching Outreach" daily prospect emails (Sep 23 – Oct 15, sent to himself) and the Nov 20 "Your open rentals, staged by AI" property-manager wave mean many local PMs, insurance agencies and HVAC firms were ALREADY pitched or listed.
+- Before any send: search Gmail `in:anywhere` for each lead's domain AND its company name in quotes. Exclude on any hit.
+- Already known: Crossroads Property Mgmt, Foundation First, Susquehanna Realty (susqrealty.com), Century 21 Dale, Midor, ARK PM, Sutton Properties, Dale Wagner Insurance, INTEGRITY Insurance, Topline Heating & Air, Smoker & Co, Waveland, Assurity PM, TSL PM, YPS Rentals, Younger PM, Firefly PM, 564rent, Trademark Residential.
+- Also prior contact: Ken Adams Mechanical, Lancaster Door Service, C.F. Acri & Son, Williams Service Co (research list).
+- Also prior contact: Strickler Insurance, Hinkle Insurance (May–Jun 2026 AI pitches); Murray, Cornerstone Agency, Gift CPAs, James Hess CPA, Rehm, RS Bortner, Mahoney, Capstone Land Transfer (Oct prospect lists).
+- Also prior/listed: Buzgon Davis, Zullinger-Davis-Trinh, Henry & Beaver (law); Groff's, Snyder's, W.F. Naugle, JB Plumbing (trades).
