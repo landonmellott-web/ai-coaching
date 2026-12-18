@@ -40,7 +40,7 @@ def best(m):
     return room(m, "kitchen") or room(m, "living", "great") or m["rooms"][0]
 def seg(m, r, kind="push", dur=1.3, start=None, label=None, sub=None):
     kind = kind if kind in r["clips"] else "push"
-    start = {"push": 1.2, "pan": 0.8, "ui": 0.6, "walk": 0.4}.get(kind, 0.8) if start is None else start
+    start = {"push": 0.3, "pan": 0.0, "ui": 0.0, "walk": 0.4}.get(kind, 0.0) if start is None else start
     start = max(0.0, min(start, 4.0 - dur - 0.05))
     s = {"file": P(m, r["clips"][kind]), "in": round(start, 2), "dur": dur, "speed": 1.0, "motion": "static"}
     if label: s["label"] = label
@@ -48,8 +48,19 @@ def seg(m, r, kind="push", dur=1.3, start=None, label=None, sub=None):
     return s
 
 reels = []
-def add(slug, hook, segs, cta, cta2, caption):
-    reels.append(dict(slug=slug, hook=hook, segments=[s for s in segs if s], cta=cta, cta2=cta2, caption=caption))
+def add(slug, hook, segs, cta, cta2, caption, pad_from=None):
+    segs = [s for s in segs if s]
+    # pad short reels with unused angles from the given tours so each runs >= 14s
+    used = {s["file"] for s in segs}
+    pool = [(m, r, k) for k in ("ui", "pan", "push") for m in (pad_from or tours) for r in m["rooms"]]
+    for m, r, k in pool:
+        if sum(x["dur"] for x in segs) >= 14.0:
+            break
+        if k in r["clips"] and P(m, r["clips"][k]) not in used:
+            segs.append(seg(m, r, k, 1.6, label=r["name"] if pad_from else m["_name"])); used.add(P(m, r["clips"][k]))
+    # close on the lead tour's best room, slow push-in, under the CTA
+    segs.append(seg(lead, best(lead), "push", 2.4, start=0.0))
+    reels.append(dict(slug=slug, hook=hook, segments=segs, cta=cta, cta2=cta2, caption=caption))
 
 lead = tours[0]
 # 1. Latest tours portfolio: one money shot per tour, labelled with the plan name
@@ -95,7 +106,8 @@ if len(pair) == 2:
 add("featured-" + lead["_slug"], [lead["_name"].upper()[:26], "FULL WALKTHROUGH"],
     [seg(lead, r, "pan" if i % 2 else "push", 1.6, label=r["name"]) for i, r in enumerate(lead["rooms"][:12])],
     "COMMENT \u201cTOUR\u201d", "FOR THE LIVE LINK",
-    f"Full walkthrough of {lead['_name']}. Every room, all of it from the plans. Comment TOUR and I'll send you the live tour.")
+    f"Full walkthrough of {lead['_name']}. Every room, all of it from the plans. Comment TOUR and I'll send you the live tour.",
+    pad_from=[lead])
 
 os.makedirs(os.path.join(OUT, "edls"), exist_ok=True); os.makedirs(os.path.join(OUT, "reels"), exist_ok=True)
 TAGS = "#3dtour #virtualtour #floorplan #newconstruction #homebuilder #condo #realestatemarketing #buildermarketing #hometour #interiordesign"

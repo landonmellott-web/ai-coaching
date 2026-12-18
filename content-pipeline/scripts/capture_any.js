@@ -62,10 +62,11 @@ function encode(frameDir, outFile) {
   // dismiss a cover / start screen if there is one
   await page.screenshot({ path: path.join(OUT, 'cover.png') }); manifest.clips.cover = 'cover.png';
   await page.evaluate(() => {
-    const b = [...document.querySelectorAll('button,a,[role=button]')].find(e => /start.*tour|enter|explore|begin|step inside/i.test(e.innerText || '') && e.getBoundingClientRect().width > 0);
+    const b = [...document.querySelectorAll('button,a,[role=button]')].find(e => /^(start( 3d)? tour|enter tour|begin tour|start)$/i.test(e.innerText || '') && e.getBoundingClientRect().width > 0);
     if (b) b.click();
   });
   await settle(1500);
+  await page.keyboard.press('Escape').catch(() => {});
 
   // Tag the room thumbnails: the largest group of sibling buttons that each have an image + a label.
   const rooms = await page.evaluate(() => {
@@ -92,7 +93,7 @@ function encode(frameDir, outFile) {
     const st = document.createElement('style'); st.id = '__capclean'; st.disabled = true;
     st.textContent = 'body *{visibility:hidden!important} [data-cap-main], [data-cap-main] *{visibility:visible!important}';
     document.head.appendChild(st);
-    window.__clean = on => { document.getElementById('__capclean').disabled = !on; };
+    window.__clean = on => { document.getElementById('__capclean').disabled = !on || !document.querySelector('[data-cap-main]'); };
     // keep re-tagging if the viewer swaps its main element
   });
 
@@ -106,11 +107,11 @@ function encode(frameDir, outFile) {
   async function dragClip(name, dir, clean) {
     await page.evaluate(c => __clean(c), clean);
     startClip(name);
-    const dist = VW * 0.55 * dir;
-    await page.mouse.move(cx - dist / 2, cy); await page.mouse.down();
+    const dist = VW * 0.3 * dir; // gentle: stay near the tour's framed view
+    await page.mouse.move(cx - dist / 2, cy + VH * 0.12); await page.mouse.down();
     for (let i = 0; i < N; i++) {
       const t = easeSoft(i / (N - 1));
-      await page.mouse.move(cx - dist / 2 + dist * t, cy, { steps: 1 });
+      await page.mouse.move(cx - dist / 2 + dist * t, cy + VH * 0.12, { steps: 1 });
       await page.clock.runFor(DT);
       await snap();
     }
@@ -131,9 +132,35 @@ function encode(frameDir, outFile) {
     await page.evaluate(() => __clean(false));
     return endClip(path.join('rooms', name + '.mp4'));
   }
+  // close any spotlight / spec card / modal a stray click may have opened
+  const unstick = async () => {
+    await page.keyboard.press('Escape').catch(() => {});
+    await page.evaluate(() => {
+      for (const b of document.querySelectorAll('button,a,[role=button]')) {
+        const t = (b.innerText || b.getAttribute('aria-label') || '').trim();
+        const r = b.getBoundingClientRect();
+        if (r.width > 0 && /^(back to tour|close|done|×|✕)$/i.test(t)) b.click();
+      }
+    });
+  };
+  // the visible view = first canvas/img/video under the centre of the screen (viewers swap elements)
+  const tagMain = () => page.evaluate(([x, y]) => {
+    document.querySelectorAll('[data-cap-main]').forEach(e => e.removeAttribute('data-cap-main'));
+    const hit = document.elementsFromPoint(x, y).find(e => /^(CANVAS|IMG|VIDEO)$/.test(e.tagName));
+    let el = hit;
+    if (!el) { // background-image div
+      el = document.elementsFromPoint(x, y).find(e => getComputedStyle(e).backgroundImage !== 'none' && e.getBoundingClientRect().width > innerWidth * 0.8);
+    }
+    if (el) el.setAttribute('data-cap-main', '1');
+    return el ? el.tagName : null;
+  }, [cx, cy]);
   const openRoom = async i => {
+    await unstick();
     await page.evaluate(i => { const el = document.querySelector(`[data-cap-room="${i}"]`); if (el) { el.scrollIntoView({ block: 'nearest', inline: 'center' }); el.click(); } }, i);
     await settle(2600);
+    await unstick();
+    await page.clock.runFor(400);
+    await tagMain();
   };
 
   const used = new Set();
@@ -158,6 +185,7 @@ function encode(frameDir, outFile) {
       entry.clips.walk = endClip(path.join('rooms', `${id}_walk.mp4`));
     }
     manifest.rooms.push(entry);
+    fs.writeFileSync(path.join(OUT, 'manifest.json'), JSON.stringify(manifest, null, 2)); // usable even if stopped early
     console.log('room', id, '|', nm);
   }
 

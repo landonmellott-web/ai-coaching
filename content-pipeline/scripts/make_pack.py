@@ -56,6 +56,25 @@ def find(*keys, exclude=()):
             out.append(r)
     return out
 
+import subprocess, statistics
+def detail(r):
+    """How much is going on in a room's opening frame (blank walls score low)."""
+    f = os.path.join(CAP, r["clips"].get("push") or r["clips"]["pan"])
+    raw = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-ss", "0.3", "-i", f, "-frames:v", "1",
+                          "-vf", "scale=48:86,format=gray", "-f", "rawvideo", "-"], capture_output=True).stdout
+    if len(raw) < 100:
+        return 0.0
+    px = list(raw); w = 48
+    edges = [abs(px[i] - px[i + 1]) for i in range(len(px) - 1) if (i + 1) % w] + [abs(px[i] - px[i + w]) for i in range(len(px) - w)]
+    return statistics.pstdev(px) * 0.5 + statistics.mean(edges) * 4
+scores = {r["id"]: detail(r) for r in rooms}
+if len(rooms) > 3:
+    cut = sorted(scores.values())[len(rooms) // 4]  # drop roughly the dullest quarter, never the main rooms
+    keep_kw = ("kitchen", "living", "great", "front", "exterior", "primary", "master", "owner")
+    rooms = [r for r in rooms if scores[r["id"]] > cut * 0.999 or any(k in (r["id"] + r["name"]).lower() for k in keep_kw)
+             or scores[r["id"]] > 0.8 * max(scores.values())]
+m["detail_scores"] = scores
+
 ext = find("exterior", "front yard", "front", "porch", "curb")
 back = find("backyard", "deck", "patio", "rear")
 great = find("great", "living", "family")
@@ -76,7 +95,7 @@ def seg(r, kind="push", dur=1.3, start=None, speed=1.0, label=True, motion="stat
     """A cut from a captured clip. Captured clips are 4s; we pick a window."""
     total = 4.0
     if start is None:
-        start = {"push": 1.2, "pan": 0.8, "ui": 0.6}.get(kind, 0.8)
+        start = {"push": 0.3, "pan": 0.0, "ui": 0.0, "walk": 0.4}.get(kind, 0.0)
     start = max(0.0, min(start, total - dur * speed - 0.05))
     s = {"file": clip(r, kind), "in": round(start, 2), "dur": round(dur * speed, 2), "speed": speed, "motion": motion}
     if label:
@@ -125,12 +144,12 @@ def add(slug, hook, segments, cta, cta2, caption, tags_extra=()):
         r = interior_best[k % len(interior_best)]; kind = kinds[(k // len(interior_best)) % 3]; k += 1
         if kind in r["clips"] and clip(r, kind) not in used:
             segments.append(seg(r, kind, 1.6)); used.add(clip(r, kind))
-    closer = (kitchen or great or ext or interior_best)[0]
+    closer = (great or kitchen or ext or interior_best)[0]
     last = segments[-1] if segments else None
     if not (last and last.get("crop")):  # dollhouse endings are already strong
-        if last and last.get("file") == clip(closer, "pan"):
+        if last and last.get("file") == clip(closer, "push"):
             segments.pop()
-        segments.append(seg(closer, "pan", 2.2, start=1.6, label=False))
+        segments.append(seg(closer, "push", 2.4, start=0.0, label=False))
     packs.append(dict(slug=slug, hook=hook, segments=segments, cta=cta, cta2=cta2,
                       caption=caption, tags=list(tags_extra)))
 
@@ -164,8 +183,8 @@ add("plan-to-walkthrough", ["YOUR FLOOR PLAN", "\u2192 A WALKTHROUGH"],
 if kitchen:
     k = kitchen[0]
     add("kitchen", ["THIS KITCHEN", "THOUGH\u2026"],
-        [seg(k, "push", 2.6, label=False), seg(k, "pan", 2.0, start=0.2), seg(k, "push", 1.3, start=2.6, label=False)]
-        + [seg(r, "push", 1.3) for r in take(dining + great, 2)] + [seg(k, "pan", 2.2, start=1.6, label=False)],
+        [seg(k, "push", 2.6, label=False), seg(k, "pan", 2.0, start=0.0), seg(k, "push", 1.3, start=1.6, label=False)]
+        + [seg(r, "push", 1.3) for r in take(dining + great, 2)] + [seg(k, "ui", 2.2, label=False)],
         "WOULD YOU COOK HERE?", "COMMENT BELOW",
         f"The kitchen in the {name}. Island seating, open to the living space. Yes or no? \U0001F447")
 
@@ -173,7 +192,7 @@ if kitchen:
 if primary:
     pr = uniq(primary + take(baths, 1))
     add("primary-suite", ["THE PRIMARY SUITE", "IN THE " + short.upper()],
-        [seg(pr[0], "push", 2.6, label=False)] + [seg(r, k, 1.6) for r in pr[:3] for k in ("pan",)] + [seg(pr[0], "pan", 2.0, start=2.0, label=False)],
+        [seg(pr[0], "push", 2.6, label=False)] + [seg(r, k, 1.6) for r in pr[:3] for k in ("pan",)] + [seg(pr[0], "ui", 2.0, label=False)],
         "FOLLOW FOR MORE", "3D PLAN TOURS",
         f"Primary suite in the {name}. Where does the bed go? \U0001F6CF\uFE0F")
 
@@ -212,10 +231,10 @@ if stats:
         "WOULD YOU BUILD IT?", CTA_DM,
         f"{name}: {stats.lower()}. Walk the whole thing in 3D before it exists.")
 else:
-    add("pov", ["POV: YOU\u2019RE TOURING", "A HOME THAT ISN\u2019T BUILT"],
+    add("pov", ["POV: YOU\u2019RE TOURING", "A FLOOR PLAN"],
         [seg(r, "ui", 1.6, label=False) for r in take(interior_best, 3)] + [seg(r, "push", 1.2) for r in take(interior_best[3:], 5)],
         "COMMENT \u201cTOUR\u201d", CTA_DM2,
-        "POV: you're walking a house that only exists as a floor plan.")
+        "POV: you're walking through a floor plan, room by room, on your phone. Comment TOUR to try it.")
 
 # ---------- write ----------
 os.makedirs(os.path.join(PACK, "edls"), exist_ok=True); os.makedirs(os.path.join(PACK, "reels"), exist_ok=True)
