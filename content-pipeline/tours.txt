@@ -1,0 +1,13 @@
+# Latest tours to feature, newest first. One URL per line.
+# Any tour viewer works (capture_any.js drives it like a person would).
+https://tours.mellottmarketing.com/parkview-unit-a/
+https://tours.mellottmarketing.com/parkview-unit-f/
+https://tours.mellottmarketing.com/georgetown/
+https://tours.mellottmarketing.com/clearwater/
+https://tours.mellottmarketing.com/compact-2/
+# older ones, uncomment to include
+# https://tours.mellottmarketing.com/coleford/
+# https://tours.mellottmarketing.com/nesika/
+# https://tours.mellottmarketing.com/lochridge/
+# https://tours.mellottmarketing.com/conway/
+# https://tours.mellottmarketing.com/carson/
