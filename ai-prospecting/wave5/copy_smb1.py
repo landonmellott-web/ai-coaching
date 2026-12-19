@@ -1,0 +1,59 @@
+import json
+SIG="Landon Mellott\nMellott Marketing · York, PA · 717-430-1030"
+B={
+'trade':("I set up an AI front desk for owner-run shops. When you're on a job, it answers as {short}, works out what the customer needs and how urgent it is, books it on your calendar, and texts you a clean summary. Anything urgent still rings straight through to you.\n\n"
+ "If you'd like to hear it, send me a time for a quick 15 minutes. I'll have one answering as {short} so you can call it yourself first."),
+'quote':("I set up AI that takes the first pass at quotes for owner-run shops. It reads the request and any drawings or photos, pulls the specs and quantities, applies your own pricing rules, and has a draft waiting for you to check. Nothing goes out without you approving it.\n\n"
+ "If you're open to it, send me 3 or 4 past requests with the quotes you sent back and a time for a quick 15 minutes. I'll run them through so you can see it on your own work first."),
+'auto':("I set up an AI front desk for independent shops. When the bays are busy, it answers as {short}, takes down the car and the problem, books the estimate or drop-off, and texts your customers status updates so they stop calling to ask. You get a clean summary of every call.\n\n"
+ "If you'd like to hear it, send me a time for a quick 15 minutes. I'll have one answering as {short} so you can call it yourself first."),
+'practice':("I set up an AI front desk for doctor-owned practices. When the front desk is on another line or the office is closed, it answers as {short}, books or moves appointments, handles recall and reminder texts, and flags anything urgent for your team. It never gives medical advice.\n\n"
+ "If you'd like to hear it, send me a time for a quick 15 minutes. I'll have one answering as {short} so you can call it yourself first."),
+}
+# idx: (greeting, short, segment, subject, opener)
+L={
+0:("Pete","Platinum Electrical","trade","Your 5pm callback promise","I read the FAQ at Platinum Electrical. Calls answered by an owner or returned by 5pm, and customers get your cell numbers. That's great service, and it means your phone is never really off."),
+1:("Kevin","Pressure Wash Long Island","quote","Soft wash quotes from a satellite view","I read how you quote at Pressure Wash Long Island. You build every written quote yourself from a satellite view of the house, while your wife runs the office. That's a lot of evenings at the computer in the busy season."),
+2:("Dan","Prevent Pest Control","trade","Call-or-text bed bug calls, 24/7","I came across Prevent Pest Control. '24/7 Emergency Pest Control, Call or Text' across Cleveland, Columbus, Dayton and Cincinnati is a big promise for one founder's phone to keep."),
+3:("Jim","Krystal Clean","trade","Krystal Clean's 24-hour quote reply","I came across Krystal Clean. You promise to return every call and review every online quote request within 24 hours, and from your reviews, it's you giving the office tours."),
+4:("Jay","Deal's Heating & Cooling","trade","Deal's HVAC texts from the road","I came across Deal's Heating & Cooling. Your reviews love that you text customers when you're on the way, and running it from home means those texts, calls and quotes all come back to you."),
+5:("Paul","Iceberg Mechanical","trade","Mini-split bids and co-op board paperwork","I came across Iceberg Mechanical. Your reviews say you personally send the insurance and training documents every co-op board asks for, on top of being 'only a phone call away.'"),
+6:("Tim","Bethany Air","trade","Bethany Air's spring and fall tune-up calls","I came across Bethany Heating & Air. You promise every customer a courtesy call and email when tune-up season comes around, plus 24-hour emergency service with no overtime charge. That's a lot of calls in both directions."),
+7:("Dennis","All Seasons","trade","Long Island AC calls scheduled in 24 hours","I came across All Seasons Air Conditioning. Most service calls scheduled within 24 hours across the South Shore, since 1968, is a promise somebody has to keep on the phone every day in July."),
+8:("Dan","Kurt's Garage","auto","Kurt's Garage quote requests, since 1946","I came across Kurt's Garage. Third generation and still expanding, and every 'request a quote' form on the site lands on someone who's also running the shop."),
+9:("Mike","Mike Montgomery Auto","auto","Upfront estimates at Mike Montgomery Auto","I came across your shop. Upfront estimates on both collision and mechanical work is a great promise, and it means every caller wants a number before you've had a minute."),
+10:("Dave","East Coast Electric","quote","Service calls to $10M electrical bids","I came across East Coast Electric. Jobs from a single service call up to a $10 million contract, with you as the named contact routing all of it, is a wide range to sort through every morning."),
+11:("Mike","A&C Welding","quote","Sheet metal RFQs, no advertising needed","I came across A&C Welding. Building the whole business on word of mouth, with this year's brochure as the first ad, tells me the RFQs keep coming, and someone has to price every one."),
+12:("Gary","Staley Electric","trade","Staley Electric's commercial and AV calls","I came across Staley Electric. Commercial, high-end residential and audio-visual work, with you personally taking care of customers large and small, means your phone covers three businesses."),
+13:("George","Shaw Plumbing","trade","Shaw Plumbing's once-a-day contact form","I came across Shaw Plumbing. Your site says the contact form is only checked daily, so anyone who writes in at 9am with a leak is waiting until you get a free minute."),
+14:("Scott","Signs of Excellence","quote","Vehicle wrap quotes in Murrysville","I came across Signs of Excellence. You oversee sales, production and installation, so every wrap and sign quote waits on the same person who's running the shop floor."),
+15:("Paul","Vienna Piano","trade","Piano moving quotes across three states","I came across Vienna Piano. Moving, storing, restoring, renting and tuning across New Jersey, Pennsylvania and New York means a lot of very different calls landing on one line."),
+16:("Kevin","Eaise Design","trade","Hardscape and snow removal estimates","I came across Eaise Design & Landscaping. Free estimates on hardscaping, lawn care and snow removal means a pile of estimate calls in spring and another one the first night it snows."),
+17:("Tracey","Loftus Electric","trade","Loftus Electric estimate calls since 1976","I came across Loftus Electric. Family-owned since 1976, and the site asks people to call with questions or for an estimate, so a lot of those calls still come straight to your team."),
+18:("Jill","Mark's Pest Control","trade","Termite plans, from the truck to the office","I read the story on the Mark's Pest Control site, about Mark calling customers from the truck and doing paperwork at night. I'm guessing a good share of that paperwork lands on your desk now."),
+19:("Hans","Hans Automotive","auto","European repairs and 24-hour towing calls","I came across Hans Automotive. Asking customers to save your number in their phone, plus a separate 24-hour towing line, means you're the one they call at all hours."),
+20:("Mike","ELB","auto","ELB collision, service and detailing","I came across ELB. You oversee collision, mechanical service and detailing across two Chestertown locations, and every one of those customers wants an update."),
+21:("Ron","Corvette Paramedics","quote","Corvette parts calls and frame-off quotes","I came across Corvette Paramedics. A big used-parts inventory that says 'call us for more information,' plus repairs and frame-off restorations, means a lot of calls just to answer 'do you have it' and 'what would it cost.'"),
+22:("Barry","Lititz Collision","auto","Lititz Collision repair status calls","I came across Lititz Collision. Growing since 2016 on customer service and a faster repair process, and now hiring, means a lot of 'is my car ready yet' calls to keep up with."),
+23:("Bettina","BTS Cleaning","trade","Wildwood rental turnover requests","I came across BTS Cleaning. 'Call us directly, no automated machines' is the right promise for renters, property managers and realtors, and in July that phone must not stop."),
+24:("Dr. Hollenbach","Northwest Animal Hospital","practice","Appointment texts at Northwest Animal Hospital","I came across Northwest Animal Hospital. Your reviews mention how much clients like texting the office and getting reminders, and keeping that up means your team is on the phone and texts all day."),
+25:("Dr. Pedrick","your practice","practice","Full-hour cleanings and the recall list","I came across your practice. A full hour with every patient during cleanings is rare, and it makes every no-show and empty recall slot expensive."),
+26:("Dr. Miller","your practice","practice","Saluda patient calls and recall reminders","I came across your practice. Serving Middlesex County since 1998 with a 'give us a call' front door means every new-patient question and recall comes through the phone."),
+27:("Dr. Grosso","Grosso Dentistry","practice","Grosso Dentistry's 24/7 emergency line","I came across Grosso Dentistry. Emergency care 24 hours a day, 7 days a week, with same-day visits when you can, means someone answers that phone at night."),
+28:("Dr. Dubowsky","your practice","practice","Same-day emergency bookings in Bayonne","I came across your practice. Same-day emergency care, with patients asked to give their condition and medications when they book, means a lot of intake done over the phone."),
+29:("Dr. Smith","Douglas N. Smith Orthodontics","practice","Meadville and Hermitage consult calls","I came across your practice. Two offices with two phone lines means every new braces or Invisalign consult call depends on someone being free at the right desk."),
+30:("Dr. Henny","your practice","practice","Free pre-consult calls, Dr. Henny","I watched the video on your site. Every free pre-consultation is booked by one coordinator over the phone, so new patients who call while she's busy wait."),
+31:("Meg","Meg Fox Aesthetics","practice","MOXI and BBL consults, two locations","I came across Meg Fox Aesthetics. Two locations, two inboxes and a full menu from MOXI and BBL to injectables means a lot of consult requests to book and follow up on."),
+32:("Mark","Bolus Med Spa","practice","Consults that start with the condition","I came across Bolus Med Spa. 'Your consultation begins with the condition, not a device' is the right way to do it, and it means every lead needs a real intake before it's booked."),
+33:("Larry","Concord Auto Body","auto","Concord Auto Body estimate calls","I came across Concord Auto Body. Since 1969, and every estimate is still booked by phone, so the shop's calls run through whoever can step away from a car."),
+34:("there","Bursese Electric","quote","Bursese Electric job requests and bids","I came across Bursese Electric. Growing from an out-of-home business to a full crew, with a promise to answer every request promptly, means bids and job requests stacking up on whoever's in the office."),
+35:("Jason","JD Marx","trade","JD Marx's 24-hour HVAC line","I came across JD Marx. 'Open 24 hours, ready when you need us' across Central New York means somebody's phone rings every cold night."),
+}
+d=json.load(open('/home/user/ai-coaching/ai-prospecting/research/national/leads-owner-smb-1.json'))
+out=[]
+for i,(g,short,seg,subj,op) in L.items():
+    x=d[i]
+    body=f"Hi {g},\n\n{op}\n\n"+B[seg].format(short=short)+"\n\n"+SIG
+    out.append(dict(company=x['company'],state=x['state'],segment='owner-smb/'+seg,to=x['email'],subject=subj,body=body,email_type=x['email_type'],status='queued'))
+json.dump(out,open('queue-smb1.json','w'),indent=1)
+print(len(out)); print(out[0]['subject']); print(out[0]['body'])
