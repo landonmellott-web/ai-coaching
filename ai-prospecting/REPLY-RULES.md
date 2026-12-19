@@ -29,3 +29,13 @@ All 5 bounces were addresses still printed on the company's own site, so "publis
 - Also prior contact: Strickler Insurance, Hinkle Insurance (May–Jun 2026 AI pitches); Murray, Cornerstone Agency, Gift CPAs, James Hess CPA, Rehm, RS Bortner, Mahoney, Capstone Land Transfer (Oct prospect lists).
 - Also prior/listed: Buzgon Davis, Zullinger-Davis-Trinh, Henry & Beaver (law); Groff's, Snyder's, W.F. Naugle, JB Plumbing (trades).
 - Weiss Burkett (weissburkett.com) and Miller Carlisle Insurance (carlisleins.net): pitched from landon.mellott@gmail.com Jul 16 2026. Excluded.
+
+## Subject lines (Landon, Dec 19 2026) — replaces "Walking through…"
+- Never use "Walking through" again. We're not walking anyone through a problem.
+- Subject names THEIR product, service or the specific thing from their own site, not our offer and not a "problem".
+- 3–7 words, reads like a person wrote it to one company. No hype words (free, guaranteed, AI-powered, !!!), no fake "Re:".
+- Patterns that work:
+  - Their thing + a concrete outcome: "Wharton's 9AM orders, keyed in for you"
+  - Their name + a specific number from their site: "2,000 Sherman units, one night phone"
+  - A short, specific question about their business: "Who answers Imblum's 6pm bankruptcy calls?"
+  - Something new at their company: "Fastening Products orders in West Chester"
