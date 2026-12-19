@@ -39,3 +39,10 @@ All 5 bounces were addresses still printed on the company's own site, so "publis
   - Their name + a specific number from their site: "2,000 Sherman units, one night phone"
   - A short, specific question about their business: "Who answers Imblum's 6pm bankruptcy calls?"
   - Something new at their company: "Fastening Products orders in West Chester"
+
+## Approved prices (Landon, Dec 19 2026)
+- Holiday Coverage: $297 one-time (Dec 24–Jan 2 voice answering + emailed summaries), credited toward AI Front Desk if they stay.
+- Event Inquiry Assistant (venues/wineries/breweries): $1,500 setup + $397/mo; $2,500 setup with a 3D venue walkthrough.
+- Review + Content Engine: $297/mo reviews only; $797/mo reviews + 12 posts + 4 reels.
+- Win-Back Campaign: $1,000 flat, or $500 + $25 per booking it brings back.
+- Still a range in writing, never a quote before a call (unless they ask directly — then the range above).
